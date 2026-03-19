@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>BK INTERNATIONAL SCHOOL | vibrant wavy header</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --deep-blue: #0a3b5b;
+            --bright-blue: #1e6f9f;
+            --soft-gold: #d4af37;
+            --light-gold: #f5e7c8;
+            --white: #ffffff;
+            --off-white: #f9fafc;
+            --gray-light: #eef2f6;
+            --text-dark: #1e2b37;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.03), 0 2px 8px rgba(0,30,50,0.05);
+            --shadow-hover: 0 20px 30px rgba(0,60,90,0.08);
+            --border-radius-card: 24px;
+            --transition: all 0.25s ease-out;
+        }
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--white);
+            color: var(--text-dark);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3 {
+            font-family: "Poppins", sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* STICKY NAV */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            padding: 0.6rem 1.2rem;
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .logo-area i {
+            font-size: 1.8rem;
+            color: var(--soft-gold);
+        }
+        .school-logo-text {
+            font-weight: 700;
+            font-size: 1.3rem;
+            line-height: 1.2;
+            color: var(--deep-blue);
+        }
+        .school-logo-text span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--soft-gold);
+            letter-spacing: 0.5px;
+        }
+        .hamburger {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--deep-blue);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: white;
+            margin-top: 0.8rem;
+            padding: 1.2rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-sm);
+            gap: 1rem;
+        }
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--deep-blue);
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        /* ===== VIBRANT HEADER with WAVES & FLOATING SHAPES ===== */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.2rem;
+            text-align: center;
+            color: white;
+            isolation: isolate;
+            overflow: hidden;
+            background: linear-gradient(145deg, #f64f59, #c471ed, #12c2e9);  /* vibrant base like the image concept */
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+        }
+
+        /* animated wavy overlay (SVG style with CSS) */
+        .hero .wave-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient( transparent 0px, transparent 25px, rgba(255,255,255,0.08) 25px, rgba(255,215,0,0.12) 35px, transparent 45px);
+            background-size: 100% 70px;
+            pointer-events: none;
+            z-index: 0;
+            animation: waveMove 8s linear infinite;
+            opacity: 0.4;
+        }
+
+        /* floating colorful circles / geometric shapes (like the image concept) */
+        .hero .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            border-radius: 50%;
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.3);
+            z-index: 0;
+        }
+        .shape1 {
+            width: 180px;
+            height: 180px;
+            top: 10%;
+            left: -30px;
+            background: radial-gradient(circle, #ffb34760, #ff7e5f60);
+            animation: floatAround 18s infinite alternate;
+        }
+        .shape2 {
+            width: 250px;
+            height: 250px;
+            bottom: -50px;
+            right: -50px;
+            background: radial-gradient(circle, #4facfe60, #00f2fe60);
+            animation: floatAround 22s infinite alternate-reverse;
+        }
+        .shape3 {
+            width: 130px;
+            height: 130px;
+            top: 50%;
+            right: 15%;
+            background: radial-gradient(circle, #fbc2eb60, #a6c1ee60);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: floatAround 14s infinite alternate;
+        }
+        .shape4 {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 10%;
+            background: #ff9a9e60;
+            border-radius: 40% 60% 60% 40% / 40% 50% 50% 60%;
+            animation: floatAround 12s infinite alternate-reverse;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(30px, -30px) rotate(15deg); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes waveMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 70px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            text-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 12vw, 4.2rem);
+            line-height: 1.1;
+            font-weight: 700;
+        }
+        .hero .tagline {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #fff9e6;
+            margin: 0.5rem 0 2rem;
+            text-shadow: 0 2px 10px rgba(212,175,55,0.6);
+        }
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(25px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--soft-gold);
+            color: var(--deep-blue);
+        }
+        .btn-primary:active { transform: scale(0.96); background: #c2a02b; }
+        .btn-outline {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            border: 2px solid white;
+            color: white;
+        }
+        .btn-outline:active { background: rgba(255,255,255,0.4); }
+
+        /* containers */
+        .container {
+            padding: 2.5rem 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--deep-blue);
+        }
+        .section-title span {
+            color: var(--soft-gold);
+            border-bottom: 4px solid var(--soft-gold);
+            padding-bottom: 6px;
+        }
+
+        /* about cards */
+        .about-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(212,175,55,0.1);
+            transition: var(--transition);
+            text-align: center;
+        }
+        .card:active { transform: scale(0.99); background: #fcfaf5; }
+        .card i { font-size: 2.8rem; color: var(--soft-gold); margin-bottom: 1rem; }
+
+        /* academics grid */
+        .academics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .academic-item {
+            background: var(--off-white);
+            border-radius: 24px;
+            padding: 1.5rem 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .academic-item:active { background: #f0f3f7; transform: scale(0.97); }
+        .academic-item h3 { font-size: 1.2rem; color: var(--deep-blue); }
+
+        /* admissions steps */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            counter-reset: step;
+        }
+        .step {
+            background: var(--light-gold);
+            border-radius: 30px;
+            padding: 1.5rem 1.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+        .step:before {
+            counter-increment: step;
+            content: counter(step);
+            background: var(--deep-blue);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            border: 3px solid var(--soft-gold);
+        }
+        .apply-highlight { text-align: center; margin: 2rem 0 0; }
+        .btn-apply {
+            background: var(--deep-blue);
+            color: white;
+            font-size: 1.6rem;
+            padding: 1.2rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            box-shadow: 0 12px 25px rgba(10,59,91,0.4);
+            display: inline-block;
+            width: 100%;
+            max-width: 360px;
+            text-decoration: none;
+        }
+        .btn-apply:active { background: #135475; transform: scale(0.96); }
+
+        /* gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .gallery-item {
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            box-shadow: var(--shadow-sm);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .gallery-item:active img { transform: scale(1.05); }
+
+        /* lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox:target { display: flex; }
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 70%;
+            border-radius: 30px;
+            border: 4px solid var(--soft-gold);
+        }
+        .close-lightbox {
+            position: absolute;
+            top: 25px; right: 30px;
+            font-size: 3.5rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* CONTACT – MAP CARD + WHATSAPP */
+        .contact-row {
+            background: var(--off-white);
+            border-radius: 40px;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .map-link-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--deep-blue);
+            border: 1px solid rgba(0,0,0,0.04);
+            box-shadow: var(--shadow-sm);
+            margin: 1.5rem 0 2rem;
+            transition: var(--transition);
+        }
+        .map-link-card:active {
+            background: #f0f5fa;
+            transform: scale(0.98);
+        }
+        .map-link-card i {
+            font-size: 2.5rem;
+            color: var(--soft-gold);
+            width: 48px;
+            text-align: center;
+        }
+        .map-coordinates {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #3a5a6f;
+        }
+        .map-coordinates small {
+            display: block;
+            color: var(--deep-blue);
+            font-size: 0.9rem;
+        }
+
+        .wa-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .wa-form input, .wa-form textarea {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid #d0dce5;
+            font-size: 1rem;
+            background: white;
+        }
+        .wa-form input:focus, .wa-form textarea:focus {
+            border-color: var(--soft-gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+        }
+        .wa-send-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 1.2rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(37,211,102,0.3);
+            transition: var(--transition);
+            width: 100%;
+        }
+        .wa-send-btn:active {
+            background: #128C7E;
+            transform: scale(0.96);
+        }
+        .wa-send-btn i { font-size: 1.8rem; }
+
+        /* footer */
+        .footer {
+            background: var(--deep-blue);
+            color: white;
+            padding: 2rem 1.2rem;
+            text-align: center;
+        }
+        .social-icons a {
+            color: white;
+            font-size: 2.2rem;
+            margin: 0 0.7rem;
+            display: inline-block;
+        }
+        .social-icons a:active { color: var(--soft-gold); transform: scale(1.1); }
+
+        /* whatsapp float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 15px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 8px 18px rgba(37,211,102,0.3);
+            z-index: 999;
+            text-decoration: none;
+        }
+        .whatsapp-float:active { transform: scale(0.9); background: #128C7E; }
+
+        iframe { width: 100%; border: 0; border-radius: 30px; height: 200px; }
+    </style>
+</head>
+<body>
+    <!-- Sticky nav -->
+    <nav class="sticky-nav">
+        <div class="nav-container">
+            <div class="logo-area">
+                <i class="fas fa-school"></i>
+                <div class="school-logo-text">BK INTERNATIONAL <span>Shaping Future Leaders</span></div>
+            </div>
+            <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" onclick="closeMenu()">Home</a>
+            <a href="#about" onclick="closeMenu()">About</a>
+            <a href="#academics" onclick="closeMenu()">Academics</a>
+            <a href="#admissions" onclick="closeMenu()">Admissions</a>
+            <a href="#gallery" onclick="closeMenu()">Gallery</a>
+            <a href="#contact" onclick="closeMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO with VIBRANT BACKGROUND + WAVY ANIMATION (based on the image concept) -->
+    <section id="home" class="hero">
+        <!-- Wavy pattern overlay (moment) -->
+        <div class="wave-bg"></div>
+        <!-- floating colorful shapes (like vector art) -->
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+        <div class="shape shape4"></div>
+
+        <div class="hero-content">
+            <h1>BK INTERNATIONAL SCHOOL</h1>
+            <div class="tagline">"Shaping Future Leaders"</div>
+            <div class="cta-group">
+                <a href="#admissions" class="btn btn-primary">📘 Admissions Open</a>
+                <a href="#contact" class="btn btn-outline">📞 Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="container">
+        <h2 class="section-title"><span>About</span> Us</h2>
+        <div class="about-cards">
+            <div class="card"><i class="fas fa-gem"></i><h3>Our Mission</h3><p>Empower with knowledge & values.</p></div>
+            <div class="card"><i class="fas fa-eye"></i><h3>Our Vision</h3><p>Excel in Eastern U.P. with character.</p></div>
+            <div class="card"><i class="fas fa-heart"></i><h3>Core Values</h3><p>Integrity, curiosity, respect.</p></div>
+        </div>
+    </section>
+
+    <!-- Academics -->
+    <section id="academics" class="container" style="background: var(--off-white); border-radius: 50px;">
+        <h2 class="section-title"><span>Academics</span></h2>
+        <div class="academics-grid">
+            <div class="academic-item"><h3>Pre-Primary</h3><p>Play way</p></div>
+            <div class="academic-item"><h3>Primary (I-V)</h3><p>Integrated</p></div>
+            <div class="academic-item"><h3>Middle (VI-VIII)</h3><p>Enrichment</p></div>
+            <div class="academic-item"><h3>Secondary (IX-X)</h3><p>CBSE pattern</p></div>
+            <div class="academic-item"><h3>Sr. Secondary</h3><p>Sci/Com</p></div>
+            <div class="academic-item"><h3>Co-curricular</h3><p>Sports, Art</p></div>
+        </div>
+    </section>
+
+    <!-- Admissions -->
+    <section id="admissions" class="container">
+        <h2 class="section-title"><span>Admissions</span> 2025</h2>
+        <div class="steps">
+            <div class="step">Inquiry & registration</div>
+            <div class="step">Interaction / Assessment</div>
+            <div class="step">Document submission</div>
+            <div class="step">Fee payment & confirmation</div>
+        </div>
+        <div class="apply-highlight">
+            <a href="#contact" class="btn-apply">✨ APPLY NOW ✨</a>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="container">
+        <h2 class="section-title"><span>Gallery</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><a href="#img1"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&auto=format" loading="lazy" alt="students"></a></div>
+            <div class="gallery-item"><a href="#img2"><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&auto=format" loading="lazy" alt="classroom"></a></div>
+            <div class="gallery-item"><a href="#img3"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&auto=format" loading="lazy" alt="library"></a></div>
+            <div class="gallery-item"><a href="#img4"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&auto=format" loading="lazy" alt="sports"></a></div>
+        </div>
+        <!-- lightbox modals -->
+        <div class="lightbox" id="img1"><a href="#" class="close-lightbox">&times;</a><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&auto=format" class="lightbox-img"></div>
+        <div class="lightbox" id="img2"><a href="#" class="close-lightbox">&times;</a><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=800&auto=format" class="lightbox-img"></div>
+        <div class="lightbox" id="img3"><a href="#" class="close-lightbox">&times;</a><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&auto=format" class="lightbox-img"></div>
+        <div class="lightbox" id="img4"><a href="#" class="close-lightbox">&times;</a><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&auto=format" class="lightbox-img"></div>
+    </section>
+
+    <!-- CONTACT with map link + WhatsApp redirect (UPDATED PHONE: 9517212051) -->
+    <section id="contact" class="container">
+        <h2 class="section-title"><span>Contact</span> Us</h2>
+        <div class="contact-row">
+            <!-- clickable map card - exact coordinates 26°36'54.9"N 83°42'04.6"E -->
+            <a class="map-link-card" href="https://maps.google.com/?q=26.61525,83.70128" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-map-marked-alt"></i>
+                <div class="map-coordinates">
+                    26°36'54.9"N 83°42'04.6"E<br>
+                    <small>JP82+3GR Khaira Banua, Deoria, Uttar Pradesh</small>
+                </div>
+            </a>
+
+            <div style="margin: 0.5rem 0 1.5rem;">
+                <p style="display: flex; gap: 0.8rem; align-items: center; margin-bottom: 1rem;"><i class="fas fa-envelope" style="color:var(--soft-gold); font-size:1.8rem;"></i> bkinternationalschool1@gmail.com</p>
+                <p style="display: flex; gap: 0.8rem;"><i class="fas fa-phone-alt" style="color:var(--soft-gold); font-size:1.8rem;"></i> +91 95172 12051</p>
+            </div>
+
+            <!-- WhatsApp form: redirects with name + message to 9517212051 -->
+            <form id="waForm" class="wa-form" onsubmit="sendWAmessage(event)">
+                <input type="text" id="waName" placeholder="Your name *" required>
+                <textarea id="waMsg" rows="2" placeholder="I'm interested in admission..." required></textarea>
+                <button type="submit" class="wa-send-btn"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+            </form>
+
+            <!-- embedded map (static view) -->
+            <div style="margin-top: 2rem;">
+                <iframe src="https://maps.google.com/maps?q=26.61525,83.70128&z=15&output=embed" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p style="margin: 1.5rem 0 0;">© 2025 BK INTERNATIONAL SCHOOL</p>
+    </footer>
+
+    <!-- WhatsApp chat button (direct number 9517212051) -->
+    <a href="https://wa.me/919517212051" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (mobileMenu.style.display === 'flex') mobileMenu.style.display = 'none';
+            else mobileMenu.style.display = 'flex';
+        });
+        window.closeMenu = function() { mobileMenu.style.display = 'none'; };
+
+        // WhatsApp form redirect to 9517212051
+        function sendWAmessage(event) {
+            event.preventDefault();
+            const name = document.getElementById('waName').value.trim();
+            const msg = document.getElementById('waMsg').value.trim();
+            if (!name || !msg) return;
+            const phone = '919517212051'; // updated school number
+            const text = `Hello, I am ${name}. ${msg}`;
+            const encoded = encodeURIComponent(text);
+            window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
+        }
+
+        // smooth scroll for anchor links (except lightbox)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href.startsWith("#img")) return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
