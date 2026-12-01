@@ -2,708 +2,545 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>BK INTERNATIONAL SCHOOL | vibrant wavy header</title>
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BK INTERNATIONAL SCHOOL - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        /* --- CSS STYLING --- */
         :root {
-            --deep-blue: #0a3b5b;
-            --bright-blue: #1e6f9f;
-            --soft-gold: #d4af37;
-            --light-gold: #f5e7c8;
-            --white: #ffffff;
-            --off-white: #f9fafc;
-            --gray-light: #eef2f6;
-            --text-dark: #1e2b37;
-            --shadow-sm: 0 8px 20px rgba(0,0,0,0.03), 0 2px 8px rgba(0,30,50,0.05);
-            --shadow-hover: 0 20px 30px rgba(0,60,90,0.08);
-            --border-radius-card: 24px;
-            --transition: all 0.25s ease-out;
+            --primary: #4f46e5; --primary-light: #818cf8; --secondary: #0ea5e9;
+            --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+            --bg-main: #f3f4f6; --bg-card: #ffffff; --text-main: #1f2937;
+            --sidebar-bg: #111827;
         }
-        body {
-            font-family: "Inter", sans-serif;
-            background: var(--white);
-            color: var(--text-dark);
-            line-height: 1.5;
-            scroll-behavior: smooth;
-            width: 100%;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
-        h1, h2, h3 {
-            font-family: "Poppins", sans-serif;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
 
-        /* STICKY NAV */
-        .sticky-nav {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(255,255,255,0.92);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-            padding: 0.6rem 1.2rem;
+        /* --- LOGIN SCREEN --- */
+        #loginScreen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #111827, #4f46e5);
+            display: flex; justify-content: center; align-items: center; z-index: 10000;
+            transition: opacity 0.5s ease;
         }
-        .nav-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .login-box {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px);
+            padding: 40px; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            width: 100%; max-width: 400px; text-align: center; border: 1px solid rgba(255,255,255,0.2);
+            position: relative; overflow: hidden;
         }
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
+        .login-box h2 { color: white; margin-bottom: 30px; font-size: 24px; letter-spacing: 1px; }
+        .login-box input {
+            width: 100%; padding: 15px; margin-bottom: 15px; border: none; border-radius: 10px;
+            background: rgba(255,255,255,0.2); color: white; font-size: 14px; transition: 0.3s;
         }
-        .logo-area i {
-            font-size: 1.8rem;
-            color: var(--soft-gold);
+        .login-box input::placeholder { color: #cbd5e1; }
+        .login-box input:focus { outline: none; background: rgba(255,255,255,0.3); box-shadow: 0 0 10px rgba(255,255,255,0.2); }
+        .login-box button {
+            width: 100%; padding: 15px; border: none; border-radius: 10px;
+            background: var(--success); color: white; font-weight: bold; font-size: 16px; cursor: pointer;
+            transition: 0.3s; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
         }
-        .school-logo-text {
-            font-weight: 700;
-            font-size: 1.3rem;
-            line-height: 1.2;
-            color: var(--deep-blue);
+        .login-box button:hover { background: #059669; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6); }
+
+        /* --- LOADING & SUCCESS ANIMATION OVERLAY --- */
+        #loadingOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(17, 24, 39, 0.95); backdrop-filter: blur(10px);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 20000; opacity: 0; visibility: hidden; transition: all 0.4s ease;
         }
-        .school-logo-text span {
+        #loadingOverlay.show { opacity: 1; visibility: visible; }
+
+        .spinner {
+            width: 80px; height: 80px;
+            border: 6px solid rgba(255, 255, 255, 0.1);
+            border-top: 6px solid var(--secondary);
+            border-right: 6px solid var(--primary-light);
+            border-radius: 50%;
+            animation: spin 1s linear infinite, pulseScale 1.5s ease-in-out infinite;
             display: block;
-            font-size: 0.7rem;
-            font-weight: 500;
-            color: var(--soft-gold);
-            letter-spacing: 0.5px;
         }
-        .hamburger {
-            background: none;
-            border: none;
-            font-size: 2rem;
-            color: var(--deep-blue);
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-        .mobile-menu {
-            display: none;
-            flex-direction: column;
-            background: white;
-            margin-top: 0.8rem;
-            padding: 1.2rem;
-            border-radius: 28px;
-            box-shadow: var(--shadow-sm);
-            gap: 1rem;
-        }
-        .mobile-menu a {
-            text-decoration: none;
-            color: var(--deep-blue);
-            font-weight: 600;
-            font-size: 1.2rem;
-            padding: 0.4rem 0;
-            border-bottom: 1px solid var(--gray-light);
-        }
+        .spinner.hide { display: none; }
 
-        /* ===== VIBRANT HEADER with WAVES & FLOATING SHAPES ===== */
-        .hero {
-            position: relative;
-            min-height: 85vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem 1.2rem;
-            text-align: center;
-            color: white;
-            isolation: isolate;
-            overflow: hidden;
-            background: linear-gradient(145deg, #f64f59, #c471ed, #12c2e9);  /* vibrant base like the image concept */
-            background-size: 200% 200%;
-            animation: gradientShift 10s ease infinite;
-        }
+        .success-checkmark { width: 80px; height: 80px; display: none; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .success-checkmark.show { display: block; }
+        
+        .check-icon { width: 80px; height: 80px; position: relative; border-radius: 50%; box-sizing: content-box; border: 4px solid var(--success); }
+        .check-icon::before { content: ''; position: absolute; width: 60px; height: 120px; background: var(--sidebar-bg); top: -20px; left: 20px; border-radius: 100px 0 0 100px; transform-origin: 100% 50%; transform: rotate(-45deg); animation: rotateCircle 0.4s ease-in-out forwards; }
+        .check-icon::after { content: ''; position: absolute; width: 30px; height: 60px; background: var(--sidebar-bg); top: 10px; left: -10px; border-radius: 0 100px 100px 0; transform-origin: 0 50%; transform: rotate(-45deg); animation: rotateCircle 0.4s ease-in-out 0.4s forwards; }
+        .check-icon .check-mark { position: absolute; top: 15px; left: 18px; width: 40px; height: 20px; border-left: 6px solid var(--success); border-bottom: 6px solid var(--success); transform: rotate(-45deg) scale(0); animation: drawCheck 0.4s ease-in-out 0.8s forwards; }
 
-        /* animated wavy overlay (SVG style with CSS) */
-        .hero .wave-bg {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: repeating-linear-gradient( transparent 0px, transparent 25px, rgba(255,255,255,0.08) 25px, rgba(255,215,0,0.12) 35px, transparent 45px);
-            background-size: 100% 70px;
-            pointer-events: none;
-            z-index: 0;
-            animation: waveMove 8s linear infinite;
-            opacity: 0.4;
-        }
+        .loading-text { color: white; margin-top: 20px; font-weight: 500; font-size: 16px; letter-spacing: 1px; }
 
-        /* floating colorful circles / geometric shapes (like the image concept) */
-        .hero .shape {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(4px);
-            border-radius: 50%;
-            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.3);
-            z-index: 0;
-        }
-        .shape1 {
-            width: 180px;
-            height: 180px;
-            top: 10%;
-            left: -30px;
-            background: radial-gradient(circle, #ffb34760, #ff7e5f60);
-            animation: floatAround 18s infinite alternate;
-        }
-        .shape2 {
-            width: 250px;
-            height: 250px;
-            bottom: -50px;
-            right: -50px;
-            background: radial-gradient(circle, #4facfe60, #00f2fe60);
-            animation: floatAround 22s infinite alternate-reverse;
-        }
-        .shape3 {
-            width: 130px;
-            height: 130px;
-            top: 50%;
-            right: 15%;
-            background: radial-gradient(circle, #fbc2eb60, #a6c1ee60);
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            animation: floatAround 14s infinite alternate;
-        }
-        .shape4 {
-            width: 100px;
-            height: 100px;
-            bottom: 20%;
-            left: 10%;
-            background: #ff9a9e60;
-            border-radius: 40% 60% 60% 40% / 40% 50% 50% 60%;
-            animation: floatAround 12s infinite alternate-reverse;
-        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes pulseScale { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+        @keyframes drawCheck { 0% { transform: rotate(-45deg) scale(0); } 100% { transform: rotate(-45deg) scale(1); } }
 
-        @keyframes floatAround {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            100% { transform: translate(30px, -30px) rotate(15deg); }
-        }
+        /* --- MAIN DASHBOARD --- */
+        #dashboardScreen { display: none; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s ease;}
+        #dashboardScreen.show { opacity: 1; }
+        
+        .sidebar { width: 260px; background-color: var(--sidebar-bg); color: white; display: flex; flex-direction: column; z-index: 10; }
+        .logo { padding: 25px 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo h2 { font-size: 20px; font-weight: 700; background: linear-gradient(to right, #818cf8, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo p { font-size: 12px; color: #6b7280; margin-top: 5px; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-menu { padding: 20px 10px; flex: 1; overflow-y: auto; }
+        .nav-btn { display: flex; align-items: center; width: 100%; padding: 15px 20px; background: none; border: none; color: #9ca3af; text-align: left; cursor: pointer; font-size: 15px; font-weight: 500; border-radius: 10px; margin-bottom: 5px; transition: all 0.3s ease; }
+        .nav-btn:hover, .nav-btn.active { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: white; transform: translateX(5px); box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4); }
 
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .header { background: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .header h1 { font-size: 24px; color: var(--sidebar-bg); }
+        .logout-btn { background: var(--danger); color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;}
 
-        @keyframes waveMove {
-            0% { background-position: 0 0; }
-            100% { background-position: 0 70px; }
-        }
+        .section { display: none; padding: 30px; animation: fadeIn 0.5s ease-out forwards; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 600px;
-            text-shadow: 0 8px 30px rgba(0,0,0,0.3);
-            animation: fadeInUp 1s ease-out;
-        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .stat-card { background: var(--bg-card); padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; overflow: hidden; border-left: 5px solid var(--primary); transition: transform 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card h3 { font-size: 14px; color: #6b7280; text-transform: uppercase; }
+        .stat-card p { font-size: 28px; font-weight: 700; color: var(--text-main); margin-top: 10px; }
+        
+        .form-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .form-container h2 { font-size: 20px; color: var(--primary); margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #f3f4f6; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 14px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px 15px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #f9fafb; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); background: white; }
+        
+        .btn { padding: 12px 24px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: 600; transition: all 0.3s; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4); }
+        .btn-success { background: linear-gradient(135deg, #10b981, #059669); }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); }
 
-        .hero h1 {
-            font-size: clamp(2.4rem, 12vw, 4.2rem);
-            line-height: 1.1;
-            font-weight: 700;
-        }
-        .hero .tagline {
-            font-size: 2rem;
-            font-weight: 500;
-            color: #fff9e6;
-            margin: 0.5rem 0 2rem;
-            text-shadow: 0 2px 10px rgba(212,175,55,0.6);
-        }
-        .cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            justify-content: center;
-        }
-
-        @keyframes fadeInUp {
-            0% { opacity: 0; transform: translateY(25px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        .btn {
-            padding: 0.9rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: var(--transition);
-            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
-            display: inline-block;
-            border: none;
-            cursor: pointer;
-        }
-        .btn-primary {
-            background: var(--soft-gold);
-            color: var(--deep-blue);
-        }
-        .btn-primary:active { transform: scale(0.96); background: #c2a02b; }
-        .btn-outline {
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(8px);
-            border: 2px solid white;
-            color: white;
-        }
-        .btn-outline:active { background: rgba(255,255,255,0.4); }
-
-        /* containers */
-        .container {
-            padding: 2.5rem 1.2rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        .section-title {
-            font-size: 2.2rem;
-            text-align: center;
-            margin-bottom: 2rem;
-            color: var(--deep-blue);
-        }
-        .section-title span {
-            color: var(--soft-gold);
-            border-bottom: 4px solid var(--soft-gold);
-            padding-bottom: 6px;
-        }
-
-        /* about cards */
-        .about-cards {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
-        .card {
-            background: white;
-            border-radius: 28px;
-            padding: 2rem 1.8rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid rgba(212,175,55,0.1);
-            transition: var(--transition);
-            text-align: center;
-        }
-        .card:active { transform: scale(0.99); background: #fcfaf5; }
-        .card i { font-size: 2.8rem; color: var(--soft-gold); margin-bottom: 1rem; }
-
-        /* academics grid */
-        .academics-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-        .academic-item {
-            background: var(--off-white);
-            border-radius: 24px;
-            padding: 1.5rem 0.5rem;
-            text-align: center;
-            font-weight: 600;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-        }
-        .academic-item:active { background: #f0f3f7; transform: scale(0.97); }
-        .academic-item h3 { font-size: 1.2rem; color: var(--deep-blue); }
-
-        /* admissions steps */
-        .steps {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            counter-reset: step;
-        }
-        .step {
-            background: var(--light-gold);
-            border-radius: 30px;
-            padding: 1.5rem 1.8rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid rgba(212,175,55,0.3);
-        }
-        .step:before {
-            counter-increment: step;
-            content: counter(step);
-            background: var(--deep-blue);
-            color: white;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.4rem;
-            flex-shrink: 0;
-            border: 3px solid var(--soft-gold);
-        }
-        .apply-highlight { text-align: center; margin: 2rem 0 0; }
-        .btn-apply {
-            background: var(--deep-blue);
-            color: white;
-            font-size: 1.6rem;
-            padding: 1.2rem 2.2rem;
-            border-radius: 60px;
-            font-weight: 700;
-            box-shadow: 0 12px 25px rgba(10,59,91,0.4);
-            display: inline-block;
-            width: 100%;
-            max-width: 360px;
-            text-decoration: none;
-        }
-        .btn-apply:active { background: #135475; transform: scale(0.96); }
-
-        /* gallery */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-        .gallery-item {
-            border-radius: 24px;
-            overflow: hidden;
-            aspect-ratio: 1/1;
-            box-shadow: var(--shadow-sm);
-        }
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s;
-        }
-        .gallery-item:active img { transform: scale(1.05); }
-
-        /* lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.9);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-        }
-        .lightbox:target { display: flex; }
-        .lightbox-img {
-            max-width: 90%;
-            max-height: 70%;
-            border-radius: 30px;
-            border: 4px solid var(--soft-gold);
-        }
-        .close-lightbox {
-            position: absolute;
-            top: 25px; right: 30px;
-            font-size: 3.5rem;
-            color: white;
-            text-decoration: none;
-        }
-
-        /* CONTACT – MAP CARD + WHATSAPP */
-        .contact-row {
-            background: var(--off-white);
-            border-radius: 40px;
-            padding: 2rem 1.5rem;
-            box-shadow: var(--shadow-sm);
-        }
-        .map-link-card {
-            background: white;
-            border-radius: 28px;
-            padding: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            text-decoration: none;
-            color: var(--deep-blue);
-            border: 1px solid rgba(0,0,0,0.04);
-            box-shadow: var(--shadow-sm);
-            margin: 1.5rem 0 2rem;
-            transition: var(--transition);
-        }
-        .map-link-card:active {
-            background: #f0f5fa;
-            transform: scale(0.98);
-        }
-        .map-link-card i {
-            font-size: 2.5rem;
-            color: var(--soft-gold);
-            width: 48px;
-            text-align: center;
-        }
-        .map-coordinates {
-            font-weight: 600;
-            font-size: 1rem;
-            color: #3a5a6f;
-        }
-        .map-coordinates small {
-            display: block;
-            color: var(--deep-blue);
-            font-size: 0.9rem;
-        }
-
-        .wa-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-        .wa-form input, .wa-form textarea {
-            width: 100%;
-            padding: 1.2rem 1.5rem;
-            border-radius: 40px;
-            border: 1px solid #d0dce5;
-            font-size: 1rem;
-            background: white;
-        }
-        .wa-form input:focus, .wa-form textarea:focus {
-            border-color: var(--soft-gold);
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
-        }
-        .wa-send-btn {
-            background: #25d366;
-            color: white;
-            border: none;
-            border-radius: 60px;
-            padding: 1.2rem;
-            font-size: 1.3rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.8rem;
-            cursor: pointer;
-            box-shadow: 0 10px 20px rgba(37,211,102,0.3);
-            transition: var(--transition);
-            width: 100%;
-        }
-        .wa-send-btn:active {
-            background: #128C7E;
-            transform: scale(0.96);
-        }
-        .wa-send-btn i { font-size: 1.8rem; }
-
-        /* footer */
-        .footer {
-            background: var(--deep-blue);
-            color: white;
-            padding: 2rem 1.2rem;
-            text-align: center;
-        }
-        .social-icons a {
-            color: white;
-            font-size: 2.2rem;
-            margin: 0 0.7rem;
-            display: inline-block;
-        }
-        .social-icons a:active { color: var(--soft-gold); transform: scale(1.1); }
-
-        /* whatsapp float */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 25px;
-            right: 15px;
-            background: #25d366;
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            box-shadow: 0 8px 18px rgba(37,211,102,0.3);
-            z-index: 999;
-            text-decoration: none;
-        }
-        .whatsapp-float:active { transform: scale(0.9); background: #128C7E; }
-
-        iframe { width: 100%; border: 0; border-radius: 30px; height: 200px; }
+        .table-container { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow-x: auto; padding: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #f3f4f6; font-size: 14px; }
+        th { background-color: #f9fafb; color: #6b7280; font-weight: 600; text-transform: uppercase; }
+        
+        .toast { position: fixed; bottom: -100px; right: 30px; background: var(--success); color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4); font-weight: 500; display: flex; align-items: center; gap: 10px; transition: bottom 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); z-index: 30000; }
+        .toast.show { bottom: 30px; }
+        .toast.error { background: var(--danger); box-shadow: 0 10px 30px rgba(239, 68, 68, 0.4); }
     </style>
 </head>
 <body>
-    <!-- Sticky nav -->
-    <nav class="sticky-nav">
-        <div class="nav-container">
-            <div class="logo-area">
-                <i class="fas fa-school"></i>
-                <div class="school-logo-text">BK INTERNATIONAL <span>Shaping Future Leaders</span></div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen">
+        <div class="login-box">
+            <h2>Admin Login</h2>
+            <input type="email" id="loginEmail" placeholder="Enter Admin Email" value="bkinternationalschool@gmail.com">
+            <input type="password" id="loginPassword" placeholder="Enter Password">
+            <button onclick="loginUser()">Secure Login</button>
+        </div>
+    </div>
+
+    <!-- LOADING & SUCCESS ANIMATION OVERLAY -->
+    <div id="loadingOverlay">
+        <div class="spinner" id="loginSpinner"></div>
+        <div class="success-checkmark" id="successCheck">
+            <div class="check-icon"><span class="check-mark"></span></div>
+        </div>
+        <div class="loading-text" id="loadingText">Verifying Credentials...</div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="dashboardScreen">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>BK INTERNATIONAL</h2>
+                <p>Admin Portal</p>
             </div>
-            <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
-        </div>
-        <div class="mobile-menu" id="mobileMenu">
-            <a href="#home" onclick="closeMenu()">Home</a>
-            <a href="#about" onclick="closeMenu()">About</a>
-            <a href="#academics" onclick="closeMenu()">Academics</a>
-            <a href="#admissions" onclick="closeMenu()">Admissions</a>
-            <a href="#gallery" onclick="closeMenu()">Gallery</a>
-            <a href="#contact" onclick="closeMenu()">Contact</a>
-        </div>
-    </nav>
-
-    <!-- HERO with VIBRANT BACKGROUND + WAVY ANIMATION (based on the image concept) -->
-    <section id="home" class="hero">
-        <!-- Wavy pattern overlay (moment) -->
-        <div class="wave-bg"></div>
-        <!-- floating colorful shapes (like vector art) -->
-        <div class="shape shape1"></div>
-        <div class="shape shape2"></div>
-        <div class="shape shape3"></div>
-        <div class="shape shape4"></div>
-
-        <div class="hero-content">
-            <h1>BK INTERNATIONAL SCHOOL</h1>
-            <div class="tagline">"Shaping Future Leaders"</div>
-            <div class="cta-group">
-                <a href="#admissions" class="btn btn-primary">📘 Admissions Open</a>
-                <a href="#contact" class="btn btn-outline">📞 Contact Us</a>
+            <div class="nav-menu">
+                <button class="nav-btn active" onclick="showSection('dashboard', this)">📊 Dashboard</button>
+                <button class="nav-btn" onclick="showSection('admission', this)">👨‍🎓 New Admission</button>
+                <button class="nav-btn" onclick="showSection('studentList', this)">📋 Student Directory</button>
+                <button class="nav-btn" onclick="showSection('fees', this)">💰 Fees Collection</button>
+                <button class="nav-btn" onclick="showSection('salary', this)">💼 Teacher Salary</button>
             </div>
         </div>
-    </section>
 
-    <!-- About Us -->
-    <section id="about" class="container">
-        <h2 class="section-title"><span>About</span> Us</h2>
-        <div class="about-cards">
-            <div class="card"><i class="fas fa-gem"></i><h3>Our Mission</h3><p>Empower with knowledge & values.</p></div>
-            <div class="card"><i class="fas fa-eye"></i><h3>Our Vision</h3><p>Excel in Eastern U.P. with character.</p></div>
-            <div class="card"><i class="fas fa-heart"></i><h3>Core Values</h3><p>Integrity, curiosity, respect.</p></div>
-        </div>
-    </section>
+        <div class="main-content">
+            <div class="header">
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <button class="logout-btn" onclick="logoutUser()">Logout</button>
+            </div>
 
-    <!-- Academics -->
-    <section id="academics" class="container" style="background: var(--off-white); border-radius: 50px;">
-        <h2 class="section-title"><span>Academics</span></h2>
-        <div class="academics-grid">
-            <div class="academic-item"><h3>Pre-Primary</h3><p>Play way</p></div>
-            <div class="academic-item"><h3>Primary (I-V)</h3><p>Integrated</p></div>
-            <div class="academic-item"><h3>Middle (VI-VIII)</h3><p>Enrichment</p></div>
-            <div class="academic-item"><h3>Secondary (IX-X)</h3><p>CBSE pattern</p></div>
-            <div class="academic-item"><h3>Sr. Secondary</h3><p>Sci/Com</p></div>
-            <div class="academic-item"><h3>Co-curricular</h3><p>Sports, Art</p></div>
-        </div>
-    </section>
-
-    <!-- Admissions -->
-    <section id="admissions" class="container">
-        <h2 class="section-title"><span>Admissions</span> 2025</h2>
-        <div class="steps">
-            <div class="step">Inquiry & registration</div>
-            <div class="step">Interaction / Assessment</div>
-            <div class="step">Document submission</div>
-            <div class="step">Fee payment & confirmation</div>
-        </div>
-        <div class="apply-highlight">
-            <a href="#contact" class="btn-apply">✨ APPLY NOW ✨</a>
-        </div>
-    </section>
-
-    <!-- Gallery -->
-    <section id="gallery" class="container">
-        <h2 class="section-title"><span>Gallery</span></h2>
-        <div class="gallery-grid">
-            <div class="gallery-item"><a href="#img1"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&auto=format" loading="lazy" alt="students"></a></div>
-            <div class="gallery-item"><a href="#img2"><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&auto=format" loading="lazy" alt="classroom"></a></div>
-            <div class="gallery-item"><a href="#img3"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&auto=format" loading="lazy" alt="library"></a></div>
-            <div class="gallery-item"><a href="#img4"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&auto=format" loading="lazy" alt="sports"></a></div>
-        </div>
-        <!-- lightbox modals -->
-        <div class="lightbox" id="img1"><a href="#" class="close-lightbox">&times;</a><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&auto=format" class="lightbox-img"></div>
-        <div class="lightbox" id="img2"><a href="#" class="close-lightbox">&times;</a><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=800&auto=format" class="lightbox-img"></div>
-        <div class="lightbox" id="img3"><a href="#" class="close-lightbox">&times;</a><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&auto=format" class="lightbox-img"></div>
-        <div class="lightbox" id="img4"><a href="#" class="close-lightbox">&times;</a><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&auto=format" class="lightbox-img"></div>
-    </section>
-
-    <!-- CONTACT with map link + WhatsApp redirect (UPDATED PHONE: 9517212051) -->
-    <section id="contact" class="container">
-        <h2 class="section-title"><span>Contact</span> Us</h2>
-        <div class="contact-row">
-            <!-- clickable map card - exact coordinates 26°36'54.9"N 83°42'04.6"E -->
-            <a class="map-link-card" href="https://maps.google.com/?q=26.61525,83.70128" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-map-marked-alt"></i>
-                <div class="map-coordinates">
-                    26°36'54.9"N 83°42'04.6"E<br>
-                    <small>JP82+3GR Khaira Banua, Deoria, Uttar Pradesh</small>
+            <div id="dashboard" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card"><h3>Total Students</h3><p id="totalStudents">0</p></div>
+                    <div class="stat-card" style="border-left-color: var(--success);"><h3>Total Fees Collected</h3><p id="totalFeesCollected">₹0</p></div>
+                    <div class="stat-card" style="border-left-color: var(--danger);"><h3>Pending Fees</h3><p id="totalFeesPending">₹0</p></div>
+                    <div class="stat-card" style="border-left-color: var(--warning);"><h3>Total Teachers</h3><p id="totalTeachers">0</p></div>
                 </div>
-            </a>
-
-            <div style="margin: 0.5rem 0 1.5rem;">
-                <p style="display: flex; gap: 0.8rem; align-items: center; margin-bottom: 1rem;"><i class="fas fa-envelope" style="color:var(--soft-gold); font-size:1.8rem;"></i> bkinternationalschool1@gmail.com</p>
-                <p style="display: flex; gap: 0.8rem;"><i class="fas fa-phone-alt" style="color:var(--soft-gold); font-size:1.8rem;"></i> +91 95172 12051</p>
             </div>
 
-            <!-- WhatsApp form: redirects with name + message to 9517212051 -->
-            <form id="waForm" class="wa-form" onsubmit="sendWAmessage(event)">
-                <input type="text" id="waName" placeholder="Your name *" required>
-                <textarea id="waMsg" rows="2" placeholder="I'm interested in admission..." required></textarea>
-                <button type="submit" class="wa-send-btn"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
-            </form>
+            <div id="admission" class="section">
+                <div class="form-container">
+                    <h2>Register New Student</h2>
+                    <form id="admissionForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group"><label>Student Name *</label><input type="text" id="sName" required></div>
+                            <div class="form-group"><label>Father's Name *</label><input type="text" id="sFather" required></div>
+                            <div class="form-group"><label>Class *</label>
+                                <select id="sClass" required>
+                                    <option value="Nursery">Nursery</option><option value="1">Class 1</option>
+                                    <option value="5">Class 5</option><option value="10">Class 10</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Mobile Number *</label><input type="tel" id="sMobile" required></div>
+                            <div class="form-group"><label>Total Annual Fees (₹) *</label><input type="number" id="sTotalFees" required></div>
+                            <div class="form-group"><label>Initial Fees Paid (₹)</label><input type="number" id="sPaidFees" value="0"></div>
+                        </div>
+                        
+                        <h3 style="margin-top: 20px; margin-bottom: 15px; color: var(--primary); font-size: 16px;">📁 Required Documents</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: #f9fafb; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                            <div class="form-group"><label>Aadhar Card (PDF/Image)</label><input type="file" id="docAadhar"></div>
+                            <div class="form-group"><label>Birth Certificate</label><input type="file" id="docBirth"></div>
+                            <div class="form-group"><label>Previous Marksheet</label><input type="file" id="docMarksheet"></div>
+                            <div class="form-group"><label>Transfer Certificate (TC)</label><input type="file" id="docTC"></div>
+                            <div class="form-group"><label>Passport Size Photo</label><input type="file" id="docPhoto"></div>
+                            <div class="form-group"><label>Caste Certificate (Optional)</label><input type="file" id="docCaste"></div>
+                        </div>
 
-            <!-- embedded map (static view) -->
-            <div style="margin-top: 2rem;">
-                <iframe src="https://maps.google.com/maps?q=26.61525,83.70128&z=15&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                        <button type="submit" class="btn btn-success" style="width: 100%;">✅ Confirm Admission & Save Data</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="studentList" class="section">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Name</th><th>Class</th><th>Total Fees</th><th>Paid</th><th>Pending</th><th>Docs</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="studentListTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="fees" class="section">
+                <div class="form-container">
+                    <h2>Record Fees Payment</h2>
+                    <form id="feesForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group"><label>Select Student *</label><select id="feeStudentId" required></select></div>
+                            <div class="form-group"><label>Amount Received (₹) *</label><input type="number" id="feeAmount" required></div>
+                        </div>
+                        <button type="submit" class="btn">💵 Update Payment</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="salary" class="section">
+                <div class="form-container">
+                    <h2>Add Teacher / Update Salary</h2>
+                    <form id="salaryForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                            <div class="form-group"><label>Teacher Name *</label><input type="text" id="tName" required></div>
+                            <div class="form-group"><label>Monthly Salary (₹) *</label><input type="number" id="tSalary" required></div>
+                            <div class="form-group"><label>Status</label><select id="tStatus"><option value="Pending">Pending</option><option value="Paid">Paid</option></select></div>
+                        </div>
+                        <button type="submit" class="btn">Save Teacher Record</button>
+                    </form>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="social-icons">
-            <a href="#"><i class="fab fa-facebook"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-youtube"></i></a>
-        </div>
-        <p style="margin: 1.5rem 0 0;">© 2025 BK INTERNATIONAL SCHOOL</p>
-    </footer>
+    <div id="toast" class="toast"><span>✅</span> <span id="toastMsg">Success!</span></div>
 
-    <!-- WhatsApp chat button (direct number 9517212051) -->
-    <a href="https://wa.me/919517212051" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <!-- --- JAVASCRIPT & FIREBASE LOGIC --- -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
-    <script>
-        // Hamburger menu toggle
-        const hamburger = document.getElementById('hamburgerBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        hamburger.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (mobileMenu.style.display === 'flex') mobileMenu.style.display = 'none';
-            else mobileMenu.style.display = 'flex';
-        });
-        window.closeMenu = function() { mobileMenu.style.display = 'none'; };
+        // आपका Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD14qyJE5EnQ6hd3jIJCWNFo22Tavk1yhc",
+            authDomain: "bk-international-school.firebaseapp.com",
+            projectId: "bk-international-school",
+            storageBucket: "bk-international-school.firebasestorage.app",
+            messagingSenderId: "395293925309",
+            appId: "1:395293925309:web:d67ecf95eee0efd7527cd4",
+            databaseURL: "https://bk-international-school-default-rtdb.firebaseio.com/"
+        };
 
-        // WhatsApp form redirect to 9517212051
-        function sendWAmessage(event) {
-            event.preventDefault();
-            const name = document.getElementById('waName').value.trim();
-            const msg = document.getElementById('waMsg').value.trim();
-            if (!name || !msg) return;
-            const phone = '919517212051'; // updated school number
-            const text = `Hello, I am ${name}. ${msg}`;
-            const encoded = encodeURIComponent(text);
-            window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
+        // बेसिक चेक: क्या API Key सही है?
+        if (!firebaseConfig.apiKey || firebaseConfig.apiKey.length < 20) {
+            alert("Error: Invalid Firebase API Key. Please check your Firebase configuration.");
         }
 
-        // smooth scroll for anchor links (except lightbox)
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                if (href === "#" || href.startsWith("#img")) return;
-                e.preventDefault();
-                const target = document.querySelector(href);
-                if (target) target.scrollIntoView({ behavior: 'smooth' });
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        let students = [];
+        let teachers = [];
+        let isAuthReady = false;
+
+        // --- SUCCESS SOUND GENERATOR ---
+        function playSuccessSound() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                const audioCtx = new AudioContext();
+                const playTone = (freq, startTime, duration) => {
+                    const osc = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gainNode.gain.setValueAtTime(0, startTime);
+                    gainNode.gain.linearRampToValueAtTime(0.3, startTime + 0.05);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                    osc.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + duration);
+                };
+                const now = audioCtx.currentTime;
+                playTone(523.25, now, 0.4);
+                playTone(659.25, now + 0.1, 0.5);
+                playTone(783.99, now + 0.2, 0.6);
+            } catch (e) { console.log("Audio blocked", e); }
+        }
+
+        // --- LOGIN FUNCTION ---
+        window.loginUser = function() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if(!email || !password) return showToast("Please enter email and password", "error");
+
+            const overlay = document.getElementById('loadingOverlay');
+            const spinner = document.getElementById('loginSpinner');
+            const successCheck = document.getElementById('successCheck');
+            const loadingText = document.getElementById('loadingText');
+            
+            overlay.classList.add('show');
+            spinner.classList.remove('hide');
+            successCheck.classList.remove('show');
+            loadingText.innerText = "Verifying Credentials...";
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then(() => {
+                    spinner.classList.add('hide');
+                    successCheck.classList.add('show');
+                    loadingText.innerText = "Login Successful!";
+                    playSuccessSound();
+                    setTimeout(() => { overlay.classList.remove('show'); }, 1500); 
+                })
+                .catch((error) => {
+                    overlay.classList.remove('show');
+                    showToast(`Error: ${error.code}`, "error");
+                    console.error("Login Error:", error.code, error.message);
+                });
+        };
+
+        window.logoutUser = function() {
+            signOut(auth).then(() => showToast("Logged Out"));
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            const loginScreen = document.getElementById('loginScreen');
+            const dashboardScreen = document.getElementById('dashboardScreen');
+            
+            if (user) {
+                loginScreen.style.opacity = '0';
+                setTimeout(() => { loginScreen.style.display = 'none'; }, 500);
+                dashboardScreen.style.display = 'flex';
+                setTimeout(() => { dashboardScreen.classList.add('show'); }, 100);
+                isAuthReady = true;
+                loadDataFromFirebase();
+            } else {
+                loginScreen.style.display = 'flex';
+                setTimeout(() => { loginScreen.style.opacity = '1'; }, 50);
+                dashboardScreen.classList.remove('show');
+                setTimeout(() => { dashboardScreen.style.display = 'none'; }, 500);
+                isAuthReady = false;
+            }
+        });
+
+        function loadDataFromFirebase() {
+            const studentsRef = ref(db, 'students');
+            onValue(studentsRef, (snapshot) => {
+                students = [];
+                snapshot.forEach((childSnapshot) => {
+                    students.push({ firebaseKey: childSnapshot.key, ...childSnapshot.val() });
+                });
+                updateUI();
+            });
+
+            const teachersRef = ref(db, 'teachers');
+            onValue(teachersRef, (snapshot) => {
+                teachers = [];
+                snapshot.forEach((childSnapshot) => {
+                    teachers.push({ firebaseKey: childSnapshot.key, ...childSnapshot.val() });
+                });
+                updateUI();
+            });
+        }
+
+        function getBase64(file) {
+            return new Promise((resolve, reject) => {
+                if (!file) return resolve(null);
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        document.getElementById('admissionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if(!isAuthReady) return showToast("Wait, connecting to database...", "error");
+            showToast("Uploading Data... Please wait", "success");
+            playSuccessSound(); 
+
+            const aadharBase64 = await getBase64(document.getElementById('docAadhar').files[0]);
+            const birthBase64 = await getBase64(document.getElementById('docBirth').files[0]);
+            const marksheetBase64 = await getBase64(document.getElementById('docMarksheet').files[0]);
+            const tcBase64 = await getBase64(document.getElementById('docTC').files[0]);
+            const photoBase64 = await getBase64(document.getElementById('docPhoto').files[0]);
+            const casteBase64 = await getBase64(document.getElementById('docCaste').files[0]);
+
+            const newStudent = {
+                id: 'BK-' + Math.floor(1000 + Math.random() * 9000),
+                name: document.getElementById('sName').value,
+                father: document.getElementById('sFather').value,
+                class: document.getElementById('sClass').value,
+                mobile: document.getElementById('sMobile').value,
+                totalFees: Number(document.getElementById('sTotalFees').value),
+                paidFees: Number(document.getElementById('sPaidFees').value),
+                date: new Date().toLocaleDateString('en-GB'),
+                docs: { aadhar: aadharBase64, birth: birthBase64, marksheet: marksheetBase64, tc: tcBase64, photo: photoBase64, caste: casteBase64 }
+            };
+
+            const newStudentRef = push(ref(db, 'students'));
+            set(newStudentRef, newStudent)
+                .then(() => {
+                    showToast(`Student Admitted! ID: ${newStudent.id}`);
+                    this.reset();
+                    showSection('studentList', document.querySelectorAll('.nav-btn')[2]); 
+                })
+                .catch((err) => showToast(err.message, "error"));
+        });
+
+        document.getElementById('feesForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const studentId = document.getElementById('feeStudentId').value;
+            const amount = Number(document.getElementById('feeAmount').value);
+            const student = students.find(s => s.id === studentId);
+            
+            if(student) {
+                const newPaidAmount = student.paidFees + amount;
+                update(ref(db, 'students/' + student.firebaseKey), { paidFees: newPaidAmount })
+                    .then(() => {
+                        showToast(`₹${amount} Fees Received!`);
+                        playSuccessSound();
+                        this.reset();
+                    });
+            }
+        });
+
+        document.getElementById('salaryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newTeacher = {
+                id: 'T-' + Date.now(),
+                name: document.getElementById('tName').value,
+                salary: Number(document.getElementById('tSalary').value),
+                status: document.getElementById('tStatus').value
+            };
+            const newTeacherRef = push(ref(db, 'teachers'));
+            set(newTeacherRef, newTeacher).then(() => {
+                showToast("Teacher Record Saved!");
+                playSuccessSound();
+                this.reset();
             });
         });
+
+        window.toggleSalaryStatus = function(firebaseKey, currentStatus) {
+            const newStatus = currentStatus === 'Paid' ? 'Pending' : 'Paid';
+            update(ref(db, 'teachers/' + firebaseKey), { status: newStatus })
+                .then(() => showToast(`Salary marked as ${newStatus}`));
+        };
+
+        window.deleteStudent = function(firebaseKey) {
+            if(confirm("Delete this student permanently?")) {
+                remove(ref(db, 'students/' + firebaseKey))
+                    .then(() => showToast("Student Deleted", "error"));
+            }
+        };
+
+        window.viewDocument = function(base64Data) {
+            if(!base64Data || base64Data === 'null') return showToast("Document not uploaded!", "error");
+            const win = window.open();
+            win.document.write('<iframe src="' + base64Data + '" frameborder="0" style="border:0; top:0px; left:0px; bottom:0px; right:0px; width:100%; height:100%;" allowfullscreen></iframe>');
+        };
+
+        function updateUI() {
+            let totalCollected = students.reduce((sum, s) => sum + s.paidFees, 0);
+            let totalPending = students.reduce((sum, s) => sum + (s.totalFees - s.paidFees), 0);
+            
+            document.getElementById('totalStudents').innerText = students.length;
+            document.getElementById('totalFeesCollected').innerText = '₹' + totalCollected.toLocaleString();
+            document.getElementById('totalFeesPending').innerText = '₹' + totalPending.toLocaleString();
+            document.getElementById('totalTeachers').innerText = teachers.length;
+
+            const studentTable = document.getElementById('studentListTable');
+            studentTable.innerHTML = students.map(s => `
+                <tr>
+                    <td><b>${s.id}</b></td>
+                    <td>${s.name} <br><small>S/O: ${s.father}</small></td>
+                    <td>${s.class}</td>
+                    <td>₹${s.totalFees}</td>
+                    <td style="color: green; font-weight: 600;">₹${s.paidFees}</td>
+                    <td style="color: red; font-weight: 600;">₹${s.totalFees - s.paidFees}</td>
+                    <td>
+                        <button class="btn btn-warning" style="padding: 4px 8px; font-size: 11px;" onclick="viewDocument('${s.docs.aadhar}')">Aadhar</button>
+                        <button class="btn btn-warning" style="padding: 4px 8px; font-size: 11px;" onclick="viewDocument('${s.docs.marksheet}')">Marksheet</button>
+                    </td>
+                    <td><button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="deleteStudent('${s.firebaseKey}')">Delete</button></td>
+                </tr>
+            `).join('');
+
+            const feeDropdown = document.getElementById('feeStudentId');
+            feeDropdown.innerHTML = '<option value="">-- Choose Student --</option>' + 
+                students.map(s => `<option value="${s.id}">${s.name} (${s.class}) - Pending: ₹${s.totalFees - s.paidFees}</option>`).join('');
+
+            const salaryTable = document.getElementById('salaryTable');
+            if(salaryTable) {
+                salaryTable.innerHTML = teachers.map(t => `
+                    <tr>
+                        <td><b>${t.name}</b></td>
+                        <td>₹${t.salary.toLocaleString()}</td>
+                        <td><span style="background: ${t.status === 'Paid' ? '#d1fae5' : '#fee2e2'}; color: ${t.status === 'Paid' ? '#065f46' : '#991b1b'}; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">${t.status}</span></td>
+                        <td><button class="btn ${t.status === 'Paid' ? 'btn-warning' : 'btn-success'}" style="padding: 6px 12px; font-size: 12px;" onclick="toggleSalaryStatus('${t.firebaseKey}', '${t.status}')">Mark ${t.status === 'Paid' ? 'Pending' : 'Paid'}</button></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = message;
+            toast.className = `toast show ${type === 'error' ? 'error' : ''}`;
+            setTimeout(() => toast.classList.remove('show'), 4000); 
+        }
+
+        window.showSection = function(id, btnElement) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(btnElement) btnElement.classList.add('active');
+            const titles = { dashboard: 'Dashboard Overview', admission: 'New Student Admission', studentList: 'Student Directory', fees: 'Fees Collection', salary: 'Teacher Salary Management' };
+            document.getElementById('pageTitle').innerText = titles[id];
+        }
     </script>
 </body>
-</html>
+    </html>
