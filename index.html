@@ -271,11 +271,6 @@
             databaseURL: "https://bk-international-school-default-rtdb.firebaseio.com/"
         };
 
-        // बेसिक चेक: क्या API Key सही है?
-        if (!firebaseConfig.apiKey || firebaseConfig.apiKey.length < 20) {
-            alert("Error: Invalid Firebase API Key. Please check your Firebase configuration.");
-        }
-
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getDatabase(app);
@@ -336,8 +331,21 @@
                 })
                 .catch((error) => {
                     overlay.classList.remove('show');
-                    showToast(`Error: ${error.code}`, "error");
-                    console.error("Login Error:", error.code, error.message);
+                    
+                    // ==== यहाँ मैंने असली एरर दिखाने का सेटअप किया है ====
+                    let errorMsg = "Login Failed";
+                    if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password') {
+                        errorMsg = "Wrong Password! (गलत पासवर्ड)";
+                    } else if (error.code === 'auth/user-not-found') {
+                        errorMsg = "User Not Found! (यह ईमेल रजिस्टर नहीं है)";
+                    } else if (error.code === 'auth/too-many-requests') {
+                        errorMsg = "Too many failed attempts. Try again later.";
+                    } else {
+                        errorMsg = error.code; 
+                    }
+                    
+                    showToast(errorMsg, "error");
+                    console.error("Login Error Details:", error);
                 });
         };
 
@@ -530,7 +538,7 @@
             const toastMsg = document.getElementById('toastMsg');
             toastMsg.innerText = message;
             toast.className = `toast show ${type === 'error' ? 'error' : ''}`;
-            setTimeout(() => toast.classList.remove('show'), 4000); 
+            setTimeout(() => toast.classList.remove('show'), 5000); // 5 सेकंड तक एरर दिखेगा
         }
 
         window.showSection = function(id, btnElement) {
