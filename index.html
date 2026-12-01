@@ -6,7 +6,6 @@
     <title>BK INTERNATIONAL SCHOOL - Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* --- CSS STYLING --- */
         :root {
             --primary: #4f46e5; --primary-light: #818cf8; --secondary: #0ea5e9;
             --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
@@ -65,7 +64,6 @@
 
         .success-checkmark { width: 80px; height: 80px; display: none; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
         .success-checkmark.show { display: block; }
-        
         .check-icon { width: 80px; height: 80px; position: relative; border-radius: 50%; box-sizing: content-box; border: 4px solid var(--success); }
         .check-icon::before { content: ''; position: absolute; width: 60px; height: 120px; background: var(--sidebar-bg); top: -20px; left: 20px; border-radius: 100px 0 0 100px; transform-origin: 100% 50%; transform: rotate(-45deg); animation: rotateCircle 0.4s ease-in-out forwards; }
         .check-icon::after { content: ''; position: absolute; width: 30px; height: 60px; background: var(--sidebar-bg); top: 10px; left: -10px; border-radius: 0 100px 100px 0; transform-origin: 0 50%; transform: rotate(-45deg); animation: rotateCircle 0.4s ease-in-out 0.4s forwards; }
@@ -116,13 +114,14 @@
         .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4); }
         .btn-success { background: linear-gradient(135deg, #10b981, #059669); }
         .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .btn-warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
 
         .table-container { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow-x: auto; padding: 10px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { padding: 15px; text-align: left; border-bottom: 1px solid #f3f4f6; font-size: 14px; }
         th { background-color: #f9fafb; color: #6b7280; font-weight: 600; text-transform: uppercase; }
         
-        .toast { position: fixed; bottom: -100px; right: 30px; background: var(--success); color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4); font-weight: 500; display: flex; align-items: center; gap: 10px; transition: bottom 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); z-index: 30000; }
+        .toast { position: fixed; bottom: -100px; right: 30px; background: var(--success); color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4); font-weight: 500; display: flex; align-items: center; gap: 10px; transition: bottom 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); z-index: 30000; max-width: 400px; }
         .toast.show { bottom: 30px; }
         .toast.error { background: var(--danger); box-shadow: 0 10px 30px rgba(239, 68, 68, 0.4); }
     </style>
@@ -135,7 +134,7 @@
             <h2>Admin Login</h2>
             <input type="email" id="loginEmail" placeholder="Enter Admin Email" value="bkinternationalschool@gmail.com">
             <input type="password" id="loginPassword" placeholder="Enter Password">
-            <button onclick="loginUser()">Secure Login</button>
+            <button onclick="loginUser()">🔐 Secure Login</button>
         </div>
     </div>
 
@@ -167,7 +166,9 @@
         <div class="main-content">
             <div class="header">
                 <h1 id="pageTitle">Dashboard Overview</h1>
-                <button class="logout-btn" onclick="logoutUser()">Logout</button>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <button class="logout-btn" onclick="logoutUser()">Logout</button>
+                </div>
             </div>
 
             <div id="dashboard" class="section active">
@@ -257,23 +258,36 @@
     <!-- --- JAVASCRIPT & FIREBASE LOGIC --- -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-analytics.js";
+        import { 
+            getAuth, 
+            signInWithEmailAndPassword, 
+            onAuthStateChanged, 
+            signOut 
+        } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
         import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
-        // आपका Firebase Configuration
+        // ✅ आपकी सही Firebase Configuration
         const firebaseConfig = {
-            apiKey: "AIzaSyD14qyJE5EnQ6hd3jIJCWNFo22Tavk1yhc",
+            apiKey: "AIzaSyD14qyjESEhq6hd3jIJcQWFo22Tavkiyhc",
             authDomain: "bk-international-school.firebaseapp.com",
+            databaseURL: "https://bk-international-school-default-rtdb.firebaseio.com",
             projectId: "bk-international-school",
             storageBucket: "bk-international-school.firebasestorage.app",
             messagingSenderId: "395293925309",
             appId: "1:395293925309:web:d67ecf95eee0efd7527cd4",
-            databaseURL: "https://bk-international-school-default-rtdb.firebaseio.com/"
+            measurementId: "G-0TGQS1XPB8"
         };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getDatabase(app);
+        
+        try {
+            const analytics = getAnalytics(app);
+        } catch (e) {
+            console.log("Analytics blocked", e);
+        }
 
         let students = [];
         let teachers = [];
@@ -304,35 +318,42 @@
             } catch (e) { console.log("Audio blocked", e); }
         }
 
+        // --- OVERLAY HELPERS ---
+        function showOverlay(message) {
+            const overlay = document.getElementById('loadingOverlay');
+            document.getElementById('loginSpinner').classList.remove('hide');
+            document.getElementById('successCheck').classList.remove('show');
+            document.getElementById('loadingText').innerText = message;
+            overlay.classList.add('show');
+        }
+        function showSuccessOverlay(message) {
+            document.getElementById('loginSpinner').classList.add('hide');
+            document.getElementById('successCheck').classList.add('show');
+            document.getElementById('loadingText').innerText = message;
+            playSuccessSound();
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.remove('show');
+            }, 1500);
+        }
+        function hideOverlay() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+
         // --- LOGIN FUNCTION ---
-        window.loginUser = function() {
-            const email = document.getElementById('loginEmail').value;
+        window.loginUser = function () {
+            const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value;
             
             if(!email || !password) return showToast("Please enter email and password", "error");
 
-            const overlay = document.getElementById('loadingOverlay');
-            const spinner = document.getElementById('loginSpinner');
-            const successCheck = document.getElementById('successCheck');
-            const loadingText = document.getElementById('loadingText');
-            
-            overlay.classList.add('show');
-            spinner.classList.remove('hide');
-            successCheck.classList.remove('show');
-            loadingText.innerText = "Verifying Credentials...";
+            showOverlay("Verifying Credentials...");
 
             signInWithEmailAndPassword(auth, email, password)
                 .then(() => {
-                    spinner.classList.add('hide');
-                    successCheck.classList.add('show');
-                    loadingText.innerText = "Login Successful!";
-                    playSuccessSound();
-                    setTimeout(() => { overlay.classList.remove('show'); }, 1500); 
+                    showSuccessOverlay("Login Successful!");
                 })
                 .catch((error) => {
-                    overlay.classList.remove('show');
-                    
-                    // ==== यहाँ मैंने असली एरर दिखाने का सेटअप किया है ====
+                    hideOverlay();
                     let errorMsg = "Login Failed";
                     if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password') {
                         errorMsg = "Wrong Password! (गलत पासवर्ड)";
@@ -343,7 +364,6 @@
                     } else {
                         errorMsg = error.code; 
                     }
-                    
                     showToast(errorMsg, "error");
                     console.error("Login Error Details:", error);
                 });
@@ -353,6 +373,7 @@
             signOut(auth).then(() => showToast("Logged Out"));
         };
 
+        // --- AUTH STATE OBSERVER ---
         onAuthStateChanged(auth, (user) => {
             const loginScreen = document.getElementById('loginScreen');
             const dashboardScreen = document.getElementById('dashboardScreen');
@@ -363,6 +384,10 @@
                 dashboardScreen.style.display = 'flex';
                 setTimeout(() => { dashboardScreen.classList.add('show'); }, 100);
                 isAuthReady = true;
+                
+                // Clear password field
+                document.getElementById('loginPassword').value = '';
+
                 loadDataFromFirebase();
             } else {
                 loginScreen.style.display = 'flex';
@@ -538,7 +563,7 @@
             const toastMsg = document.getElementById('toastMsg');
             toastMsg.innerText = message;
             toast.className = `toast show ${type === 'error' ? 'error' : ''}`;
-            setTimeout(() => toast.classList.remove('show'), 5000); // 5 सेकंड तक एरर दिखेगा
+            setTimeout(() => toast.classList.remove('show'), 5000); 
         }
 
         window.showSection = function(id, btnElement) {
@@ -551,4 +576,4 @@
         }
     </script>
 </body>
-    </html>
+                                                                        </html>
