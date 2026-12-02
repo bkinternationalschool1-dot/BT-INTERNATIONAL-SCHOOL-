@@ -460,21 +460,76 @@
             }
         });
 
+        // ==================== FIXED DATA LOADING ====================
         function loadDataFromFirebase() {
+            // Load Students
             onValue(ref(db, 'students'), (snapshot) => {
                 students = [];
-                snapshot.forEach((child) => students.push({ firebaseKey: child.key, ...child.val() }));
+                if (snapshot.exists()) {
+                    snapshot.forEach((child) => {
+                        const data = child.val();
+                        students.push({ 
+                            firebaseKey: child.key, 
+                            ...data,
+                            id: String(data.id || ''),
+                            name: data.name || 'Unknown',
+                            father: data.father || '',
+                            class: String(data.class || ''),
+                            mobile: data.mobile || '',
+                            totalFees: Number(data.totalFees) || 0,
+                            paidFees: Number(data.paidFees) || 0,
+                            photo: data.photo || null,
+                            docs: data.docs || {}
+                        });
+                    });
+                }
+                console.log('✅ Students loaded:', students.length, students);
                 updateUI();
+            }, (error) => {
+                console.error('❌ Students load error:', error);
+                showToast('Error loading students: ' + error.message, 'error');
             });
+
+            // Load Teachers
             onValue(ref(db, 'teachers'), (snapshot) => {
                 teachers = [];
-                snapshot.forEach((child) => teachers.push({ firebaseKey: child.key, ...child.val() }));
+                if (snapshot.exists()) {
+                    snapshot.forEach((child) => {
+                        const data = child.val();
+                        teachers.push({ 
+                            firebaseKey: child.key, 
+                            ...data,
+                            id: String(data.id || ''),
+                            name: data.name || 'Unknown',
+                            qualification: data.qualification || '',
+                            mobile: data.mobile || '',
+                            salary: Number(data.salary) || 0,
+                            status: data.status || 'Pending',
+                            photo: data.photo || null,
+                            docs: data.docs || {}
+                        });
+                    });
+                }
+                console.log('✅ Teachers loaded:', teachers.length, teachers);
                 updateUI();
+            }, (error) => {
+                console.error('❌ Teachers load error:', error);
+                showToast('Error loading teachers: ' + error.message, 'error');
             });
+
+            // Load Fee History
             onValue(ref(db, 'feesHistory'), (snapshot) => {
                 feeHistory = [];
-                snapshot.forEach((child) => feeHistory.push({ firebaseKey: child.key, ...child.val() }));
+                if (snapshot.exists()) {
+                    snapshot.forEach((child) => {
+                        feeHistory.push({ firebaseKey: child.key, ...child.val() });
+                    });
+                }
+                console.log('✅ Fee history loaded:', feeHistory.length, feeHistory);
                 updateUI();
+            }, (error) => {
+                console.error('❌ Fee history load error:', error);
+                showToast('Error loading fee history: ' + error.message, 'error');
             });
         }
 
@@ -507,13 +562,13 @@
         function getNextStudentId() {
             if (students.length === 0) return "1";
             let maxId = 0;
-            students.forEach(s => { const n = parseInt(s.id); if (n > maxId) maxId = n; });
+            students.forEach(s => { const n = parseInt(s.id); if (!isNaN(n) && n > maxId) maxId = n; });
             return String(maxId + 1);
         }
         function getNextTeacherId() {
             if (teachers.length === 0) return "1";
             let maxId = 0;
-            teachers.forEach(t => { const n = parseInt(t.id); if (n > maxId) maxId = n; });
+            teachers.forEach(t => { const n = parseInt(t.id); if (!isNaN(n) && n > maxId) maxId = n; });
             return String(maxId + 1);
         }
 
@@ -591,7 +646,8 @@
                 return;
             }
 
-            const student = students.find(s => s.id === searchId);
+            // FIXED: Compare as strings
+            const student = students.find(s => String(s.id) === String(searchId));
 
             if (student) {
                 infoBox.style.display = 'block';
@@ -667,9 +723,9 @@
                         
                         <h3 style="margin: 15px 0 10px; font-size: 16px; color: var(--primary);">📁 Documents</h3>
                         <div class="docs-row">
-                            ${s.docs.aadhar ? `<button class="btn btn-warning" onclick="window.open('${s.docs.aadhar}', '_blank')">View Aadhar</button>` : '<span style="color:gray; font-size:12px;">No Aadhar</span>'}
-                            ${s.docs.marksheet ? `<button class="btn btn-warning" onclick="window.open('${s.docs.marksheet}', '_blank')">View Marksheet</button>` : ''}
-                            ${s.docs.birth ? `<button class="btn btn-warning" onclick="window.open('${s.docs.birth}', '_blank')">View Birth Cert.</button>` : ''}
+                            ${s.docs?.aadhar ? `<button class="btn btn-warning" onclick="window.open('${s.docs.aadhar}', '_blank')">View Aadhar</button>` : '<span style="color:gray; font-size:12px;">No Aadhar</span>'}
+                            ${s.docs?.marksheet ? `<button class="btn btn-warning" onclick="window.open('${s.docs.marksheet}', '_blank')">View Marksheet</button>` : ''}
+                            ${s.docs?.birth ? `<button class="btn btn-warning" onclick="window.open('${s.docs.birth}', '_blank')">View Birth Cert.</button>` : ''}
                         </div>
                         
                         <button class="btn" style="width: 100%; margin-top: 20px; background: #4f46e5;" onclick="toggleEditMode('student')">✏️ Edit Details</button>
@@ -731,9 +787,9 @@
                         
                         <h3 style="margin: 15px 0 10px; font-size: 16px; color: var(--primary);">📁 Documents</h3>
                         <div class="docs-row">
-                            ${t.docs.aadhar ? `<button class="btn btn-warning" onclick="window.open('${t.docs.aadhar}', '_blank')">View Aadhar</button>` : ''}
-                            ${t.docs.resume ? `<button class="btn btn-warning" onclick="window.open('${t.docs.resume}', '_blank')">View Resume</button>` : ''}
-                            ${t.docs.degree ? `<button class="btn btn-warning" onclick="window.open('${t.docs.degree}', '_blank')">View Degree</button>` : ''}
+                            ${t.docs?.aadhar ? `<button class="btn btn-warning" onclick="window.open('${t.docs.aadhar}', '_blank')">View Aadhar</button>` : ''}
+                            ${t.docs?.resume ? `<button class="btn btn-warning" onclick="window.open('${t.docs.resume}', '_blank')">View Resume</button>` : ''}
+                            ${t.docs?.degree ? `<button class="btn btn-warning" onclick="window.open('${t.docs.degree}', '_blank')">View Degree</button>` : ''}
                         </div>
                         
                         <button class="btn" style="width: 100%; margin-top: 20px; background: #4f46e5;" onclick="toggleEditMode('teacher')">✏️ Edit Details</button>
@@ -910,10 +966,11 @@
         };
 
         function parseDateTime(dt) {
-            // dt format: "DD/MM/YYYY, HH:MM:SS"
-            const [datePart, timePart] = dt.split(',');
-            const [day, month, year] = datePart.trim().split('/').map(Number);
-            return new Date(year, month - 1, day, ...timePart.trim().split(':').map(Number)).getTime();
+            try {
+                const [datePart, timePart] = dt.split(',');
+                const [day, month, year] = datePart.trim().split('/').map(Number);
+                return new Date(year, month - 1, day, ...timePart.trim().split(':').map(Number)).getTime();
+            } catch(e) { return 0; }
         }
 
         window.toggleHistoryView = function() {
@@ -923,6 +980,7 @@
             updateUI();
         };
 
+        // ==================== MAIN UI UPDATE FUNCTION ====================
         function updateUI() {
             let totalCollected = students.reduce((sum, s) => sum + s.paidFees, 0);
             let totalPending = students.reduce((sum, s) => sum + (s.totalFees - s.paidFees), 0);
@@ -931,51 +989,66 @@
             document.getElementById('totalFeesPending').innerText = '₹' + totalPending.toLocaleString();
             document.getElementById('totalTeachers').innerText = teachers.length;
 
-            document.getElementById('studentTableBody').innerHTML = students.map(s => `
-                <tr>
-                    <td>
-                        <div class="table-profile">
-                            <img src="${s.photo || 'https://via.placeholder.com/45?text=No+Pic'}" class="table-img" onerror="this.src='https://via.placeholder.com/45?text=No+Pic'">
-                            <b>ID: ${s.id}</b>
-                        </div>
-                    </td>
-                    <td>${s.name}<br><small>${s.mobile}</small></td>
-                    <td>${s.class}</td>
-                    <td>₹${s.totalFees} / <span style="color:green">₹${s.paidFees}</span></td>
-                    <td><button class="btn btn-warning" style="padding: 5px 10px; font-size: 12px;" onclick="openEditModal('student', '${s.firebaseKey}')">🔍 View</button></td>
-                </tr>
-            `).join('');
+            // ALL STUDENTS TABLE
+            if (students.length === 0) {
+                document.getElementById('studentTableBody').innerHTML = '<tr><td colspan="5" style="text-align:center; color:#9ca3af; padding:30px;">No students found. Add a new student to see here.</td></tr>';
+            } else {
+                document.getElementById('studentTableBody').innerHTML = students.map(s => `
+                    <tr>
+                        <td>
+                            <div class="table-profile">
+                                <img src="${s.photo || 'https://via.placeholder.com/45?text=No+Pic'}" class="table-img" onerror="this.src='https://via.placeholder.com/45?text=No+Pic'">
+                                <b>ID: ${s.id}</b>
+                            </div>
+                        </td>
+                        <td>${s.name}<br><small>${s.mobile}</small></td>
+                        <td>${s.class}</td>
+                        <td>₹${s.totalFees} / <span style="color:green">₹${s.paidFees}</span></td>
+                        <td><button class="btn btn-warning" style="padding: 5px 10px; font-size: 12px;" onclick="openEditModal('student', '${s.firebaseKey}')">🔍 View</button></td>
+                    </tr>
+                `).join('');
+            }
 
-            document.getElementById('teacherTableBody').innerHTML = teachers.map(t => `
-                <tr>
-                    <td>
-                        <div class="table-profile">
-                            <img src="${t.photo || 'https://via.placeholder.com/45?text=No+Pic'}" class="table-img" onerror="this.src='https://via.placeholder.com/45?text=No+Pic'">
-                            <b>ID: ${t.id}</b>
-                        </div>
-                    </td>
-                    <td>${t.name}<br><small>${t.mobile}</small></td>
-                    <td>${t.qualification}</td>
-                    <td>₹${t.salary}</td>
-                    <td><button class="btn btn-warning" style="padding: 5px 10px; font-size: 12px;" onclick="openEditModal('teacher', '${t.firebaseKey}')">🔍 View</button></td>
-                </tr>
-            `).join('');
+            // ALL TEACHERS TABLE
+            if (teachers.length === 0) {
+                document.getElementById('teacherTableBody').innerHTML = '<tr><td colspan="5" style="text-align:center; color:#9ca3af; padding:30px;">No teachers found. Add a new teacher to see here.</td></tr>';
+            } else {
+                document.getElementById('teacherTableBody').innerHTML = teachers.map(t => `
+                    <tr>
+                        <td>
+                            <div class="table-profile">
+                                <img src="${t.photo || 'https://via.placeholder.com/45?text=No+Pic'}" class="table-img" onerror="this.src='https://via.placeholder.com/45?text=No+Pic'">
+                                <b>ID: ${t.id}</b>
+                            </div>
+                        </td>
+                        <td>${t.name}<br><small>${t.mobile}</small></td>
+                        <td>${t.qualification}</td>
+                        <td>₹${t.salary}</td>
+                        <td><button class="btn btn-warning" style="padding: 5px 10px; font-size: 12px;" onclick="openEditModal('teacher', '${t.firebaseKey}')">🔍 View</button></td>
+                    </tr>
+                `).join('');
+            }
 
-            document.getElementById('recentAdmissionsGrid').innerHTML = students.slice(-4).reverse().map(s => `
-                <div class="recent-card" onclick="openEditModal('student', '${s.firebaseKey}')">
-                    <img src="${s.photo || 'https://via.placeholder.com/60?text=No+Pic'}" class="recent-img" onerror="this.src='https://via.placeholder.com/60?text=No+Pic'">
-                    <div>
-                        <h4>${s.name}</h4>
-                        <p>ID: ${s.id} | Class: ${s.class}</p>
+            // RECENT ADMISSIONS (last 4)
+            const recentStudents = students.slice(-4).reverse();
+            if (recentStudents.length === 0) {
+                document.getElementById('recentAdmissionsGrid').innerHTML = '<p style="color:#9ca3af; padding:20px;">No admissions yet.</p>';
+            } else {
+                document.getElementById('recentAdmissionsGrid').innerHTML = recentStudents.map(s => `
+                    <div class="recent-card" onclick="openEditModal('student', '${s.firebaseKey}')">
+                        <img src="${s.photo || 'https://via.placeholder.com/60?text=No+Pic'}" class="recent-img" onerror="this.src='https://via.placeholder.com/60?text=No+Pic'">
+                        <div>
+                            <h4>${s.name}</h4>
+                            <p>ID: ${s.id} | Class: ${s.class}</p>
+                        </div>
                     </div>
-                </div>
-            `).join('');
+                `).join('');
+            }
 
-            // Sort feeHistory: latest first by parsing dateTime
+            // FEE HISTORY - ALL RECORDS
             const sortedHistory = [...feeHistory].sort((a, b) => parseDateTime(b.dateTime) - parseDateTime(a.dateTime));
             const displayHistory = showAllHistory ? sortedHistory : sortedHistory.slice(0, 5);
 
-            // Update count label
             document.getElementById('historyCount').innerText = `Showing ${displayHistory.length} of ${feeHistory.length}`;
 
             const historyBody = document.getElementById('feesHistoryBody');
@@ -983,8 +1056,7 @@
                 historyBody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#9ca3af; padding:20px;">No payments recorded yet.</td></tr>';
             } else {
                 historyBody.innerHTML = displayHistory.map((h) => {
-                    // Find original index by matching unique fields (dateTime is unique enough here)
-                    const originalIndex = feeHistory.findIndex(f => f.dateTime === h.dateTime && f.amountPaid === h.amountPaid && f.studentId === h.studentId);
+                    const originalIndex = feeHistory.findIndex(f => f.firebaseKey === h.firebaseKey);
                     return `
                         <tr>
                             <td>${h.dateTime}</td>
@@ -1180,4 +1252,4 @@
         }
     </script>
 </body>
-            </html>
+    </html>
