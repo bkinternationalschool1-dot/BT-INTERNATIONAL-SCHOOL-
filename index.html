@@ -491,7 +491,6 @@ tr:hover td{background:rgba(79,70,229,.03)}
 
       <!-- DASHBOARD -->
       <div id="dashboard" class="section active">
-        <!-- Welcome Banner -->
         <div class="welcome-banner">
           <h2>👋 Welcome Back, Admin! <span class="wave">🎉</span></h2>
           <p>Here's your school's live overview — students, fees, teachers & more at a glance.</p>
@@ -797,6 +796,137 @@ let currentExportType = '', showAllHistory = false;
 let currentStudentFilter = 'all';
 let barChart, pieChart, lineChart;
 
+/* ================= SOUND ENGINE (Web Audio API) ================= */
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) {
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch (e) { return null; }
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(()=>{});
+  }
+  return audioCtx;
+}
+
+function playTone(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  const now = ctx.currentTime + delay;
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+  osc.start(now);
+  osc.stop(now + duration + 0.05);
+}
+
+function playNote(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 5000;
+  osc.type = type;
+  osc.frequency.value = freq;
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  const now = ctx.currentTime + delay;
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(volume, now + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  osc.start(now);
+  osc.stop(now + duration + 0.05);
+}
+
+/* Success chime — login, admission, teacher, fees */
+function playSuccess() {
+  const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+  notes.forEach((f, i) => {
+    playNote(f, 0.5, 'sine', 0.13, i * 0.11);
+    playNote(f * 2, 0.4, 'sine', 0.05, i * 0.11);
+  });
+}
+
+/* Fees payment — success + coin */
+function playPaymentSuccess() {
+  const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+  notes.forEach((f, i) => {
+    playNote(f, 0.45, 'sine', 0.13, i * 0.09);
+    playNote(f * 2, 0.35, 'sine', 0.05, i * 0.09);
+  });
+  // coin sparkle
+  playNote(1975.53, 0.18, 'triangle', 0.08, 0.55);
+  playNote(2637.02, 0.22, 'triangle', 0.06, 0.65);
+}
+
+/* Soft click — buttons */
+function playClick() {
+  playNote(1200, 0.06, 'sine', 0.06);
+  playNote(1800, 0.05, 'sine', 0.03, 0.01);
+}
+
+/* Soft tap — cards */
+function playTap() {
+  playNote(800, 0.08, 'sine', 0.05);
+  playNote(1200, 0.06, 'sine', 0.025, 0.02);
+}
+
+/* Typing tick — inputs/selects */
+let lastTypeSound = 0;
+function playType() {
+  const now = Date.now();
+  if (now - lastTypeSound < 60) return;
+  lastTypeSound = now;
+  playNote(1500 + Math.random() * 300, 0.035, 'sine', 0.025);
+}
+
+/* Whoosh — modal open/close */
+function playWhoosh() {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 2500;
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(300, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.15);
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  gain.gain.setValueAtTime(0, ctx.currentTime);
+  gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.2);
+}
+
+/* Error sound */
+function playError() {
+  playNote(330, 0.18, 'sawtooth', 0.08);
+  playNote(247, 0.25, 'sawtooth', 0.08, 0.14);
+}
+
+/* Unlock audio on first user interaction */
+function unlockAudio() {
+  const ctx = getAudioCtx();
+  if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{});
+}
+document.addEventListener('click', unlockAudio, { once: true });
+document.addEventListener('keydown', unlockAudio, { once: true });
+document.addEventListener('touchstart', unlockAudio, { once: true });
+
 /* ================= AVATAR ================= */
 function generateAvatarSVG(name, size = 100) {
   const safe = (name || 'User').trim() || 'User';
@@ -826,6 +956,7 @@ window.loginUser = function () {
   errEl.textContent = '';
   if (!email || !password) { errEl.textContent = 'Please enter email & password'; return; }
 
+  unlockAudio();
   document.getElementById('loadingOverlay').classList.add('show');
   document.getElementById('loginSpinner').classList.remove('hide');
   document.getElementById('successCheck').classList.remove('show');
@@ -836,10 +967,12 @@ window.loginUser = function () {
       document.getElementById('loginSpinner').classList.add('hide');
       document.getElementById('successCheck').classList.add('show');
       document.getElementById('loadingText').textContent = 'Welcome back!';
+      playSuccess();
       setTimeout(() => document.getElementById('loadingOverlay').classList.remove('show'), 900);
     })
     .catch((error) => {
       document.getElementById('loadingOverlay').classList.remove('show');
+      playError();
       const msgs = {
         'auth/invalid-email': 'Invalid email format',
         'auth/user-not-found': 'No account with this email',
@@ -850,7 +983,10 @@ window.loginUser = function () {
       errEl.textContent = msgs[error.code] || error.message;
     });
 };
-window.logoutUser = function () { signOut(auth); };
+window.logoutUser = function () {
+  playClick();
+  signOut(auth);
+};
 
 onAuthStateChanged(auth, (user) => {
   const ls = document.getElementById('loginScreen');
@@ -967,6 +1103,7 @@ document.getElementById('admissionForm').addEventListener('submit', async functi
     createdAt: Date.now()
   };
   set(push(ref(db, 'students')), student).then(() => {
+    playSuccess();
     showToast(`Student Admitted! ID: ${student.id}`);
     this.reset();
     showSection('studentList', document.querySelectorAll('.nav-btn')[2]);
@@ -1001,6 +1138,7 @@ document.getElementById('teacherFormDetails').addEventListener('submit', async f
     createdAt: Date.now()
   };
   set(push(ref(db, 'teachers')), teacher).then(() => {
+    playSuccess();
     showToast('Teacher Added!');
     this.reset();
     showSection('teacherList', document.querySelectorAll('.nav-btn')[4]);
@@ -1010,6 +1148,7 @@ document.getElementById('teacherFormDetails').addEventListener('submit', async f
 /* ================= PAYMENT MODE UI ================= */
 document.querySelectorAll('.pay-mode-option').forEach(opt => {
   opt.addEventListener('click', function () {
+    playTap();
     document.querySelectorAll('.pay-mode-option').forEach(o => o.classList.remove('selected'));
     this.classList.add('selected');
     this.querySelector('input').checked = true;
@@ -1062,6 +1201,7 @@ document.getElementById('feesForm').addEventListener('submit', function (e) {
       studentName: s.name, studentClass: s.class, studentId: s.id,
       amountPaid: amt, dateTime, payMode, receiptNo
     });
+    playPaymentSuccess();
     showToast(`₹${amt} received via ${payMode} from ${s.name}`);
     document.getElementById('feesForm').reset();
     document.getElementById('feeStudentInfo').style.display = 'none';
@@ -1073,6 +1213,7 @@ document.getElementById('feesForm').addEventListener('submit', function (e) {
 
 /* ================= FILTERS ================= */
 window.setStudentFilter = function (filter, btn) {
+  playTap();
   currentStudentFilter = filter;
   document.querySelectorAll('#studentFilterBar .filter-chip').forEach(c => c.classList.remove('active'));
   if (btn) btn.classList.add('active');
@@ -1107,6 +1248,7 @@ function renderStudentTable() {
 
 /* ================= MODAL ================= */
 window.openEditModal = function (type, key) {
+  playWhoosh();
   const body = document.getElementById('modalBody');
   if (type === 'student') {
     const s = students.find(x => x.firebaseKey === key);
@@ -1223,6 +1365,7 @@ window.openEditModal = function (type, key) {
 };
 
 window.toggleEditMode = function (type, show = true) {
+  playTap();
   if (type === 'student') {
     document.getElementById('studentViewMode').style.display = show ? 'none' : 'block';
     document.getElementById('studentEditMode').style.display = show ? 'block' : 'none';
@@ -1231,10 +1374,14 @@ window.toggleEditMode = function (type, show = true) {
     document.getElementById('teacherEditMode').style.display = show ? 'block' : 'none';
   }
 };
-window.closeModal = function () { document.getElementById('editModal').style.display = 'none'; };
+window.closeModal = function () {
+  playWhoosh();
+  document.getElementById('editModal').style.display = 'none';
+};
 
 /* ================= PAY NOW ================= */
 window.goToPayment = function (firebaseKey) {
+  playTap();
   closeModal();
   showSection('fees', document.querySelectorAll('.nav-btn')[5]);
   setTimeout(() => {
@@ -1293,10 +1440,12 @@ window.saveStudentEdit = async function (key) {
       };
     }
     updateUI();
+    playSuccess();
     showToast('✅ Student updated successfully with new docs!');
     closeModal();
   } catch (err) {
     console.error(err);
+    playError();
     showToast('Update failed: ' + err.message, 'error');
   }
 };
@@ -1341,20 +1490,24 @@ window.saveTeacherEdit = async function (key) {
     const idx = teachers.findIndex(x => x.firebaseKey === key);
     if (idx !== -1) teachers[idx] = { ...teachers[idx], ...upd, salary: Number(upd.salary) };
     updateUI();
+    playSuccess();
     showToast('✅ Teacher updated successfully!');
     closeModal();
   } catch (err) {
     console.error(err);
+    playError();
     showToast('Update failed: ' + err.message, 'error');
   }
 };
 
 window.toggleSalaryStatus = function (key, current) {
+  playTap();
   const next = current === 'Paid' ? 'Pending' : 'Paid';
   update(ref(db, 'teachers/' + key), { status: next }).then(() => {
     const idx = teachers.findIndex(x => x.firebaseKey === key);
     if (idx !== -1) teachers[idx].status = next;
     updateUI();
+    playSuccess();
     showToast('Salary marked ' + next);
     closeModal();
   });
@@ -1362,6 +1515,7 @@ window.toggleSalaryStatus = function (key, current) {
 
 /* ================= PRINT FEE SLIP ================= */
 window.printFeeSlip = function (index) {
+  playTap();
   const r = feeHistory[index];
   if (!r) return;
   const modeEmoji = { Cash: '💵', Online: '🌐', UPI: '📱', Cheque: '🏦' }[r.payMode] || '💵';
@@ -1407,6 +1561,7 @@ function parseDateTime(dt) {
   } catch { return 0; }
 }
 window.toggleHistoryView = function () {
+  playTap();
   showAllHistory = !showAllHistory;
   document.getElementById('toggleHistoryBtn').innerHTML = showAllHistory ? '📦 Recent Only' : '👁️ Show All';
   updateUI();
@@ -1423,6 +1578,7 @@ window.globalSearchHandler = function (q) {
 
 /* ================= THEME ================= */
 window.toggleTheme = function () {
+  playTap();
   const cur = document.documentElement.getAttribute('data-theme');
   const next = cur === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
@@ -1435,11 +1591,12 @@ window.toggleTheme = function () {
 })();
 
 /* ================= SIDEBAR ================= */
-window.toggleSidebar = function () { document.getElementById('sidebar').classList.toggle('open'); };
-window.toggleNotifications = function () { document.getElementById('notifDropdown').classList.toggle('show'); };
+window.toggleSidebar = function () { playClick(); document.getElementById('sidebar').classList.toggle('open'); };
+window.toggleNotifications = function () { playClick(); document.getElementById('notifDropdown').classList.toggle('show'); };
 
 /* ================= BACKUP ================= */
 window.exportBackup = function () {
+  playClick();
   const data = { students, teachers, feeHistory, exportedAt: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -1458,8 +1615,9 @@ window.restoreBackup = function (e) {
       if (data.students) data.students.forEach(s => { delete s.firebaseKey; set(push(ref(db, 'students')), s); });
       if (data.teachers) data.teachers.forEach(t => { delete t.firebaseKey; set(push(ref(db, 'teachers')), t); });
       if (data.feeHistory) data.feeHistory.forEach(f => { delete f.firebaseKey; push(ref(db, 'feesHistory'), f); });
+      playSuccess();
       showToast('Backup restored!');
-    } catch (err) { showToast('Invalid backup file', 'error'); }
+    } catch (err) { playError(); showToast('Invalid backup file', 'error'); }
   };
   reader.readAsText(file);
   e.target.value = '';
@@ -1635,6 +1793,7 @@ function buildCharts() {
 
 /* ================= EXPORT ================= */
 window.openExportPanel = function (type) {
+  playTap();
   currentExportType = type;
   document.querySelectorAll('.export-card').forEach(c => c.classList.remove('active'));
   document.getElementById('card-' + type).classList.add('active');
@@ -1706,6 +1865,7 @@ function buildHTMLTable(type, data) {
 }
 
 window.doExport = function (format) {
+  playClick();
   const filter = document.getElementById('exportFilterSelect').value;
   const data = getFilteredData(currentExportType, filter);
   if (data.length === 0) return showToast('No data found', 'error');
@@ -1767,6 +1927,7 @@ function showToast(msg, type = 'success') {
 
 /* ================= NAVIGATION ================= */
 window.showSection = function (id, btn) {
+  playClick();
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -1781,10 +1942,42 @@ window.showSection = function (id, btn) {
   document.getElementById('sidebar').classList.remove('open');
 };
 
+/* ================= GLOBAL CLICK & TYPING SOUNDS ================= */
+document.addEventListener('click', function(e) {
+  const target = e.target.closest('button, .stat-card, .recent-card, .export-card, .filter-chip, .nav-btn, .pay-mode-option, .btn, .icon-btn, .logout-btn');
+  if (!target) return;
+  // Skip sounds that are already played by specific handlers (nav, submit buttons handled separately)
+  if (target.classList.contains('nav-btn')) return;
+  if (target.classList.contains('stat-card')) { playTap(); return; }
+  if (target.classList.contains('recent-card')) { playTap(); return; }
+  if (target.classList.contains('export-card')) { playTap(); return; }
+  if (target.classList.contains('filter-chip')) return; // handled in setStudentFilter
+  if (target.classList.contains('pay-mode-option')) return; // handled in pay-mode handler
+  if (target.id === 'feeSubmitBtn') return; // handled in form submit
+  if (target.type === 'submit') return; // handled in form submit
+  if (target.classList.contains('btn') || target.classList.contains('icon-btn') || target.classList.contains('logout-btn') || target.tagName === 'BUTTON') {
+    playClick();
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  const el = e.target;
+  if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
+    if (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete') {
+      playType();
+    }
+  }
+});
+
+document.addEventListener('change', function(e) {
+  const el = e.target;
+  if (el.tagName === 'SELECT') playType();
+});
+
 /* ================= KEYBOARD ================= */
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { closeModal(); document.getElementById('sidebar').classList.remove('open'); }
 });
 </script>
 </body>
-    </html>
+  </html>
