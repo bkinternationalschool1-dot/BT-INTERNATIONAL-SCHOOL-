@@ -86,14 +86,15 @@ body{background:var(--bg-main);color:var(--text-main);display:flex;height:100vh;
 .form-container h2{font-size:19px;color:var(--primary);margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:8px}
 .form-group{margin-bottom:20px}
 .form-group label{display:block;margin-bottom:8px;font-weight:500;font-size:13px}
-.form-group input,.form-group select{width:100%;padding:13px 16px;border:1px solid var(--border);border-radius:10px;font-size:14px;background:var(--bg-main);color:var(--text-main);transition:.3s}
-.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:13px 16px;border:1px solid var(--border);border-radius:10px;font-size:14px;background:var(--bg-main);color:var(--text-main);transition:.3s;font-family:'Poppins',sans-serif}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
 
 .btn{padding:12px 24px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;transition:.3s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(79,70,229,.4)}
 .btn-success{background:linear-gradient(135deg,#10b981,#059669)}
 .btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626)}
 .btn-warning{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.btn-info{background:linear-gradient(135deg,#06b6d4,#0891b2)}
 
 /* STATS */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:28px}
@@ -105,6 +106,7 @@ body{background:var(--bg-main);color:var(--text-main);display:flex;height:100vh;
 .stat-card.green{border-left-color:var(--success)}
 .stat-card.red{border-left-color:var(--danger)}
 .stat-card.orange{border-left-color:var(--warning)}
+.stat-card.blue{border-left-color:var(--info)}
 
 /* CHARTS */
 .charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-bottom:28px}
@@ -222,209 +224,127 @@ tr:hover td{background:rgba(79,70,229,.03)}
 .hidden{display:none!important}
 
 /* ============ DASHBOARD PREMIUM ANIMATIONS ============ */
+.welcome-banner{position:relative;background:linear-gradient(135deg,#4f46e5 0%,#0ea5e9 50%,#10b981 100%);background-size:300% 300%;animation:gradientShift 8s ease infinite, bannerEntry .8s cubic-bezier(.34,1.56,.64,1) backwards;border-radius:20px;padding:28px 32px;margin-bottom:26px;color:#fff;overflow:hidden;box-shadow:0 10px 40px rgba(79,70,229,.25)}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes bannerEntry{from{opacity:0;transform:translateY(-20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.welcome-banner::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;background:radial-gradient(circle,rgba(255,255,255,.15) 0%,transparent 70%);border-radius:50%;animation:floatBlob 6s ease-in-out infinite}
+.welcome-banner::after{content:'';position:absolute;bottom:-60%;left:20%;width:250px;height:250px;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);border-radius:50%;animation:floatBlob 8s ease-in-out infinite reverse}
+@keyframes floatBlob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,20px) scale(1.1)}}
+.welcome-banner h2{font-size:24px;font-weight:700;margin-bottom:6px;position:relative;z-index:2}
+.welcome-banner p{font-size:14px;opacity:.9;position:relative;z-index:2}
+.welcome-banner .wave{display:inline-block;animation:waveHand 2s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes waveHand{0%,60%,100%{transform:rotate(0deg)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
 
-/* Animated Welcome Banner */
-.welcome-banner{
-  position:relative;
-  background:linear-gradient(135deg,#4f46e5 0%,#0ea5e9 50%,#10b981 100%);
-  background-size:300% 300%;
-  animation:gradientShift 8s ease infinite, bannerEntry .8s cubic-bezier(.34,1.56,.64,1) backwards;
-  border-radius:20px;
-  padding:28px 32px;
-  margin-bottom:26px;
-  color:#fff;
-  overflow:hidden;
-  box-shadow:0 10px 40px rgba(79,70,229,.25);
-}
-@keyframes gradientShift{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
-@keyframes bannerEntry{
-  from{opacity:0;transform:translateY(-20px) scale(.98)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-.welcome-banner::before{
-  content:'';
-  position:absolute;
-  top:-50%;right:-10%;
-  width:300px;height:300px;
-  background:radial-gradient(circle,rgba(255,255,255,.15) 0%,transparent 70%);
-  border-radius:50%;
-  animation:floatBlob 6s ease-in-out infinite;
-}
-.welcome-banner::after{
-  content:'';
-  position:absolute;
-  bottom:-60%;left:20%;
-  width:250px;height:250px;
-  background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);
-  border-radius:50%;
-  animation:floatBlob 8s ease-in-out infinite reverse;
-}
-@keyframes floatBlob{
-  0%,100%{transform:translate(0,0) scale(1)}
-  50%{transform:translate(-20px,20px) scale(1.1)}
-}
-.welcome-banner h2{
-  font-size:24px;
-  font-weight:700;
-  margin-bottom:6px;
-  position:relative;
-  z-index:2;
-}
-.welcome-banner p{
-  font-size:14px;
-  opacity:.9;
-  position:relative;
-  z-index:2;
-}
-.welcome-banner .wave{
-  display:inline-block;
-  animation:waveHand 2s ease-in-out infinite;
-  transform-origin:70% 70%;
-}
-@keyframes waveHand{
-  0%,60%,100%{transform:rotate(0deg)}
-  10%,30%{transform:rotate(14deg)}
-  20%{transform:rotate(-8deg)}
-  40%{transform:rotate(-4deg)}
-  50%{transform:rotate(10deg)}
-}
-
-/* Stat Cards — 3D Tilt + Shimmer */
-.stat-card{
-  animation:statEntry .6s cubic-bezier(.34,1.56,.64,1) backwards;
-  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;
-  will-change:transform;
-}
+.stat-card{animation:statEntry .6s cubic-bezier(.34,1.56,.64,1) backwards;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;will-change:transform}
 .stat-card:nth-child(1){animation-delay:.05s}
 .stat-card:nth-child(2){animation-delay:.15s}
 .stat-card:nth-child(3){animation-delay:.25s}
 .stat-card:nth-child(4){animation-delay:.35s}
-@keyframes statEntry{
-  from{opacity:0;transform:translateY(30px) scale(.95)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-.stat-card:hover{
-  transform:translateY(-8px) scale(1.02);
-  box-shadow:0 20px 40px rgba(79,70,229,.2);
-}
-.stat-card::before{
-  content:'';
-  position:absolute;
-  top:0;left:-100%;
-  width:100%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
-  transition:left .7s;
-  pointer-events:none;
-}
+@keyframes statEntry{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.stat-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px rgba(79,70,229,.2)}
+.stat-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transition:left .7s;pointer-events:none}
 .stat-card:hover::before{left:100%}
-
-/* Animated floating icon */
-.stat-card .stat-icon{
-  animation:iconFloat 3s ease-in-out infinite;
-}
+.stat-card .stat-icon{animation:iconFloat 3s ease-in-out infinite}
 .stat-card:nth-child(2) .stat-icon{animation-delay:.3s}
 .stat-card:nth-child(3) .stat-icon{animation-delay:.6s}
 .stat-card:nth-child(4) .stat-icon{animation-delay:.9s}
-@keyframes iconFloat{
-  0%,100%{transform:translateY(0) rotate(0deg)}
-  50%{transform:translateY(-6px) rotate(5deg)}
-}
+@keyframes iconFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(5deg)}}
 
-/* Chart cards — slide in */
-.chart-card{
-  animation:chartSlide .7s cubic-bezier(.34,1.56,.64,1) backwards;
-}
+.chart-card{animation:chartSlide .7s cubic-bezier(.34,1.56,.64,1) backwards}
 .chart-card:nth-child(1){animation-delay:.4s}
 .chart-card:nth-child(2){animation-delay:.5s}
 .charts-grid:nth-of-type(2) .chart-card{animation-delay:.6s}
-@keyframes chartSlide{
-  from{opacity:0;transform:translateY(40px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.chart-card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 15px 35px rgba(79,70,229,.15);
-  transition:all .4s;
-}
+@keyframes chartSlide{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.chart-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(79,70,229,.15);transition:all .4s}
 
-/* Recent cards — staggered + hover glow */
-.recent-card{
-  animation:recentEntry .5s cubic-bezier(.34,1.56,.64,1) backwards;
-}
+.recent-card{animation:recentEntry .5s cubic-bezier(.34,1.56,.64,1) backwards}
 .recent-card:nth-child(1){animation-delay:.55s}
 .recent-card:nth-child(2){animation-delay:.65s}
 .recent-card:nth-child(3){animation-delay:.75s}
 .recent-card:nth-child(4){animation-delay:.85s}
-@keyframes recentEntry{
-  from{opacity:0;transform:translateX(-30px)}
-  to{opacity:1;transform:translateX(0)}
-}
-.recent-card:hover{
-  border-color:var(--primary);
-  box-shadow:0 12px 30px rgba(79,70,229,.25);
-}
-.recent-card:hover .recent-img{
-  transform:scale(1.1) rotate(-3deg);
-  border-color:var(--primary);
-}
-.recent-img{
-  transition:transform .4s cubic-bezier(.34,1.56,.64,1),border-color .3s;
-}
+@keyframes recentEntry{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+.recent-card:hover{border-color:var(--primary);box-shadow:0 12px 30px rgba(79,70,229,.25)}
+.recent-card:hover .recent-img{transform:scale(1.1) rotate(-3deg);border-color:var(--primary)}
+.recent-img{transition:transform .4s cubic-bezier(.34,1.56,.64,1),border-color .3s}
 
-/* Recent title — live pulse dot */
 .recent-title{position:relative}
-.recent-title::after{
-  content:'';
-  display:inline-block;
-  width:10px;height:10px;
-  background:var(--success);
-  border-radius:50%;
-  margin-left:10px;
-  box-shadow:0 0 0 0 rgba(16,185,129,.7);
-  animation:pulseDot 1.8s infinite;
-}
-@keyframes pulseDot{
-  0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}
-  70%{box-shadow:0 0 0 12px rgba(16,185,129,0)}
-  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
-}
+.recent-title::after{content:'';display:inline-block;width:10px;height:10px;background:var(--success);border-radius:50%;margin-left:10px;box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:pulseDot 1.8s infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}70%{box-shadow:0 0 0 12px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
 
-/* Background animated blobs */
 #dashboard{position:relative}
-#dashboard::before{
-  content:'';
-  position:fixed;
-  top:15%;right:5%;
-  width:300px;height:300px;
-  background:radial-gradient(circle,rgba(79,70,229,.08) 0%,transparent 70%);
-  border-radius:50%;
-  animation:bgFloat1 15s ease-in-out infinite;
-  pointer-events:none;
-  z-index:0;
-}
-#dashboard::after{
-  content:'';
-  position:fixed;
-  bottom:10%;left:25%;
-  width:350px;height:350px;
-  background:radial-gradient(circle,rgba(14,165,233,.08) 0%,transparent 70%);
-  border-radius:50%;
-  animation:bgFloat2 18s ease-in-out infinite;
-  pointer-events:none;
-  z-index:0;
-}
-@keyframes bgFloat1{
-  0%,100%{transform:translate(0,0)}
-  50%{transform:translate(-40px,40px)}
-}
-@keyframes bgFloat2{
-  0%,100%{transform:translate(0,0)}
-  50%{transform:translate(50px,-30px)}
-}
+#dashboard::before{content:'';position:fixed;top:15%;right:5%;width:300px;height:300px;background:radial-gradient(circle,rgba(79,70,229,.08) 0%,transparent 70%);border-radius:50%;animation:bgFloat1 15s ease-in-out infinite;pointer-events:none;z-index:0}
+#dashboard::after{content:'';position:fixed;bottom:10%;left:25%;width:350px;height:350px;background:radial-gradient(circle,rgba(14,165,233,.08) 0%,transparent 70%);border-radius:50%;animation:bgFloat2 18s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes bgFloat1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,40px)}}
+@keyframes bgFloat2{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-30px)}}
+
+/* ============ AUDIT LOGS ============ */
+.log-timeline{position:relative;padding-left:34px}
+.log-timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--primary),var(--secondary));opacity:.25}
+.log-item{position:relative;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;transition:.3s;cursor:default}
+.log-item:hover{transform:translateX(4px);border-color:var(--primary-light);box-shadow:var(--shadow-md)}
+.log-item::before{content:'';position:absolute;left:-27px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--bg-card),0 0 0 6px rgba(79,70,229,.2)}
+.log-item.log-login::before{background:var(--info)}
+.log-item.log-admission::before{background:var(--success)}
+.log-item.log-payment::before{background:var(--success)}
+.log-item.log-teacher::before{background:var(--warning)}
+.log-item.log-edit::before{background:var(--warning)}
+.log-item.log-delete::before{background:var(--danger)}
+.log-item.log-expense::before{background:var(--danger)}
+.log-item.log-promotion::before{background:var(--info)}
+.log-item.log-backup::before{background:var(--primary)}
+.log-icon{position:absolute;right:16px;top:16px;font-size:20px;opacity:.35}
+.log-action{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.log-action.login{background:rgba(6,182,212,.15);color:var(--info)}
+.log-action.admission{background:rgba(16,185,129,.15);color:var(--success)}
+.log-action.payment{background:rgba(16,185,129,.15);color:var(--success)}
+.log-action.teacher{background:rgba(245,158,11,.15);color:var(--warning)}
+.log-action.edit{background:rgba(245,158,11,.15);color:var(--warning)}
+.log-action.delete{background:rgba(239,68,68,.15);color:var(--danger)}
+.log-action.expense{background:rgba(239,68,68,.15);color:var(--danger)}
+.log-action.promotion{background:rgba(6,182,212,.15);color:var(--info)}
+.log-action.backup{background:rgba(79,70,229,.15);color:var(--primary)}
+.log-desc{font-size:13.5px;font-weight:500;margin-bottom:4px}
+.log-meta{font-size:11px;color:var(--text-muted);display:flex;gap:14px;flex-wrap:wrap}
+
+/* ============ REPORTS ============ */
+.report-tabs{display:flex;gap:10px;margin-bottom:24px;background:var(--bg-main);padding:6px;border-radius:14px;width:fit-content}
+.report-tab{padding:11px 26px;border:none;background:none;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text-muted);transition:.3s}
+.report-tab:hover{color:var(--primary)}
+.report-tab.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 4px 15px rgba(79,70,229,.3)}
+.report-period{font-size:12px;color:var(--text-muted);margin-bottom:18px;font-weight:500}
+.report-period b{color:var(--primary)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+.kpi-card{background:linear-gradient(135deg,rgba(79,70,229,.08),rgba(14,165,233,.08));border:1px solid var(--border);border-radius:14px;padding:18px 20px;transition:.3s}
+.kpi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.kpi-card .kpi-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;font-weight:600;letter-spacing:.5px}
+.kpi-card .kpi-value{font-size:24px;font-weight:700;margin-top:6px}
+.kpi-card .kpi-sub{font-size:11px;color:var(--text-muted);margin-top:4px}
+.kpi-card.green .kpi-value{color:var(--success)}
+.kpi-card.red .kpi-value{color:var(--danger)}
+.kpi-card.orange .kpi-value{color:var(--warning)}
+
+/* ============ FINANCE ============ */
+.finance-tabs{display:flex;gap:10px;margin-bottom:24px;background:var(--bg-main);padding:6px;border-radius:14px;width:fit-content}
+.finance-tab{padding:11px 26px;border:none;background:none;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text-muted);transition:.3s}
+.finance-tab:hover{color:var(--primary)}
+.finance-tab.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 4px 15px rgba(79,70,229,.3)}
+
+/* ============ PROMOTION ============ */
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.promo-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px}
+.promo-panel h3{font-size:15px;color:var(--primary);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.promo-list{max-height:400px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--bg-main)}
+.promo-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;transition:.2s;cursor:pointer}
+.promo-row:hover{background:var(--bg-card)}
+.promo-row input[type="checkbox"]{width:18px;height:18px;cursor:pointer;accent-color:var(--primary)}
+.promo-row .pr-img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--primary-light)}
+.promo-row .pr-info{flex:1}
+.promo-row .pr-name{font-size:13px;font-weight:600}
+.promo-row .pr-meta{font-size:11px;color:var(--text-muted)}
+.promo-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(79,70,229,.12);color:var(--primary)}
+
+/* SECTION BADGE */
+.sec-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(14,165,233,.15);color:var(--secondary);margin-left:4px}
 </style>
 </head>
 <body>
@@ -460,9 +380,13 @@ tr:hover td{background:rgba(79,70,229,.03)}
       <button class="nav-btn active" onclick="showSection('dashboard',this)">📊 Dashboard</button>
       <button class="nav-btn" onclick="showSection('admission',this)">👨‍🎓 New Admission</button>
       <button class="nav-btn" onclick="showSection('studentList',this)">📋 Student Directory</button>
+      <button class="nav-btn" onclick="showSection('studentMgmt',this)">🎓 Student Management</button>
       <button class="nav-btn" onclick="showSection('teacherForm',this)">👨‍🏫 Add Teacher</button>
       <button class="nav-btn" onclick="showSection('teacherList',this)">💼 Teacher Directory</button>
       <button class="nav-btn" onclick="showSection('fees',this)">💰 Fees Collection</button>
+      <button class="nav-btn" onclick="showSection('reports',this)">📈 Reports & Analytics</button>
+      <button class="nav-btn" onclick="showSection('finance',this)">💵 Accounts & Finance</button>
+      <button class="nav-btn" onclick="showSection('auditLogs',this)">📋 Audit Logs</button>
       <button class="nav-btn" onclick="showSection('exportMenu',this)">📤 Export Data</button>
       <button class="nav-btn" onclick="showSection('settings',this)">⚙️ Settings & Backup</button>
     </div>
@@ -550,6 +474,14 @@ tr:hover td{background:rgba(79,70,229,.03)}
                   <option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
                 </select>
               </div>
+              <div class="form-group"><label>Section</label>
+                <select id="sSection">
+                  <option value="A">Section A</option>
+                  <option value="B">Section B</option>
+                  <option value="C">Section C</option>
+                  <option value="D">Section D</option>
+                </select>
+              </div>
               <div class="form-group"><label>Mobile *</label><input type="tel" id="sMobile" pattern="[0-9]{10}" maxlength="10" required></div>
               <div class="form-group"><label>Total Annual Fees (₹) *</label><input type="number" id="sTotalFees" required min="0"></div>
               <div class="form-group"><label>Initial Paid (₹)</label><input type="number" id="sPaidFees" value="0" min="0"></div>
@@ -591,6 +523,43 @@ tr:hover td{background:rgba(79,70,229,.03)}
               </tr></thead>
               <tbody id="studentTableBody"></tbody>
             </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT MANAGEMENT -->
+      <div id="studentMgmt" class="section">
+        <div class="form-container">
+          <h2>🎓 Student Management & Promotion</h2>
+          <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px">Manage sections, promote students to next class in bulk.</p>
+          
+          <div class="promo-grid">
+            <div class="promo-panel">
+              <h3>📚 Class-wise Overview</h3>
+              <div id="classOverview" class="promo-list"></div>
+            </div>
+            
+            <div class="promo-panel">
+              <h3>⬆️ Promote Students</h3>
+              <div style="margin-bottom:14px">
+                <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">From Class</label>
+                <select id="promoFromClass" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-main);color:var(--text-main);font-size:13px"></select>
+              </div>
+              <div style="margin-bottom:14px">
+                <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">To Class</label>
+                <select id="promoToClass" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-main);color:var(--text-main);font-size:13px"></select>
+              </div>
+              <div style="margin-bottom:14px">
+                <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Select Students</label>
+                <div id="promoStudentList" class="promo-list" style="max-height:250px">
+                  <div class="empty-state" style="padding:20px"><p style="font-size:12px">Select a class first</p></div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-info" onclick="selectAllPromo()" style="flex:1;padding:10px;font-size:12px">✓ Select All</button>
+                <button class="btn btn-warning" onclick="promoteSelected()" style="flex:1;padding:10px;font-size:12px">⬆️ Promote</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -650,7 +619,7 @@ tr:hover td{background:rgba(79,70,229,.03)}
             </div>
             <div id="feeStudentInfo" style="display:none;background:rgba(16,185,129,.08);padding:16px;border-radius:12px;border:1px solid rgba(16,185,129,.3);margin:20px 0">
               <h3 style="color:#059669;font-size:15px;margin-bottom:6px">✅ Student Found</h3>
-              <p style="font-size:14px"><b>Name:</b> <span id="feeDisplayName"></span> | <b>Class:</b> <span id="feeDisplayClass"></span></p>
+              <p style="font-size:14px"><b>Name:</b> <span id="feeDisplayName"></span> | <b>Class:</b> <span id="feeDisplayClass"></span> | <b>Section:</b> <span id="feeDisplaySection"></span></p>
               <p style="font-size:14px"><b>Total:</b> ₹<span id="feeDisplayTotal"></span> | <b>Paid:</b> ₹<span id="feeDisplayPaid"></span> | <b>Pending:</b> <span id="feeDisplayPending" style="color:var(--danger);font-weight:700"></span></p>
             </div>
             <div class="form-group">
@@ -695,6 +664,138 @@ tr:hover td{background:rgba(79,70,229,.03)}
               <tbody id="feesHistoryBody"></tbody>
             </table>
           </div>
+        </div>
+      </div>
+
+      <!-- REPORTS & ANALYTICS -->
+      <div id="reports" class="section">
+        <div class="form-container">
+          <h2>📈 Reports & Analytics</h2>
+          <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px">View daily, monthly & yearly reports</p>
+          
+          <div class="report-tabs">
+            <button class="report-tab active" data-period="daily" onclick="setReportPeriod('daily',this)">📅 Daily</button>
+            <button class="report-tab" data-period="monthly" onclick="setReportPeriod('monthly',this)">📆 Monthly</button>
+            <button class="report-tab" data-period="yearly" onclick="setReportPeriod('yearly',this)">🗓️ Yearly</button>
+          </div>
+          
+          <div class="report-period" id="reportPeriodLabel">Showing: <b>Today</b></div>
+          
+          <div class="kpi-grid" id="reportKpis">
+            <div class="kpi-card green"><div class="kpi-label">Total Collected</div><div class="kpi-value" id="rk-collected">₹0</div><div class="kpi-sub" id="rk-collected-sub">0 payments</div></div>
+            <div class="kpi-card red"><div class="kpi-label">Pending Amount</div><div class="kpi-value" id="rk-pending">₹0</div><div class="kpi-sub">All time</div></div>
+            <div class="kpi-card orange"><div class="kpi-label">Expenses</div><div class="kpi-value" id="rk-expenses">₹0</div><div class="kpi-sub" id="rk-expenses-sub">0 entries</div></div>
+            <div class="kpi-card"><div class="kpi-label">Net Balance</div><div class="kpi-value" id="rk-net">₹0</div><div class="kpi-sub">Collected - Expenses</div></div>
+          </div>
+          
+          <div class="charts-grid" style="margin-top:24px">
+            <div class="chart-card">
+              <h3>📊 Revenue Trend</h3>
+              <canvas id="reportRevenueChart"></canvas>
+            </div>
+            <div class="chart-card">
+              <h3>💳 Payment Mode Split</h3>
+              <canvas id="reportModeChart"></canvas>
+            </div>
+          </div>
+
+          <div style="margin-top:24px">
+            <h3 style="font-size:15px;color:var(--primary);margin-bottom:14px">🏫 Class-wise Breakdown</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Class</th><th>Students</th><th>Collected</th><th>Pending</th><th>Collection %</th></tr></thead>
+                <tbody id="reportClassBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn" onclick="exportReport('pdf')" style="background:linear-gradient(135deg,#dc2626,#b91c1c)">📄 Export PDF</button>
+            <button class="btn" onclick="exportReport('excel')" style="background:linear-gradient(135deg,#16a34a,#15803d)">📊 Export Excel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCOUNTS & FINANCE -->
+      <div id="finance" class="section">
+        <div class="form-container">
+          <h2>💵 Accounts & Finance</h2>
+          <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px">Cashbook, expenses & bank reconciliation</p>
+          
+          <div class="finance-tabs">
+            <button class="finance-tab active" data-tab="cashbook" onclick="setFinanceTab('cashbook',this)">📒 Cashbook</button>
+            <button class="finance-tab" data-tab="expenses" onclick="setFinanceTab('expenses',this)">💸 Expenses</button>
+            <button class="finance-tab" data-tab="bank" onclick="setFinanceTab('bank',this)">🏦 Bank Reconciliation</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card green"><div class="kpi-label">Total Income</div><div class="kpi-value" id="fin-income">₹0</div><div class="kpi-sub">All fee payments</div></div>
+            <div class="kpi-card red"><div class="kpi-label">Total Expenses</div><div class="kpi-value" id="fin-expense">₹0</div><div class="kpi-sub" id="fin-expense-count">0 entries</div></div>
+            <div class="kpi-card orange"><div class="kpi-label">Net Balance</div><div class="kpi-value" id="fin-net">₹0</div><div class="kpi-sub">Income - Expenses</div></div>
+            <div class="kpi-card blue"><div class="kpi-label">Bank Balance</div><div class="kpi-value" id="fin-bank">₹0</div><div class="kpi-sub">Reconciled</div></div>
+          </div>
+
+          <!-- CASHBOOK -->
+          <div id="finance-cashbook" class="finance-panel" style="margin-top:24px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <h3 style="font-size:15px;color:var(--primary)">📒 Cashbook Entries</h3>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Balance</th></tr></thead>
+                <tbody id="cashbookBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- EXPENSES -->
+          <div id="finance-expenses" class="finance-panel" style="display:none;margin-top:24px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <h3 style="font-size:15px;color:var(--primary)">💸 Expense Entries</h3>
+              <button class="btn btn-warning" onclick="openExpenseModal()" style="padding:10px 18px;font-size:13px">➕ Add Expense</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead>
+                <tbody id="expensesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- BANK -->
+          <div id="finance-bank" class="finance-panel" style="display:none;margin-top:24px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <h3 style="font-size:15px;color:var(--primary)">🏦 Bank Reconciliation</h3>
+              <button class="btn btn-info" onclick="openBankModal()" style="padding:10px 18px;font-size:13px">➕ Add Bank Entry</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Date</th><th>Description</th><th>Bank Amount</th><th>Book Amount</th><th>Difference</th></tr></thead>
+                <tbody id="bankBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUDIT LOGS -->
+      <div id="auditLogs" class="section">
+        <div class="form-container">
+          <h2>📋 Audit Logs — Activity History</h2>
+          <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px">Complete history of all actions performed in the system</p>
+          
+          <div class="filter-bar" id="auditFilterBar">
+            <button class="filter-chip active" data-filter="all" onclick="setAuditFilter('all',this)">📋 All <span class="count" id="af-all">0</span></button>
+            <button class="filter-chip" data-filter="login" onclick="setAuditFilter('login',this)">🔐 Login</button>
+            <button class="filter-chip" data-filter="admission" onclick="setAuditFilter('admission',this)">👨‍🎓 Admission</button>
+            <button class="filter-chip" data-filter="payment" onclick="setAuditFilter('payment',this)">💰 Payment</button>
+            <button class="filter-chip" data-filter="teacher" onclick="setAuditFilter('teacher',this)">👨‍🏫 Teacher</button>
+            <button class="filter-chip" data-filter="expense" onclick="setAuditFilter('expense',this)">💸 Expense</button>
+            <button class="filter-chip" data-filter="promotion" onclick="setAuditFilter('promotion',this)">⬆️ Promotion</button>
+            <button class="filter-chip" data-filter="edit" onclick="setAuditFilter('edit',this)">✏️ Edit</button>
+          </div>
+
+          <div class="log-timeline" id="auditLogList"></div>
         </div>
       </div>
 
@@ -767,13 +868,53 @@ tr:hover td{background:rgba(79,70,229,.03)}
   </div>
 </div>
 
+<!-- EXPENSE MODAL -->
+<div id="expenseModal" class="modal">
+  <div class="modal-content" style="max-width:600px">
+    <button class="close-btn" onclick="closeExpenseModal()">&times;</button>
+    <h2 style="color:var(--primary);margin-bottom:20px">💸 Add Expense</h2>
+    <form id="expenseForm">
+      <div class="form-group"><label>Category *</label>
+        <select id="expCategory" required>
+          <option value="Salary">Salary</option>
+          <option value="Rent">Rent</option>
+          <option value="Utilities">Utilities</option>
+          <option value="Maintenance">Maintenance</option>
+          <option value="Supplies">Supplies</option>
+          <option value="Transport">Transport</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Description *</label><input type="text" id="expDesc" required placeholder="e.g. March salary"></div>
+      <div class="form-group"><label>Amount (₹) *</label><input type="number" id="expAmount" required min="1"></div>
+      <div class="form-group"><label>Date *</label><input type="date" id="expDate" required></div>
+      <button type="submit" class="btn btn-warning" style="width:100%;padding:14px">💾 Save Expense</button>
+    </form>
+  </div>
+</div>
+
+<!-- BANK MODAL -->
+<div id="bankModal" class="modal">
+  <div class="modal-content" style="max-width:600px">
+    <button class="close-btn" onclick="closeBankModal()">&times;</button>
+    <h2 style="color:var(--primary);margin-bottom:20px">🏦 Add Bank Entry</h2>
+    <form id="bankForm">
+      <div class="form-group"><label>Description *</label><input type="text" id="bankDesc" required placeholder="e.g. Bank deposit"></div>
+      <div class="form-group"><label>Bank Amount (₹) *</label><input type="number" id="bankAmt" required min="0"></div>
+      <div class="form-group"><label>Book Amount (₹) *</label><input type="number" id="bookAmt" required min="0"></div>
+      <div class="form-group"><label>Date *</label><input type="date" id="bankDate" required></div>
+      <button type="submit" class="btn btn-info" style="width:100%;padding:14px">💾 Save Entry</button>
+    </form>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div id="toast" class="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-import { getDatabase, ref, set, push, onValue, update } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+import { getDatabase, ref, set, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD14qyjESEhq6hd3jIJcQWFo22Tavkiyhc",
@@ -791,138 +932,54 @@ const db = getDatabase(app);
 const CLOUD_NAME = "dayyryb6n";
 const UPLOAD_PRESET = "hr2t0l4v";
 
-let students = [], teachers = [], feeHistory = [];
+let students = [], teachers = [], feeHistory = [], auditLogs = [], expenses = [], bankEntries = [];
 let currentExportType = '', showAllHistory = false;
-let currentStudentFilter = 'all';
-let barChart, pieChart, lineChart;
+let currentStudentFilter = 'all', currentAuditFilter = 'all';
+let currentReportPeriod = 'daily', currentFinanceTab = 'cashbook';
+let barChart, pieChart, lineChart, reportRevenueChart, reportModeChart;
+let currentUserEmail = '';
 
-/* ================= SOUND ENGINE (Web Audio API) ================= */
+/* ================= SOUND ENGINE ================= */
 let audioCtx = null;
 function getAudioCtx() {
-  if (!audioCtx) {
-    try {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    } catch (e) { return null; }
-  }
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume().catch(()=>{});
-  }
+  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
   return audioCtx;
 }
-
-function playTone(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
-  const ctx = getAudioCtx();
-  if (!ctx) return;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = type;
-  osc.frequency.value = freq;
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  const now = ctx.currentTime + delay;
-  gain.gain.setValueAtTime(0, now);
-  gain.gain.linearRampToValueAtTime(volume, now + 0.015);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-  osc.start(now);
-  osc.stop(now + duration + 0.05);
-}
-
 function playNote(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
-  const ctx = getAudioCtx();
-  if (!ctx) return;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 5000;
-  osc.type = type;
-  osc.frequency.value = freq;
-  osc.connect(filter);
-  filter.connect(gain);
-  gain.connect(ctx.destination);
+  const ctx = getAudioCtx(); if (!ctx) return;
+  const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass'; filter.frequency.value = 5000;
+  osc.type = type; osc.frequency.value = freq;
+  osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
   const now = ctx.currentTime + delay;
   gain.gain.setValueAtTime(0, now);
   gain.gain.linearRampToValueAtTime(volume, now + 0.012);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-  osc.start(now);
-  osc.stop(now + duration + 0.05);
+  osc.start(now); osc.stop(now + duration + 0.05);
 }
-
-/* Success chime — login, admission, teacher, fees */
 function playSuccess() {
-  const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
-  notes.forEach((f, i) => {
-    playNote(f, 0.5, 'sine', 0.13, i * 0.11);
-    playNote(f * 2, 0.4, 'sine', 0.05, i * 0.11);
-  });
+  [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => { playNote(f, 0.5, 'sine', 0.13, i * 0.11); playNote(f * 2, 0.4, 'sine', 0.05, i * 0.11); });
 }
-
-/* Fees payment — success + coin */
 function playPaymentSuccess() {
-  const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
-  notes.forEach((f, i) => {
-    playNote(f, 0.45, 'sine', 0.13, i * 0.09);
-    playNote(f * 2, 0.35, 'sine', 0.05, i * 0.09);
-  });
-  // coin sparkle
-  playNote(1975.53, 0.18, 'triangle', 0.08, 0.55);
-  playNote(2637.02, 0.22, 'triangle', 0.06, 0.65);
+  [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => { playNote(f, 0.45, 'sine', 0.13, i * 0.09); playNote(f * 2, 0.35, 'sine', 0.05, i * 0.09); });
+  playNote(1975.53, 0.18, 'triangle', 0.08, 0.55); playNote(2637.02, 0.22, 'triangle', 0.06, 0.65);
 }
-
-/* Soft click — buttons */
-function playClick() {
-  playNote(1200, 0.06, 'sine', 0.06);
-  playNote(1800, 0.05, 'sine', 0.03, 0.01);
-}
-
-/* Soft tap — cards */
-function playTap() {
-  playNote(800, 0.08, 'sine', 0.05);
-  playNote(1200, 0.06, 'sine', 0.025, 0.02);
-}
-
-/* Typing tick — inputs/selects */
+function playClick() { playNote(1200, 0.06, 'sine', 0.06); playNote(1800, 0.05, 'sine', 0.03, 0.01); }
+function playTap() { playNote(800, 0.08, 'sine', 0.05); playNote(1200, 0.06, 'sine', 0.025, 0.02); }
 let lastTypeSound = 0;
-function playType() {
-  const now = Date.now();
-  if (now - lastTypeSound < 60) return;
-  lastTypeSound = now;
-  playNote(1500 + Math.random() * 300, 0.035, 'sine', 0.025);
-}
-
-/* Whoosh — modal open/close */
+function playType() { const now = Date.now(); if (now - lastTypeSound < 60) return; lastTypeSound = now; playNote(1500 + Math.random() * 300, 0.035, 'sine', 0.025); }
 function playWhoosh() {
-  const ctx = getAudioCtx();
-  if (!ctx) return;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 2500;
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(300, ctx.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.15);
-  osc.connect(filter);
-  filter.connect(gain);
-  gain.connect(ctx.destination);
-  gain.gain.setValueAtTime(0, ctx.currentTime);
-  gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02);
-  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
-  osc.start();
-  osc.stop(ctx.currentTime + 0.2);
+  const ctx = getAudioCtx(); if (!ctx) return;
+  const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass'; filter.frequency.value = 2500;
+  osc.type = 'sine'; osc.frequency.setValueAtTime(300, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.15);
+  osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+  osc.start(); osc.stop(ctx.currentTime + 0.2);
 }
-
-/* Error sound */
-function playError() {
-  playNote(330, 0.18, 'sawtooth', 0.08);
-  playNote(247, 0.25, 'sawtooth', 0.08, 0.14);
-}
-
-/* Unlock audio on first user interaction */
-function unlockAudio() {
-  const ctx = getAudioCtx();
-  if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{});
-}
+function playError() { playNote(330, 0.18, 'sawtooth', 0.08); playNote(247, 0.25, 'sawtooth', 0.08, 0.14); }
+function unlockAudio() { const ctx = getAudioCtx(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{}); }
 document.addEventListener('click', unlockAudio, { once: true });
 document.addEventListener('keydown', unlockAudio, { once: true });
 document.addEventListener('touchstart', unlockAudio, { once: true });
@@ -933,19 +990,23 @@ function generateAvatarSVG(name, size = 100) {
   const initials = safe.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
   const hue = Math.abs([...safe].reduce((acc, ch) => acc + ch.charCodeAt(0), 0)) % 360;
   const hue2 = (hue + 40) % 360;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="hsl(${hue},70%,55%)"/>
-      <stop offset="100%" stop-color="hsl(${hue2},70%,45%)"/>
-    </linearGradient></defs>
-    <rect width="${size}" height="${size}" fill="url(#g)"/>
-    <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle"
-      font-family="Poppins,sans-serif" font-size="${size * 0.42}" font-weight="700" fill="#fff">${initials}</text>
-  </svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="hsl(${hue},70%,55%)"/><stop offset="100%" stop-color="hsl(${hue2},70%,45%)"/></linearGradient></defs><rect width="${size}" height="${size}" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="Poppins,sans-serif" font-size="${size * 0.42}" font-weight="700" fill="#fff">${initials}</text></svg>`;
   return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
 }
-function avatarFor(name, url, size = 100) {
-  return (url && url.startsWith('http')) ? url : generateAvatarSVG(name, size);
+function avatarFor(name, url, size = 100) { return (url && url.startsWith('http')) ? url : generateAvatarSVG(name, size); }
+
+/* ================= AUDIT LOGGER ================= */
+function logActivity(action, description) {
+  const entry = {
+    action, description,
+    user: currentUserEmail || 'admin@bk.com',
+    timestamp: Date.now(),
+    dateTime: new Date().toLocaleString('en-GB')
+  };
+  push(ref(db, 'auditLogs'), entry).catch(()=>{});
+  auditLogs.unshift(entry);
+  if (auditLogs.length > 500) auditLogs = auditLogs.slice(0, 500);
+  renderAuditLogs();
 }
 
 /* ================= AUTH ================= */
@@ -955,52 +1016,39 @@ window.loginUser = function () {
   const errEl = document.getElementById('loginError');
   errEl.textContent = '';
   if (!email || !password) { errEl.textContent = 'Please enter email & password'; return; }
-
   unlockAudio();
   document.getElementById('loadingOverlay').classList.add('show');
   document.getElementById('loginSpinner').classList.remove('hide');
   document.getElementById('successCheck').classList.remove('show');
   document.getElementById('loadingText').textContent = 'Verifying credentials…';
-
   signInWithEmailAndPassword(auth, email, password)
     .then(() => {
+      currentUserEmail = email;
       document.getElementById('loginSpinner').classList.add('hide');
       document.getElementById('successCheck').classList.add('show');
       document.getElementById('loadingText').textContent = 'Welcome back!';
       playSuccess();
+      logActivity('login', `${email} logged in successfully`);
       setTimeout(() => document.getElementById('loadingOverlay').classList.remove('show'), 900);
     })
     .catch((error) => {
       document.getElementById('loadingOverlay').classList.remove('show');
       playError();
-      const msgs = {
-        'auth/invalid-email': 'Invalid email format',
-        'auth/user-not-found': 'No account with this email',
-        'auth/wrong-password': 'Wrong password',
-        'auth/invalid-credential': 'Invalid email or password',
-        'auth/too-many-requests': 'Too many attempts. Try later.'
-      };
+      const msgs = { 'auth/invalid-email': 'Invalid email format', 'auth/user-not-found': 'No account with this email', 'auth/wrong-password': 'Wrong password', 'auth/invalid-credential': 'Invalid email or password', 'auth/too-many-requests': 'Too many attempts. Try later.' };
       errEl.textContent = msgs[error.code] || error.message;
     });
 };
-window.logoutUser = function () {
-  playClick();
-  signOut(auth);
-};
+window.logoutUser = function () { playClick(); logActivity('login', `${currentUserEmail} logged out`); signOut(auth); };
 
 onAuthStateChanged(auth, (user) => {
-  const ls = document.getElementById('loginScreen');
-  const ds = document.getElementById('dashboardScreen');
+  const ls = document.getElementById('loginScreen'), ds = document.getElementById('dashboardScreen');
   if (user) {
-    ls.style.display = 'none';
-    ds.style.display = 'flex';
-    ds.classList.add('show');
+    currentUserEmail = user.email || 'admin@bk.com';
+    ls.style.display = 'none'; ds.style.display = 'flex'; ds.classList.add('show');
     document.getElementById('loginPassword').value = '';
     loadData();
   } else {
-    ls.style.display = 'flex';
-    ds.style.display = 'none';
-    ds.classList.remove('show');
+    ls.style.display = 'flex'; ds.style.display = 'none'; ds.classList.remove('show');
   }
 });
 
@@ -1010,16 +1058,7 @@ function loadData() {
     students = [];
     if (snap.exists()) snap.forEach(ch => {
       const d = ch.val();
-      students.push({
-        firebaseKey: ch.key, ...d,
-        id: String(d.id || ''),
-        name: d.name || 'Unknown',
-        class: String(d.class || ''),
-        totalFees: Number(d.totalFees) || 0,
-        paidFees: Number(d.paidFees) || 0,
-        photo: d.photo || null,
-        docs: d.docs || {}
-      });
+      students.push({ firebaseKey: ch.key, ...d, id: String(d.id || ''), name: d.name || 'Unknown', class: String(d.class || ''), section: d.section || 'A', totalFees: Number(d.totalFees) || 0, paidFees: Number(d.paidFees) || 0, photo: d.photo || null, docs: d.docs || {} });
     });
     updateUI();
   }, (err) => { showToast('Students: ' + err.message, 'error'); });
@@ -1028,28 +1067,35 @@ function loadData() {
     teachers = [];
     if (snap.exists()) snap.forEach(ch => {
       const d = ch.val();
-      teachers.push({
-        firebaseKey: ch.key, ...d,
-        id: String(d.id || ''),
-        name: d.name || 'Unknown',
-        qualification: d.qualification || '',
-        mobile: d.mobile || '',
-        salary: Number(d.salary) || 0,
-        status: d.status || 'Pending',
-        photo: d.photo || null,
-        docs: d.docs || {}
-      });
+      teachers.push({ firebaseKey: ch.key, ...d, id: String(d.id || ''), name: d.name || 'Unknown', qualification: d.qualification || '', mobile: d.mobile || '', salary: Number(d.salary) || 0, status: d.status || 'Pending', photo: d.photo || null, docs: d.docs || {} });
     });
     updateUI();
   }, (err) => { showToast('Teachers: ' + err.message, 'error'); });
 
   onValue(ref(db, 'feesHistory'), (snap) => {
     feeHistory = [];
-    if (snap.exists()) snap.forEach(ch => {
-      feeHistory.push({ firebaseKey: ch.key, ...ch.val() });
-    });
+    if (snap.exists()) snap.forEach(ch => { feeHistory.push({ firebaseKey: ch.key, ...ch.val() }); });
     updateUI();
   }, (err) => { showToast('Fees: ' + err.message, 'error'); });
+
+  onValue(ref(db, 'auditLogs'), (snap) => {
+    auditLogs = [];
+    if (snap.exists()) snap.forEach(ch => { auditLogs.push({ firebaseKey: ch.key, ...ch.val() }); });
+    auditLogs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    renderAuditLogs();
+  }, (err) => { console.warn('Audit: ' + err.message); });
+
+  onValue(ref(db, 'expenses'), (snap) => {
+    expenses = [];
+    if (snap.exists()) snap.forEach(ch => { expenses.push({ firebaseKey: ch.key, ...ch.val() }); });
+    updateUI();
+  }, (err) => { console.warn('Expenses: ' + err.message); });
+
+  onValue(ref(db, 'bankEntries'), (snap) => {
+    bankEntries = [];
+    if (snap.exists()) snap.forEach(ch => { bankEntries.push({ firebaseKey: ch.key, ...ch.val() }); });
+    renderBankTable();
+  }, (err) => { console.warn('Bank: ' + err.message); });
 }
 
 /* ================= CLOUDINARY ================= */
@@ -1058,8 +1104,7 @@ async function uploadToCloudinary(file) {
   const isPdf = file.type === 'application/pdf';
   const endpoint = isPdf ? 'raw' : 'image';
   const fd = new FormData();
-  fd.append('file', file);
-  fd.append('upload_preset', UPLOAD_PRESET);
+  fd.append('file', file); fd.append('upload_preset', UPLOAD_PRESET);
   try {
     const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${endpoint}/upload`, { method: 'POST', body: fd });
     if (!res.ok) { const e = await res.json(); alert('Upload failed: ' + (e.error?.message || '')); return null; }
@@ -1069,17 +1114,8 @@ async function uploadToCloudinary(file) {
 }
 
 /* ================= HELPERS ================= */
-function getNextId(arr) {
-  let max = 0;
-  arr.forEach(x => { const n = parseInt(x.id); if (!isNaN(n) && n > max) max = n; });
-  return String(max + 1);
-}
-
-function getFeeStatus(s) {
-  if (s.paidFees >= s.totalFees) return 'paid';
-  if (s.paidFees > 0) return 'partial';
-  return 'unpaid';
-}
+function getNextId(arr) { let max = 0; arr.forEach(x => { const n = parseInt(x.id); if (!isNaN(n) && n > max) max = n; }); return String(max + 1); }
+function getFeeStatus(s) { if (s.paidFees >= s.totalFees) return 'paid'; if (s.paidFees > 0) return 'partial'; return 'unpaid'; }
 
 /* ================= FORMS ================= */
 document.getElementById('admissionForm').addEventListener('submit', async function (e) {
@@ -1092,18 +1128,15 @@ document.getElementById('admissionForm').addEventListener('submit', async functi
     uploadToCloudinary(document.getElementById('sBirth').files[0])
   ]);
   const student = {
-    id: getNextId(students),
-    name: document.getElementById('sName').value.trim(),
-    father: document.getElementById('sFather').value.trim(),
-    class: document.getElementById('sClass').value,
-    mobile: document.getElementById('sMobile').value.trim(),
-    totalFees: Number(document.getElementById('sTotalFees').value),
-    paidFees: Number(document.getElementById('sPaidFees').value) || 0,
-    photo, docs: { aadhar, marksheet, birth },
-    createdAt: Date.now()
+    id: getNextId(students), name: document.getElementById('sName').value.trim(),
+    father: document.getElementById('sFather').value.trim(), class: document.getElementById('sClass').value,
+    section: document.getElementById('sSection').value, mobile: document.getElementById('sMobile').value.trim(),
+    totalFees: Number(document.getElementById('sTotalFees').value), paidFees: Number(document.getElementById('sPaidFees').value) || 0,
+    photo, docs: { aadhar, marksheet, birth }, createdAt: Date.now()
   };
   set(push(ref(db, 'students')), student).then(() => {
     playSuccess();
+    logActivity('admission', `New student admitted: ${student.name} (Class ${student.class}-${student.section})`);
     showToast(`Student Admitted! ID: ${student.id}`);
     this.reset();
     showSection('studentList', document.querySelectorAll('.nav-btn')[2]);
@@ -1120,28 +1153,21 @@ document.getElementById('teacherFormDetails').addEventListener('submit', async f
     uploadToCloudinary(document.getElementById('tDegreeDoc').files[0])
   ]);
   const teacher = {
-    id: getNextId(teachers),
-    name: document.getElementById('tName').value.trim(),
-    mobile: document.getElementById('tMobile').value.trim(),
-    email: document.getElementById('tEmail').value.trim(),
-    qualification: document.getElementById('tQual').value.trim(),
-    experience: document.getElementById('tExp').value.trim(),
-    joiningDate: document.getElementById('tJoinDate').value,
-    salary: Number(document.getElementById('tSalary').value),
-    aadharNo: document.getElementById('tAadhar').value.trim(),
-    panNo: document.getElementById('tPan').value.trim(),
-    bank: document.getElementById('tBank').value.trim(),
-    ifsc: document.getElementById('tIfsc').value.trim(),
-    address: document.getElementById('tAddress').value.trim(),
-    status: 'Pending',
-    photo, docs: { aadhar, resume, degree },
-    createdAt: Date.now()
+    id: getNextId(teachers), name: document.getElementById('tName').value.trim(),
+    mobile: document.getElementById('tMobile').value.trim(), email: document.getElementById('tEmail').value.trim(),
+    qualification: document.getElementById('tQual').value.trim(), experience: document.getElementById('tExp').value.trim(),
+    joiningDate: document.getElementById('tJoinDate').value, salary: Number(document.getElementById('tSalary').value),
+    aadharNo: document.getElementById('tAadhar').value.trim(), panNo: document.getElementById('tPan').value.trim(),
+    bank: document.getElementById('tBank').value.trim(), ifsc: document.getElementById('tIfsc').value.trim(),
+    address: document.getElementById('tAddress').value.trim(), status: 'Pending',
+    photo, docs: { aadhar, resume, degree }, createdAt: Date.now()
   };
   set(push(ref(db, 'teachers')), teacher).then(() => {
     playSuccess();
+    logActivity('teacher', `New teacher added: ${teacher.name}`);
     showToast('Teacher Added!');
     this.reset();
-    showSection('teacherList', document.querySelectorAll('.nav-btn')[4]);
+    showSection('teacherList', document.querySelectorAll('.nav-btn')[5]);
   });
 });
 
@@ -1158,23 +1184,19 @@ document.querySelectorAll('.pay-mode-option').forEach(opt => {
 /* ================= FEES SEARCH ================= */
 document.getElementById('feeStudentIdInput').addEventListener('input', function () {
   const id = this.value.trim();
-  const info = document.getElementById('feeStudentInfo');
-  const amt = document.getElementById('feeAmount');
-  const btn = document.getElementById('feeSubmitBtn');
+  const info = document.getElementById('feeStudentInfo'), amt = document.getElementById('feeAmount'), btn = document.getElementById('feeSubmitBtn');
   if (!id) { info.style.display = 'none'; amt.disabled = true; btn.disabled = true; return; }
   const s = students.find(x => String(x.id) === String(id));
   if (s) {
     info.style.display = 'block';
     document.getElementById('feeDisplayName').textContent = s.name;
     document.getElementById('feeDisplayClass').textContent = s.class;
+    document.getElementById('feeDisplaySection').textContent = s.section || 'A';
     document.getElementById('feeDisplayTotal').textContent = s.totalFees;
     document.getElementById('feeDisplayPaid').textContent = s.paidFees;
     document.getElementById('feeDisplayPending').textContent = '₹' + (s.totalFees - s.paidFees);
-    amt.disabled = false; btn.disabled = false;
-    btn.dataset.key = s.firebaseKey;
-  } else {
-    info.style.display = 'none'; amt.disabled = true; btn.disabled = true;
-  }
+    amt.disabled = false; btn.disabled = false; btn.dataset.key = s.firebaseKey;
+  } else { info.style.display = 'none'; amt.disabled = true; btn.disabled = true; }
 });
 
 /* ================= FEES SUBMIT ================= */
@@ -1184,24 +1206,18 @@ document.getElementById('feesForm').addEventListener('submit', function (e) {
   const amt = Number(document.getElementById('feeAmount').value);
   const s = students.find(x => x.firebaseKey === key);
   if (!s || amt <= 0) return;
-
   const modeEl = document.querySelector('input[name="payMode"]:checked');
   const payMode = modeEl ? modeEl.value : 'Cash';
-
   const newPaid = s.paidFees + amt;
   const dateTime = new Date().toLocaleString('en-GB');
   const receiptNo = 'BK' + Date.now().toString().slice(-8);
-
   const idx = students.findIndex(x => x.firebaseKey === key);
   if (idx !== -1) students[idx].paidFees = newPaid;
   updateUI();
-
   update(ref(db, 'students/' + key), { paidFees: newPaid }).then(() => {
-    push(ref(db, 'feesHistory'), {
-      studentName: s.name, studentClass: s.class, studentId: s.id,
-      amountPaid: amt, dateTime, payMode, receiptNo
-    });
+    push(ref(db, 'feesHistory'), { studentName: s.name, studentClass: s.class, studentId: s.id, amountPaid: amt, dateTime, payMode, receiptNo });
     playPaymentSuccess();
+    logActivity('payment', `₹${amt} received from ${s.name} (${payMode})`);
     showToast(`₹${amt} received via ${payMode} from ${s.name}`);
     document.getElementById('feesForm').reset();
     document.getElementById('feeStudentInfo').style.display = 'none';
@@ -1211,7 +1227,7 @@ document.getElementById('feesForm').addEventListener('submit', function (e) {
   });
 });
 
-/* ================= FILTERS ================= */
+/* ================= STUDENT FILTERS ================= */
 window.setStudentFilter = function (filter, btn) {
   playTap();
   currentStudentFilter = filter;
@@ -1227,24 +1243,91 @@ function renderStudentTable() {
   document.getElementById('fc-paid').textContent = counts.paid;
   document.getElementById('fc-partial').textContent = counts.partial;
   document.getElementById('fc-unpaid').textContent = counts.unpaid;
-
   let filtered = students;
   if (currentStudentFilter !== 'all') filtered = students.filter(s => getFeeStatus(s) === currentStudentFilter);
-
   const body = document.getElementById('studentTableBody');
-  if (filtered.length === 0) {
-    body.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="emoji">📭</div><h3>No Students</h3><p>Try a different filter</p></div></td></tr>';
-    return;
-  }
+  if (filtered.length === 0) { body.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="emoji">📭</div><h3>No Students</h3><p>Try a different filter</p></div></td></tr>'; return; }
   body.innerHTML = filtered.map(s => `
     <tr>
       <td><div class="table-profile"><img src="${avatarFor(s.name, s.photo, 45)}" class="table-img"><b>ID: ${s.id}</b></div></td>
       <td>${s.name}<br><small style="color:var(--text-muted)">${s.mobile}</small></td>
-      <td>${s.class}</td>
+      <td>${s.class} <span class="sec-badge">${s.section || 'A'}</span></td>
       <td>₹${s.totalFees} / <span style="color:var(--success)">₹${s.paidFees}</span></td>
       <td><button class="btn btn-warning" style="padding:6px 12px;font-size:12px" onclick="openEditModal('student','${s.firebaseKey}')">🔍 View</button></td>
     </tr>`).join('');
 }
+
+/* ================= STUDENT MANAGEMENT (PROMOTION) ================= */
+function renderClassOverview() {
+  const el = document.getElementById('classOverview');
+  const classOrder = ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
+  const classWise = {};
+  students.forEach(s => { classWise[s.class] = (classWise[s.class] || 0) + 1; });
+  let html = '';
+  classOrder.forEach(c => {
+    if (classWise[c]) {
+      const label = ['Nursery','LKG','UKG'].includes(c) ? c : 'Class ' + c;
+      html += `<div class="promo-row"><div class="pr-info"><div class="pr-name">${label}</div><div class="pr-meta">${classWise[c]} students</div></div><span class="promo-badge">${classWise[c]}</span></div>`;
+    }
+  });
+  if (!html) html = '<div class="empty-state" style="padding:20px"><p style="font-size:12px">No students yet</p></div>';
+  el.innerHTML = html;
+}
+
+function populatePromoClassDropdowns() {
+  const classOrder = ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
+  const fromSel = document.getElementById('promoFromClass');
+  const toSel = document.getElementById('promoToClass');
+  if (!fromSel || !toSel) return;
+  fromSel.innerHTML = classOrder.map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
+  toSel.innerHTML = classOrder.map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
+  fromSel.addEventListener('change', loadPromoStudents);
+  toSel.addEventListener('change', ()=>{});
+  loadPromoStudents();
+}
+
+function loadPromoStudents() {
+  const fromClass = document.getElementById('promoFromClass').value;
+  const el = document.getElementById('promoStudentList');
+  const list = students.filter(s => s.class === fromClass);
+  if (list.length === 0) { el.innerHTML = '<div class="empty-state" style="padding:20px"><p style="font-size:12px">No students in this class</p></div>'; return; }
+  el.innerHTML = list.map(s => `
+    <label class="promo-row">
+      <input type="checkbox" class="promo-check" data-key="${s.firebaseKey}">
+      <img src="${avatarFor(s.name, s.photo, 38)}" class="pr-img">
+      <div class="pr-info"><div class="pr-name">${s.name}</div><div class="pr-meta">ID: ${s.id} • Sec ${s.section || 'A'}</div></div>
+    </label>`).join('');
+}
+
+window.selectAllPromo = function () {
+  playTap();
+  const checks = document.querySelectorAll('.promo-check');
+  const allChecked = [...checks].every(c => c.checked);
+  checks.forEach(c => c.checked = !allChecked);
+};
+
+window.promoteSelected = function () {
+  const fromClass = document.getElementById('promoFromClass').value;
+  const toClass = document.getElementById('promoToClass').value;
+  if (fromClass === toClass) { playError(); showToast('From and To class must be different', 'error'); return; }
+  const checked = [...document.querySelectorAll('.promo-check:checked')];
+  if (checked.length === 0) { playError(); showToast('Select at least one student', 'error'); return; }
+  if (!confirm(`Promote ${checked.length} student(s) from ${fromClass} to ${toClass}?`)) return;
+  let done = 0;
+  checked.forEach(c => {
+    const key = c.dataset.key;
+    update(ref(db, 'students/' + key), { class: toClass }).then(() => {
+      done++;
+      if (done === checked.length) {
+        playSuccess();
+        logActivity('promotion', `Promoted ${checked.length} student(s) from ${fromClass} to ${toClass}`);
+        showToast(`${checked.length} student(s) promoted to ${toClass}`);
+        loadPromoStudents();
+        renderClassOverview();
+      }
+    });
+  });
+};
 
 /* ================= MODAL ================= */
 window.openEditModal = function (type, key) {
@@ -1256,19 +1339,9 @@ window.openEditModal = function (type, key) {
     const photo = avatarFor(s.name, s.photo, 100);
     const pending = s.totalFees - s.paidFees;
     body.innerHTML = `
-      <div class="biodata-header">
-        <img src="${photo}" class="biodata-img" onerror="this.src='${generateAvatarSVG(s.name, 100)}'">
-        <div class="biodata-info"><h2>${s.name}</h2><p>Student ID: <b>${s.id}</b> | Class: <b>${s.class}</b></p></div>
-      </div>
+      <div class="biodata-header"><img src="${photo}" class="biodata-img" onerror="this.src='${generateAvatarSVG(s.name, 100)}'"><div class="biodata-info"><h2>${s.name}</h2><p>Student ID: <b>${s.id}</b> | Class: <b>${s.class}</b> | Section: <b>${s.section || 'A'}</b></p></div></div>
       <div id="studentViewMode">
-        ${pending > 0 ? `
-        <div class="pay-pending-box">
-          <div>
-            <div class="lbl">Pending Fees</div>
-            <div class="amt">₹${pending}</div>
-          </div>
-          <button class="btn btn-danger" onclick="goToPayment('${s.firebaseKey}')">💳 Pay Now</button>
-        </div>` : `<div class="pay-pending-box" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3)"><div><div class="lbl">Status</div><div class="amt" style="color:var(--success)">✅ Fully Paid</div></div></div>`}
+        ${pending > 0 ? `<div class="pay-pending-box"><div><div class="lbl">Pending Fees</div><div class="amt">₹${pending}</div></div><button class="btn btn-danger" onclick="goToPayment('${s.firebaseKey}')">💳 Pay Now</button></div>` : `<div class="pay-pending-box" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3)"><div><div class="lbl">Status</div><div class="amt" style="color:var(--success)">✅ Fully Paid</div></div></div>`}
         <div class="biodata-grid">
           <div class="biodata-item"><strong>Father</strong><span>${s.father || 'N/A'}</span></div>
           <div class="biodata-item"><strong>Mobile</strong><span>${s.mobile || 'N/A'}</span></div>
@@ -1277,11 +1350,7 @@ window.openEditModal = function (type, key) {
           <div class="biodata-item"><strong>Pending</strong><span style="color:var(--danger)">₹${pending}</span></div>
         </div>
         <h3 style="margin:16px 0 10px;font-size:14px;color:var(--primary)">📁 Documents</h3>
-        <div class="docs-row">
-          ${s.docs.aadhar ? `<button class="btn btn-warning" onclick="window.open('${s.docs.aadhar}','_blank')">Aadhar</button>` : '<span style="color:var(--text-muted);font-size:12px">No Aadhar</span>'}
-          ${s.docs.marksheet ? `<button class="btn btn-warning" onclick="window.open('${s.docs.marksheet}','_blank')">Marksheet</button>` : ''}
-          ${s.docs.birth ? `<button class="btn btn-warning" onclick="window.open('${s.docs.birth}','_blank')">Birth Cert</button>` : ''}
-        </div>
+        <div class="docs-row">${s.docs.aadhar ? `<button class="btn btn-warning" onclick="window.open('${s.docs.aadhar}','_blank')">Aadhar</button>` : '<span style="color:var(--text-muted);font-size:12px">No Aadhar</span>'}${s.docs.marksheet ? `<button class="btn btn-warning" onclick="window.open('${s.docs.marksheet}','_blank')">Marksheet</button>` : ''}${s.docs.birth ? `<button class="btn btn-warning" onclick="window.open('${s.docs.birth}','_blank')">Birth Cert</button>` : ''}</div>
         <button class="btn" style="width:100%;margin-top:20px" onclick="toggleEditMode('student')">✏️ Edit Details / Upload Docs</button>
       </div>
       <div id="studentEditMode" style="display:none">
@@ -1290,6 +1359,7 @@ window.openEditModal = function (type, key) {
           <div class="form-group"><label>Name</label><input type="text" id="edit_sName" value="${s.name}"></div>
           <div class="form-group"><label>Father</label><input type="text" id="edit_sFather" value="${s.father || ''}"></div>
           <div class="form-group"><label>Class</label><select id="edit_sClass">${["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"].map(c => `<option value="${c}" ${s.class===c?'selected':''}>${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('')}</select></div>
+          <div class="form-group"><label>Section</label><select id="edit_sSection">${["A","B","C","D"].map(c => `<option value="${c}" ${(s.section||'A')===c?'selected':''}>Section ${c}</option>`).join('')}</select></div>
           <div class="form-group"><label>Mobile</label><input type="text" id="edit_sMobile" value="${s.mobile || ''}"></div>
           <div class="form-group"><label>Total Fees</label><input type="number" id="edit_sTotalFees" value="${s.totalFees}"></div>
           <div class="form-group"><label>Paid Fees</label><input type="number" id="edit_sPaidFees" value="${s.paidFees}"></div>
@@ -1299,20 +1369,14 @@ window.openEditModal = function (type, key) {
           <div class="form-group"><label>New Marksheet</label><input type="file" id="edit_sMarksheet"></div>
           <div class="form-group"><label>New Birth Cert</label><input type="file" id="edit_sBirth"></div>
         </div>
-        <div style="display:flex;gap:12px;margin-top:20px">
-          <button class="btn btn-success" style="flex:1" onclick="saveStudentEdit('${s.firebaseKey}')">💾 Save & Upload</button>
-          <button class="btn btn-danger" style="flex:1" onclick="toggleEditMode('student',false)">Cancel</button>
-        </div>
+        <div style="display:flex;gap:12px;margin-top:20px"><button class="btn btn-success" style="flex:1" onclick="saveStudentEdit('${s.firebaseKey}')">💾 Save & Upload</button><button class="btn btn-danger" style="flex:1" onclick="toggleEditMode('student',false)">Cancel</button></div>
       </div>`;
   } else if (type === 'teacher') {
     const t = teachers.find(x => x.firebaseKey === key);
     if (!t) return;
     const photo = avatarFor(t.name, t.photo, 100);
     body.innerHTML = `
-      <div class="biodata-header">
-        <img src="${photo}" class="biodata-img" onerror="this.src='${generateAvatarSVG(t.name, 100)}'">
-        <div class="biodata-info"><h2>${t.name}</h2><p>ID: <b>${t.id}</b> | ${t.qualification}</p></div>
-      </div>
+      <div class="biodata-header"><img src="${photo}" class="biodata-img" onerror="this.src='${generateAvatarSVG(t.name, 100)}'"><div class="biodata-info"><h2>${t.name}</h2><p>ID: <b>${t.id}</b> | ${t.qualification}</p></div></div>
       <div id="teacherViewMode">
         <div class="biodata-grid">
           <div class="biodata-item"><strong>Mobile</strong><span>${t.mobile || 'N/A'}</span></div>
@@ -1326,11 +1390,7 @@ window.openEditModal = function (type, key) {
           <div class="biodata-item"><strong>Bank/IFSC</strong><span>${t.bank || 'N/A'} / ${t.ifsc || 'N/A'}</span></div>
           <div class="biodata-item"><strong>Address</strong><span>${t.address || 'N/A'}</span></div>
         </div>
-        <div class="docs-row">
-          ${t.docs.aadhar ? `<button class="btn btn-warning" onclick="window.open('${t.docs.aadhar}','_blank')">Aadhar</button>` : ''}
-          ${t.docs.resume ? `<button class="btn btn-warning" onclick="window.open('${t.docs.resume}','_blank')">Resume</button>` : ''}
-          ${t.docs.degree ? `<button class="btn btn-warning" onclick="window.open('${t.docs.degree}','_blank')">Degree</button>` : ''}
-        </div>
+        <div class="docs-row">${t.docs.aadhar ? `<button class="btn btn-warning" onclick="window.open('${t.docs.aadhar}','_blank')">Aadhar</button>` : ''}${t.docs.resume ? `<button class="btn btn-warning" onclick="window.open('${t.docs.resume}','_blank')">Resume</button>` : ''}${t.docs.degree ? `<button class="btn btn-warning" onclick="window.open('${t.docs.degree}','_blank')">Degree</button>` : ''}</div>
         <button class="btn" style="width:100%;margin-top:20px" onclick="toggleEditMode('teacher')">✏️ Edit</button>
         <button class="btn btn-warning" style="width:100%;margin-top:8px" onclick="toggleSalaryStatus('${t.firebaseKey}','${t.status}')">💰 Mark Salary ${t.status==='Paid'?'Pending':'Paid'}</button>
       </div>
@@ -1349,16 +1409,13 @@ window.openEditModal = function (type, key) {
           <div class="form-group"><label>Bank</label><input type="text" id="edit_tBank" value="${t.bank || ''}"></div>
           <div class="form-group"><label>IFSC</label><input type="text" id="edit_tIfsc" value="${t.ifsc || ''}"></div>
           <div class="form-group"><label>Address</label><input type="text" id="edit_tAddress" value="${t.address || ''}"></div>
-          <h4>📁 Update Files (Direct Upload)</h4>
+          <h4>📁 Update Files</h4>
           <div class="form-group"><label>New Photo</label><input type="file" id="edit_tPhoto" accept="image/*"></div>
           <div class="form-group"><label>New Aadhar</label><input type="file" id="edit_tAadharDoc"></div>
           <div class="form-group"><label>New Resume</label><input type="file" id="edit_tResume"></div>
           <div class="form-group"><label>New Degree</label><input type="file" id="edit_tDegreeDoc"></div>
         </div>
-        <div style="display:flex;gap:12px;margin-top:20px">
-          <button class="btn btn-success" style="flex:1" onclick="saveTeacherEdit('${t.firebaseKey}')">💾 Save & Upload</button>
-          <button class="btn btn-danger" style="flex:1" onclick="toggleEditMode('teacher',false)">Cancel</button>
-        </div>
+        <div style="display:flex;gap:12px;margin-top:20px"><button class="btn btn-success" style="flex:1" onclick="saveTeacherEdit('${t.firebaseKey}')">💾 Save & Upload</button><button class="btn btn-danger" style="flex:1" onclick="toggleEditMode('teacher',false)">Cancel</button></div>
       </div>`;
   }
   document.getElementById('editModal').style.display = 'block';
@@ -1366,138 +1423,78 @@ window.openEditModal = function (type, key) {
 
 window.toggleEditMode = function (type, show = true) {
   playTap();
-  if (type === 'student') {
-    document.getElementById('studentViewMode').style.display = show ? 'none' : 'block';
-    document.getElementById('studentEditMode').style.display = show ? 'block' : 'none';
-  } else {
-    document.getElementById('teacherViewMode').style.display = show ? 'none' : 'block';
-    document.getElementById('teacherEditMode').style.display = show ? 'block' : 'none';
-  }
+  if (type === 'student') { document.getElementById('studentViewMode').style.display = show ? 'none' : 'block'; document.getElementById('studentEditMode').style.display = show ? 'block' : 'none'; }
+  else { document.getElementById('teacherViewMode').style.display = show ? 'none' : 'block'; document.getElementById('teacherEditMode').style.display = show ? 'block' : 'none'; }
 };
-window.closeModal = function () {
-  playWhoosh();
-  document.getElementById('editModal').style.display = 'none';
-};
+window.closeModal = function () { playWhoosh(); document.getElementById('editModal').style.display = 'none'; };
 
-/* ================= PAY NOW ================= */
 window.goToPayment = function (firebaseKey) {
-  playTap();
-  closeModal();
-  showSection('fees', document.querySelectorAll('.nav-btn')[5]);
+  playTap(); closeModal();
+  showSection('fees', document.querySelectorAll('.nav-btn')[6]);
   setTimeout(() => {
-    const s = students.find(x => x.firebaseKey === firebaseKey);
-    if (!s) return;
+    const s = students.find(x => x.firebaseKey === firebaseKey); if (!s) return;
     const input = document.getElementById('feeStudentIdInput');
-    input.value = s.id;
-    input.dispatchEvent(new Event('input'));
-    const amtInput = document.getElementById('feeAmount');
-    amtInput.value = s.totalFees - s.paidFees;
-    amtInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    amtInput.focus();
+    input.value = s.id; input.dispatchEvent(new Event('input'));
+    const amtInput = document.getElementById('feeAmount'); amtInput.value = s.totalFees - s.paidFees;
+    amtInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); amtInput.focus();
   }, 200);
 };
 
-/* ================= SAVE EDITS ================= */
 window.saveStudentEdit = async function (key) {
   showToast('Saving & Uploading…');
-  const s = students.find(x => x.firebaseKey === key);
-  if (!s) { showToast('Student not found', 'error'); return; }
-
+  const s = students.find(x => x.firebaseKey === key); if (!s) { showToast('Student not found', 'error'); return; }
   const [photo, aadhar, marksheet, birth] = await Promise.all([
     uploadToCloudinary(document.getElementById('edit_sPhoto').files[0]),
     uploadToCloudinary(document.getElementById('edit_sAadhar').files[0]),
     uploadToCloudinary(document.getElementById('edit_sMarksheet').files[0]),
     uploadToCloudinary(document.getElementById('edit_sBirth').files[0])
   ]);
-
   const upd = {
-    name: document.getElementById('edit_sName').value.trim(),
-    father: document.getElementById('edit_sFather').value.trim(),
-    class: document.getElementById('edit_sClass').value,
+    name: document.getElementById('edit_sName').value.trim(), father: document.getElementById('edit_sFather').value.trim(),
+    class: document.getElementById('edit_sClass').value, section: document.getElementById('edit_sSection').value,
     mobile: document.getElementById('edit_sMobile').value.trim(),
     totalFees: Number(document.getElementById('edit_sTotalFees').value) || 0,
     paidFees: Number(document.getElementById('edit_sPaidFees').value) || 0
   };
-
   if (photo) upd.photo = photo;
-  if (aadhar || marksheet || birth) {
-    upd.docs = {
-      aadhar: aadhar || (s.docs && s.docs.aadhar) || null,
-      marksheet: marksheet || (s.docs && s.docs.marksheet) || null,
-      birth: birth || (s.docs && s.docs.birth) || null
-    };
-  }
-
+  if (aadhar || marksheet || birth) upd.docs = { aadhar: aadhar || (s.docs && s.docs.aadhar) || null, marksheet: marksheet || (s.docs && s.docs.marksheet) || null, birth: birth || (s.docs && s.docs.birth) || null };
   try {
     await update(ref(db, 'students/' + key), upd);
     const idx = students.findIndex(x => x.firebaseKey === key);
-    if (idx !== -1) {
-      students[idx] = {
-        ...students[idx], ...upd,
-        totalFees: Number(upd.totalFees),
-        paidFees: Number(upd.paidFees),
-        class: String(upd.class)
-      };
-    }
-    updateUI();
-    playSuccess();
-    showToast('✅ Student updated successfully with new docs!');
-    closeModal();
-  } catch (err) {
-    console.error(err);
-    playError();
-    showToast('Update failed: ' + err.message, 'error');
-  }
+    if (idx !== -1) students[idx] = { ...students[idx], ...upd, totalFees: Number(upd.totalFees), paidFees: Number(upd.paidFees), class: String(upd.class) };
+    updateUI(); playSuccess();
+    logActivity('edit', `Student updated: ${upd.name}`);
+    showToast('✅ Student updated successfully with new docs!'); closeModal();
+  } catch (err) { console.error(err); playError(); showToast('Update failed: ' + err.message, 'error'); }
 };
 
 window.saveTeacherEdit = async function (key) {
   showToast('Saving & Uploading…');
-  const t = teachers.find(x => x.firebaseKey === key);
-  if (!t) { showToast('Teacher not found', 'error'); return; }
-
+  const t = teachers.find(x => x.firebaseKey === key); if (!t) { showToast('Teacher not found', 'error'); return; }
   const [photo, aadhar, resume, degree] = await Promise.all([
     uploadToCloudinary(document.getElementById('edit_tPhoto').files[0]),
     uploadToCloudinary(document.getElementById('edit_tAadharDoc').files[0]),
     uploadToCloudinary(document.getElementById('edit_tResume').files[0]),
     uploadToCloudinary(document.getElementById('edit_tDegreeDoc').files[0])
   ]);
-
   const upd = {
-    name: document.getElementById('edit_tName').value.trim(),
-    mobile: document.getElementById('edit_tMobile').value.trim(),
-    email: document.getElementById('edit_tEmail').value.trim(),
-    qualification: document.getElementById('edit_tQual').value.trim(),
-    experience: document.getElementById('edit_tExp').value.trim(),
-    joiningDate: document.getElementById('edit_tJoinDate').value,
-    salary: Number(document.getElementById('edit_tSalary').value) || 0,
-    aadharNo: document.getElementById('edit_tAadhar').value.trim(),
-    panNo: document.getElementById('edit_tPan').value.trim(),
-    bank: document.getElementById('edit_tBank').value.trim(),
-    ifsc: document.getElementById('edit_tIfsc').value.trim(),
-    address: document.getElementById('edit_tAddress').value.trim()
+    name: document.getElementById('edit_tName').value.trim(), mobile: document.getElementById('edit_tMobile').value.trim(),
+    email: document.getElementById('edit_tEmail').value.trim(), qualification: document.getElementById('edit_tQual').value.trim(),
+    experience: document.getElementById('edit_tExp').value.trim(), joiningDate: document.getElementById('edit_tJoinDate').value,
+    salary: Number(document.getElementById('edit_tSalary').value) || 0, aadharNo: document.getElementById('edit_tAadhar').value.trim(),
+    panNo: document.getElementById('edit_tPan').value.trim(), bank: document.getElementById('edit_tBank').value.trim(),
+    ifsc: document.getElementById('edit_tIfsc').value.trim(), address: document.getElementById('edit_tAddress').value.trim()
   };
   if (photo) upd.photo = photo;
-  if (aadhar || resume || degree) {
-    upd.docs = {
-      aadhar: aadhar || (t.docs && t.docs.aadhar) || null,
-      resume: resume || (t.docs && t.docs.resume) || null,
-      degree: degree || (t.docs && t.docs.degree) || null
-    };
-  }
-
+  if (aadhar || resume || degree) upd.docs = { aadhar: aadhar || (t.docs && t.docs.aadhar) || null, resume: resume || (t.docs && t.docs.resume) || null, degree: degree || (t.docs && t.docs.degree) || null };
   try {
     await update(ref(db, 'teachers/' + key), upd);
     const idx = teachers.findIndex(x => x.firebaseKey === key);
     if (idx !== -1) teachers[idx] = { ...teachers[idx], ...upd, salary: Number(upd.salary) };
-    updateUI();
-    playSuccess();
-    showToast('✅ Teacher updated successfully!');
-    closeModal();
-  } catch (err) {
-    console.error(err);
-    playError();
-    showToast('Update failed: ' + err.message, 'error');
-  }
+    updateUI(); playSuccess();
+    logActivity('edit', `Teacher updated: ${upd.name}`);
+    showToast('✅ Teacher updated successfully!'); closeModal();
+  } catch (err) { console.error(err); playError(); showToast('Update failed: ' + err.message, 'error'); }
 };
 
 window.toggleSalaryStatus = function (key, current) {
@@ -1506,66 +1503,25 @@ window.toggleSalaryStatus = function (key, current) {
   update(ref(db, 'teachers/' + key), { status: next }).then(() => {
     const idx = teachers.findIndex(x => x.firebaseKey === key);
     if (idx !== -1) teachers[idx].status = next;
-    updateUI();
-    playSuccess();
-    showToast('Salary marked ' + next);
-    closeModal();
+    updateUI(); playSuccess();
+    logActivity('edit', `Salary status changed to ${next}`);
+    showToast('Salary marked ' + next); closeModal();
   });
 };
 
 /* ================= PRINT FEE SLIP ================= */
 window.printFeeSlip = function (index) {
   playTap();
-  const r = feeHistory[index];
-  if (!r) return;
+  const r = feeHistory[index]; if (!r) return;
   const modeEmoji = { Cash: '💵', Online: '🌐', UPI: '📱', Cheque: '🏦' }[r.payMode] || '💵';
   const w = window.open('', '_blank', 'width=800,height=700');
-  w.document.write(`
-    <html><head><title>Fee Receipt - ${r.studentName}</title>
-    <style>
-      body{font-family:Arial,sans-serif;padding:40px;background:#f9f9f9}
-      .box{border:2px solid #4f46e5;padding:30px;max-width:600px;margin:auto;background:#fff;border-radius:12px}
-      .hdr{text-align:center;border-bottom:3px double #4f46e5;padding-bottom:15px;margin-bottom:20px}
-      .hdr h1{margin:0;color:#4f46e5;font-size:26px;letter-spacing:1px}
-      .hdr p{margin:6px 0 0;color:#666;font-size:13px}
-      .receipt-no{text-align:right;font-size:12px;color:#888;margin-bottom:10px}
-      .row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:15px;padding:8px 0;border-bottom:1px dashed #eee}
-      .total{font-weight:700;font-size:20px;border-top:2px solid #333;padding-top:14px;margin-top:15px;color:#10b981}
-      .sign{margin-top:40px;display:flex;justify-content:space-between;font-size:13px;color:#555}
-      .sign div{border-top:1px solid #333;padding-top:6px;width:40%;text-align:center}
-      .ftr{text-align:center;margin-top:40px;font-size:11px;color:#888;border-top:1px dashed #ddd;padding-top:15px}
-    </style></head><body>
-    <div class="box">
-      <div class="receipt-no">Receipt No: <b>${r.receiptNo || 'N/A'}</b></div>
-      <div class="hdr"><h1>BK INTERNATIONAL SCHOOL</h1><p>Official Fee Receipt</p></div>
-      <div class="row"><span>Date:</span><b>${r.dateTime}</b></div>
-      <div class="row"><span>Student:</span><b>${r.studentName}</b></div>
-      <div class="row"><span>Class:</span><b>${r.studentClass}</b></div>
-      <div class="row"><span>Student ID:</span><b>${r.studentId}</b></div>
-      <div class="row"><span>Payment Mode:</span><b>${modeEmoji} ${r.payMode || 'Cash'}</b></div>
-      <div class="row total"><span>Amount Received:</span><span>₹${r.amountPaid}</span></div>
-      <div class="sign"><div>Parent Signature</div><div>Authorized Signatory</div></div>
-      <div class="ftr">This is a computer-generated receipt • Thank you for your payment!</div>
-    </div>
-    <script>window.onload=function(){window.print();window.close()}<\/script>
-    </body></html>`);
+  w.document.write(`<html><head><title>Fee Receipt - ${r.studentName}</title><style>body{font-family:Arial,sans-serif;padding:40px;background:#f9f9f9}.box{border:2px solid #4f46e5;padding:30px;max-width:600px;margin:auto;background:#fff;border-radius:12px}.hdr{text-align:center;border-bottom:3px double #4f46e5;padding-bottom:15px;margin-bottom:20px}.hdr h1{margin:0;color:#4f46e5;font-size:26px;letter-spacing:1px}.hdr p{margin:6px 0 0;color:#666;font-size:13px}.receipt-no{text-align:right;font-size:12px;color:#888;margin-bottom:10px}.row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:15px;padding:8px 0;border-bottom:1px dashed #eee}.total{font-weight:700;font-size:20px;border-top:2px solid #333;padding-top:14px;margin-top:15px;color:#10b981}.sign{margin-top:40px;display:flex;justify-content:space-between;font-size:13px;color:#555}.sign div{border-top:1px solid #333;padding-top:6px;width:40%;text-align:center}.ftr{text-align:center;margin-top:40px;font-size:11px;color:#888;border-top:1px dashed #ddd;padding-top:15px}</style></head><body><div class="box"><div class="receipt-no">Receipt No: <b>${r.receiptNo || 'N/A'}</b></div><div class="hdr"><h1>BK INTERNATIONAL SCHOOL</h1><p>Official Fee Receipt</p></div><div class="row"><span>Date:</span><b>${r.dateTime}</b></div><div class="row"><span>Student:</span><b>${r.studentName}</b></div><div class="row"><span>Class:</span><b>${r.studentClass}</b></div><div class="row"><span>Student ID:</span><b>${r.studentId}</b></div><div class="row"><span>Payment Mode:</span><b>${modeEmoji} ${r.payMode || 'Cash'}</b></div><div class="row total"><span>Amount Received:</span><span>₹${r.amountPaid}</span></div><div class="sign"><div>Parent Signature</div><div>Authorized Signatory</div></div><div class="ftr">This is a computer-generated receipt • Thank you for your payment!</div></div><script>window.onload=function(){window.print();window.close()}<\/script></body></html>`);
   w.document.close();
 };
 
 /* ================= HISTORY ================= */
-function parseDateTime(dt) {
-  try {
-    const [d, t] = dt.split(',');
-    const [dd, mm, yy] = d.trim().split('/').map(Number);
-    return new Date(yy, mm - 1, dd, ...t.trim().split(':').map(Number)).getTime();
-  } catch { return 0; }
-}
-window.toggleHistoryView = function () {
-  playTap();
-  showAllHistory = !showAllHistory;
-  document.getElementById('toggleHistoryBtn').innerHTML = showAllHistory ? '📦 Recent Only' : '👁️ Show All';
-  updateUI();
-};
+function parseDateTime(dt) { try { const [d, t] = dt.split(','); const [dd, mm, yy] = d.trim().split('/').map(Number); return new Date(yy, mm - 1, dd, ...t.trim().split(':').map(Number)).getTime(); } catch { return 0; } }
+window.toggleHistoryView = function () { playTap(); showAllHistory = !showAllHistory; document.getElementById('toggleHistoryBtn').innerHTML = showAllHistory ? '📦 Recent Only' : '👁️ Show All'; updateUI(); };
 
 /* ================= GLOBAL SEARCH ================= */
 window.globalSearchHandler = function (q) {
@@ -1573,7 +1529,7 @@ window.globalSearchHandler = function (q) {
   const sMatch = students.find(s => s.name.toLowerCase().includes(q.toLowerCase()) || s.id === q);
   const tMatch = teachers.find(t => t.name.toLowerCase().includes(q.toLowerCase()) || t.id === q);
   if (sMatch) { showSection('studentList', document.querySelectorAll('.nav-btn')[2]); openEditModal('student', sMatch.firebaseKey); }
-  else if (tMatch) { showSection('teacherList', document.querySelectorAll('.nav-btn')[4]); openEditModal('teacher', tMatch.firebaseKey); }
+  else if (tMatch) { showSection('teacherList', document.querySelectorAll('.nav-btn')[5]); openEditModal('teacher', tMatch.firebaseKey); }
 };
 
 /* ================= THEME ================= */
@@ -1582,32 +1538,25 @@ window.toggleTheme = function () {
   const cur = document.documentElement.getAttribute('data-theme');
   const next = cur === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('bk_theme', next);
-  buildCharts();
+  localStorage.setItem('bk_theme', next); buildCharts();
 };
-(function initTheme() {
-  const saved = localStorage.getItem('bk_theme');
-  if (saved) document.documentElement.setAttribute('data-theme', saved);
-})();
+(function initTheme() { const saved = localStorage.getItem('bk_theme'); if (saved) document.documentElement.setAttribute('data-theme', saved); })();
 
-/* ================= SIDEBAR ================= */
 window.toggleSidebar = function () { playClick(); document.getElementById('sidebar').classList.toggle('open'); };
 window.toggleNotifications = function () { playClick(); document.getElementById('notifDropdown').classList.toggle('show'); };
 
 /* ================= BACKUP ================= */
 window.exportBackup = function () {
   playClick();
-  const data = { students, teachers, feeHistory, exportedAt: new Date().toISOString() };
+  const data = { students, teachers, feeHistory, auditLogs, expenses, bankEntries, exportedAt: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'BK_Backup_' + new Date().toISOString().slice(0, 10) + '.json';
-  a.click(); URL.revokeObjectURL(url);
+  const a = document.createElement('a'); a.href = url; a.download = 'BK_Backup_' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); URL.revokeObjectURL(url);
+  logActivity('backup', 'Full backup downloaded');
   showToast('Backup downloaded!');
 };
 window.restoreBackup = function (e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = function (ev) {
     try {
@@ -1615,180 +1564,297 @@ window.restoreBackup = function (e) {
       if (data.students) data.students.forEach(s => { delete s.firebaseKey; set(push(ref(db, 'students')), s); });
       if (data.teachers) data.teachers.forEach(t => { delete t.firebaseKey; set(push(ref(db, 'teachers')), t); });
       if (data.feeHistory) data.feeHistory.forEach(f => { delete f.firebaseKey; push(ref(db, 'feesHistory'), f); });
+      if (data.expenses) data.expenses.forEach(f => { delete f.firebaseKey; push(ref(db, 'expenses'), f); });
       playSuccess();
+      logActivity('backup', 'Backup restored');
       showToast('Backup restored!');
     } catch (err) { playError(); showToast('Invalid backup file', 'error'); }
   };
-  reader.readAsText(file);
-  e.target.value = '';
+  reader.readAsText(file); e.target.value = '';
 };
 
 /* ================= UI UPDATE ================= */
 function animateNumber(el, target, prefix = '') {
+  if (!el) return;
   const start = parseInt(el.textContent.replace(/[^\d]/g, '')) || 0;
   const dur = 900; const t0 = performance.now();
-  function step(t) {
-    const p = Math.min((t - t0) / dur, 1);
-    const val = Math.floor(start + (target - start) * (1 - Math.pow(1 - p, 3)));
-    el.textContent = prefix + val.toLocaleString();
-    if (p < 1) requestAnimationFrame(step);
-  }
+  function step(t) { const p = Math.min((t - t0) / dur, 1); const val = Math.floor(start + (target - start) * (1 - Math.pow(1 - p, 3))); el.textContent = prefix + val.toLocaleString(); if (p < 1) requestAnimationFrame(step); }
   requestAnimationFrame(step);
 }
 
 function updateUI() {
   const totalCol = students.reduce((s, x) => s + x.paidFees, 0);
   const totalPen = students.reduce((s, x) => s + (x.totalFees - x.paidFees), 0);
-
   animateNumber(document.getElementById('totalStudents'), students.length);
   animateNumber(document.getElementById('totalFeesCollected'), totalCol, '₹');
   animateNumber(document.getElementById('totalFeesPending'), totalPen, '₹');
   animateNumber(document.getElementById('totalTeachers'), teachers.length);
-
   renderStudentTable();
 
   const tBody = document.getElementById('teacherTableBody');
-  if (teachers.length === 0) {
-    tBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">📭</div><h3>No Teachers Yet</h3><p>Click "Add Teacher"</p></div></td></tr>';
-  } else {
-    tBody.innerHTML = teachers.map(t => `
-      <tr>
-        <td><div class="table-profile"><img src="${avatarFor(t.name, t.photo, 45)}" class="table-img"><b>ID: ${t.id}</b></div></td>
-        <td>${t.name}<br><small style="color:var(--text-muted)">${t.mobile}</small></td>
-        <td>${t.qualification}</td>
-        <td>₹${t.salary}</td>
-        <td><span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;background:${t.status === 'Paid' ? 'rgba(16,185,129,.15)' : 'rgba(245,158,11,.15)'};color:${t.status === 'Paid' ? 'var(--success)' : 'var(--warning)'}">${t.status}</span></td>
-        <td><button class="btn btn-warning" style="padding:6px 12px;font-size:12px" onclick="openEditModal('teacher','${t.firebaseKey}')">🔍 View</button></td>
-      </tr>`).join('');
-  }
+  if (teachers.length === 0) { tBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">📭</div><h3>No Teachers Yet</h3><p>Click "Add Teacher"</p></div></td></tr>'; }
+  else { tBody.innerHTML = teachers.map(t => `<tr><td><div class="table-profile"><img src="${avatarFor(t.name, t.photo, 45)}" class="table-img"><b>ID: ${t.id}</b></div></td><td>${t.name}<br><small style="color:var(--text-muted)">${t.mobile}</small></td><td>${t.qualification}</td><td>₹${t.salary}</td><td><span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;background:${t.status === 'Paid' ? 'rgba(16,185,129,.15)' : 'rgba(245,158,11,.15)'};color:${t.status === 'Paid' ? 'var(--success)' : 'var(--warning)'}">${t.status}</span></td><td><button class="btn btn-warning" style="padding:6px 12px;font-size:12px" onclick="openEditModal('teacher','${t.firebaseKey}')">🔍 View</button></td></tr>`).join(''); }
 
   const recent = students.slice(-4).reverse();
   const recentGrid = document.getElementById('recentAdmissionsGrid');
-  if (recent.length === 0) {
-    recentGrid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="emoji">🌟</div><h3>No Recent Admissions</h3></div>';
-  } else {
-    recentGrid.innerHTML = recent.map(s => `
-      <div class="recent-card" onclick="openEditModal('student','${s.firebaseKey}')">
-        <img src="${avatarFor(s.name, s.photo, 60)}" class="recent-img">
-        <div><h4>${s.name}</h4><p>ID: ${s.id} | Class: ${s.class}</p></div>
-      </div>`).join('');
-  }
+  if (recent.length === 0) { recentGrid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="emoji">🌟</div><h3>No Recent Admissions</h3></div>'; }
+  else { recentGrid.innerHTML = recent.map(s => `<div class="recent-card" onclick="openEditModal('student','${s.firebaseKey}')"><img src="${avatarFor(s.name, s.photo, 60)}" class="recent-img"><div><h4>${s.name}</h4><p>ID: ${s.id} | Class: ${s.class}-${s.section || 'A'}</p></div></div>`).join(''); }
 
   const sorted = [...feeHistory].sort((a, b) => parseDateTime(b.dateTime) - parseDateTime(a.dateTime));
   const shown = showAllHistory ? sorted : sorted.slice(0, 5);
   document.getElementById('historyCount').textContent = `${shown.length} of ${feeHistory.length}`;
   const hBody = document.getElementById('feesHistoryBody');
-  if (shown.length === 0) {
-    hBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">💸</div><h3>No Payments Yet</h3></div></td></tr>';
-  } else {
-    hBody.innerHTML = shown.map(h => {
-      const idx = feeHistory.findIndex(f => f.firebaseKey === h.firebaseKey);
-      const modeEmoji = { Cash: '💵', Online: '🌐', UPI: '📱', Cheque: '🏦' }[h.payMode] || '💵';
-      return `<tr>
-        <td>${h.dateTime}</td><td>${h.studentName}</td><td>${h.studentClass}</td>
-        <td style="color:var(--success);font-weight:700">₹${h.amountPaid}</td>
-        <td><span style="padding:3px 10px;border-radius:10px;font-size:11px;background:rgba(79,70,229,.1);color:var(--primary);font-weight:600">${modeEmoji} ${h.payMode || 'Cash'}</span></td>
-        <td><button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="printFeeSlip(${idx})">🖨️ Print</button></td>
-      </tr>`;
-    }).join('');
-  }
+  if (shown.length === 0) { hBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">💸</div><h3>No Payments Yet</h3></div></td></tr>'; }
+  else { hBody.innerHTML = shown.map(h => { const idx = feeHistory.findIndex(f => f.firebaseKey === h.firebaseKey); const modeEmoji = { Cash: '💵', Online: '🌐', UPI: '📱', Cheque: '🏦' }[h.payMode] || '💵'; return `<tr><td>${h.dateTime}</td><td>${h.studentName}</td><td>${h.studentClass}</td><td style="color:var(--success);font-weight:700">₹${h.amountPaid}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;background:rgba(79,70,229,.1);color:var(--primary);font-weight:600">${modeEmoji} ${h.payMode || 'Cash'}</span></td><td><button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="printFeeSlip(${idx})">🖨️ Print</button></td></tr>`; }).join(''); }
 
   document.getElementById('notifBadge').textContent = students.length + teachers.length;
   buildCharts();
+  renderClassOverview();
+  renderReports();
+  renderFinance();
 }
 
 /* ================= CHARTS ================= */
 function buildCharts() {
   const classWise = {};
-  students.forEach(s => {
-    if (!classWise[s.class]) classWise[s.class] = { paid: 0, pending: 0 };
-    classWise[s.class].paid += s.paidFees;
-    classWise[s.class].pending += (s.totalFees - s.paidFees);
-  });
+  students.forEach(s => { if (!classWise[s.class]) classWise[s.class] = { paid: 0, pending: 0 }; classWise[s.class].paid += s.paidFees; classWise[s.class].pending += (s.totalFees - s.paidFees); });
   const labels = Object.keys(classWise);
   const paidData = labels.map(l => classWise[l].paid);
   const pendingData = labels.map(l => classWise[l].pending);
-
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const textColor = isDark ? '#f1f5f9' : '#1f2937';
-  const gridColor = isDark ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.05)';
+  const textColor = isDark ? '#f1f5f9' : '#1f2937', gridColor = isDark ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.05)';
 
   const barEl = document.getElementById('feesBarChart');
-  if (barEl) {
-    if (barChart) barChart.destroy();
-    barChart = new Chart(barEl, {
-      type: 'bar',
-      data: {
-        labels,
-        datasets: [
-          { label: 'Collected', data: paidData, backgroundColor: 'rgba(16,185,129,.8)', borderRadius: 6 },
-          { label: 'Pending', data: pendingData, backgroundColor: 'rgba(239,68,68,.8)', borderRadius: 6 }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: textColor } } },
-        scales: {
-          x: { ticks: { color: textColor }, grid: { display: false } },
-          y: { ticks: { color: textColor }, grid: { color: gridColor } }
-        }
-      }
-    });
-  }
+  if (barEl) { if (barChart) barChart.destroy(); barChart = new Chart(barEl, { type: 'bar', data: { labels, datasets: [{ label: 'Collected', data: paidData, backgroundColor: 'rgba(16,185,129,.8)', borderRadius: 6 }, { label: 'Pending', data: pendingData, backgroundColor: 'rgba(239,68,68,.8)', borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } }); }
 
   const pieEl = document.getElementById('feesPieChart');
-  if (pieEl) {
-    if (pieChart) pieChart.destroy();
-    const totPaid = students.reduce((s, x) => s + x.paidFees, 0);
-    const totPending = students.reduce((s, x) => s + (x.totalFees - x.paidFees), 0);
-    pieChart = new Chart(pieEl, {
-      type: 'doughnut',
-      data: {
-        labels: ['Paid', 'Pending'],
-        datasets: [{ data: [totPaid, totPending], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0 }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 15 } } },
-        cutout: '65%'
-      }
-    });
-  }
+  if (pieEl) { if (pieChart) pieChart.destroy(); const totPaid = students.reduce((s, x) => s + x.paidFees, 0); const totPending = students.reduce((s, x) => s + (x.totalFees - x.paidFees), 0); pieChart = new Chart(pieEl, { type: 'doughnut', data: { labels: ['Paid', 'Pending'], datasets: [{ data: [totPaid, totPending], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 15 } } }, cutout: '65%' } }); }
 
   const lineEl = document.getElementById('feesLineChart');
-  if (lineEl) {
-    if (lineChart) lineChart.destroy();
-    const monthly = {};
-    feeHistory.forEach(h => {
-      const parts = h.dateTime.split(',')[0].trim().split('/');
-      if (parts.length === 3) {
-        const key = parts[1] + '/' + parts[2];
-        monthly[key] = (monthly[key] || 0) + Number(h.amountPaid);
-      }
-    });
-    const mKeys = Object.keys(monthly).sort();
-    lineChart = new Chart(lineEl, {
-      type: 'line',
-      data: {
-        labels: mKeys,
-        datasets: [{
-          label: 'Fees Collected (₹)',
-          data: mKeys.map(k => monthly[k]),
-          borderColor: '#4f46e5',
-          backgroundColor: 'rgba(79,70,229,.1)',
-          fill: true, tension: 0.4, borderWidth: 3, pointRadius: 5, pointBackgroundColor: '#4f46e5'
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: textColor } } },
-        scales: {
-          x: { ticks: { color: textColor }, grid: { display: false } },
-          y: { ticks: { color: textColor }, grid: { color: gridColor } }
-        }
-      }
-    });
+  if (lineEl) { if (lineChart) lineChart.destroy(); const monthly = {}; feeHistory.forEach(h => { const parts = h.dateTime.split(',')[0].trim().split('/'); if (parts.length === 3) { const key = parts[1] + '/' + parts[2]; monthly[key] = (monthly[key] || 0) + Number(h.amountPaid); } }); const mKeys = Object.keys(monthly).sort(); lineChart = new Chart(lineEl, { type: 'line', data: { labels: mKeys, datasets: [{ label: 'Fees Collected (₹)', data: mKeys.map(k => monthly[k]), borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,.1)', fill: true, tension: 0.4, borderWidth: 3, pointRadius: 5, pointBackgroundColor: '#4f46e5' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } }); }
+}
+
+/* ================= REPORTS & ANALYTICS ================= */
+window.setReportPeriod = function (period, btn) {
+  playTap();
+  currentReportPeriod = period;
+  document.querySelectorAll('.report-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderReports();
+};
+
+function getPeriodRange(period) {
+  const now = new Date();
+  if (period === 'daily') {
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+    return { start: start.getTime(), end: end.getTime(), label: 'Today (' + now.toLocaleDateString('en-GB') + ')' };
+  } else if (period === 'monthly') {
+    const start = new Date(now.getFullYear(), now.getMonth(), 1);
+    const end = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+    const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return { start: start.getTime(), end: end.getTime(), label: monthNames[now.getMonth()] + ' ' + now.getFullYear() };
+  } else {
+    const start = new Date(now.getFullYear(), 0, 1);
+    const end = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
+    return { start: start.getTime(), end: end.getTime(), label: 'Year ' + now.getFullYear() };
   }
+}
+
+function renderReports() {
+  if (!document.getElementById('reportKpis')) return;
+  const range = getPeriodRange(currentReportPeriod);
+  document.getElementById('reportPeriodLabel').innerHTML = `Showing: <b>${range.label}</b>`;
+
+  const periodPayments = feeHistory.filter(h => { const t = parseDateTime(h.dateTime); return t >= range.start && t <= range.end; });
+  const periodExpenses = expenses.filter(e => { const d = new Date(e.date); return d.getTime() >= range.start && d.getTime() <= range.end; });
+
+  const collected = periodPayments.reduce((s, p) => s + Number(p.amountPaid), 0);
+  const expenseAmt = periodExpenses.reduce((s, e) => s + Number(e.amount), 0);
+  const pending = students.reduce((s, x) => s + (x.totalFees - x.paidFees), 0);
+  const net = collected - expenseAmt;
+
+  document.getElementById('rk-collected').textContent = '₹' + collected.toLocaleString();
+  document.getElementById('rk-collected-sub').textContent = periodPayments.length + ' payments';
+  document.getElementById('rk-pending').textContent = '₹' + pending.toLocaleString();
+  document.getElementById('rk-expenses').textContent = '₹' + expenseAmt.toLocaleString();
+  document.getElementById('rk-expenses-sub').textContent = periodExpenses.length + ' entries';
+  document.getElementById('rk-net').textContent = '₹' + net.toLocaleString();
+
+  // Revenue chart
+  const revEl = document.getElementById('reportRevenueChart');
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const textColor = isDark ? '#f1f5f9' : '#1f2937', gridColor = isDark ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.05)';
+  if (revEl) {
+    if (reportRevenueChart) reportRevenueChart.destroy();
+    let labels = [], data = [];
+    if (currentReportPeriod === 'daily') {
+      for (let h = 0; h < 24; h++) { labels.push(h + ':00'); data.push(0); }
+      periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); const h = d.getHours(); data[h] = (data[h] || 0) + Number(p.amountPaid); });
+    } else if (currentReportPeriod === 'monthly') {
+      const daysInMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
+      for (let d = 1; d <= daysInMonth; d++) { labels.push('' + d); data.push(0); }
+      periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); data[d.getDate() - 1] = (data[d.getDate() - 1] || 0) + Number(p.amountPaid); });
+    } else {
+      const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      for (let m = 0; m < 12; m++) { labels.push(monthNames[m]); data.push(0); }
+      periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); data[d.getMonth()] = (data[d.getMonth()] || 0) + Number(p.amountPaid); });
+    }
+    reportRevenueChart = new Chart(revEl, { type: 'line', data: { labels, datasets: [{ label: 'Revenue (₹)', data, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,.15)', fill: true, tension: 0.4, borderWidth: 3, pointRadius: 3, pointBackgroundColor: '#10b981' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } });
+  }
+
+  // Payment mode split
+  const modeEl = document.getElementById('reportModeChart');
+  if (modeEl) {
+    if (reportModeChart) reportModeChart.destroy();
+    const modeData = { Cash: 0, Online: 0, UPI: 0, Cheque: 0 };
+    periodPayments.forEach(p => { modeData[p.payMode || 'Cash'] = (modeData[p.payMode || 'Cash'] || 0) + Number(p.amountPaid); });
+    reportModeChart = new Chart(modeEl, { type: 'doughnut', data: { labels: Object.keys(modeData), datasets: [{ data: Object.values(modeData), backgroundColor: ['#10b981', '#0ea5e9', '#f59e0b', '#8b5cf6'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 12 } } }, cutout: '60%' } });
+  }
+
+  // Class-wise breakdown
+  const classOrder = ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
+  const classWise = {};
+  students.forEach(s => { if (!classWise[s.class]) classWise[s.class] = { count: 0, paid: 0, pending: 0 }; classWise[s.class].count++; classWise[s.class].paid += s.paidFees; classWise[s.class].pending += (s.totalFees - s.paidFees); });
+  const cBody = document.getElementById('reportClassBody');
+  let html = '';
+  classOrder.forEach(c => {
+    if (classWise[c]) {
+      const d = classWise[c]; const total = d.paid + d.pending;
+      const pct = total > 0 ? Math.round((d.paid / total) * 100) : 0;
+      const label = ['Nursery','LKG','UKG'].includes(c) ? c : 'Class ' + c;
+      html += `<tr><td>${label}</td><td>${d.count}</td><td style="color:var(--success);font-weight:600">₹${d.paid.toLocaleString()}</td><td style="color:var(--danger);font-weight:600">₹${d.pending.toLocaleString()}</td><td><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:6px;background:var(--bg-main);border-radius:10px;overflow:hidden"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,var(--success),var(--info));border-radius:10px"></div></div><span style="font-size:11px;font-weight:600;color:var(--primary)">${pct}%</span></div></td></tr>`;
+    }
+  });
+  cBody.innerHTML = html || '<tr><td colspan="5"><div class="empty-state"><p>No data</p></div></td></tr>';
+}
+
+window.exportReport = function (format) {
+  playClick();
+  const range = getPeriodRange(currentReportPeriod);
+  const classOrder = ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
+  const classWise = {};
+  students.forEach(s => { if (!classWise[s.class]) classWise[s.class] = { count: 0, paid: 0, pending: 0 }; classWise[s.class].count++; classWise[s.class].paid += s.paidFees; classWise[s.class].pending += (s.totalFees - s.paidFees); });
+  let rows = '';
+  classOrder.forEach(c => { if (classWise[c]) { const d = classWise[c]; const total = d.paid + d.pending; const pct = total > 0 ? Math.round((d.paid / total) * 100) : 0; const label = ['Nursery','LKG','UKG'].includes(c) ? c : 'Class ' + c; rows += `<tr><td>${label}</td><td>${d.count}</td><td>₹${d.paid}</td><td>₹${d.pending}</td><td>${pct}%</td></tr>`; } });
+  const html = `<h1 style="text-align:center;color:#000">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333">${currentReportPeriod.toUpperCase()} Report - ${range.label}</h2><table border="1" style="width:100%;border-collapse:collapse;color:#000"><thead><tr style="background:#f3f4f6"><th>Class</th><th>Students</th><th>Collected</th><th>Pending</th><th>Collection %</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const filename = 'Report_' + currentReportPeriod + '_' + new Date().toISOString().slice(0, 10);
+  if (format === 'pdf') {
+    const temp = document.createElement('div'); temp.innerHTML = html;
+    html2pdf().set({ margin: 0.5, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, backgroundColor: '#fff' }, jsPDF: { unit: 'in', format: 'letter' } }).from(temp).save();
+    showToast('PDF downloaded!');
+  } else {
+    const excelHtml = `<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>${html}</body></html>`;
+    const url = 'data:application/vnd.ms-excel;charset=utf-8,' + encodeURIComponent(excelHtml);
+    const a = document.createElement('a'); a.href = url; a.download = filename + '.xls'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showToast('Excel downloaded!');
+  }
+};
+
+/* ================= FINANCE ================= */
+window.setFinanceTab = function (tab, btn) {
+  playTap();
+  currentFinanceTab = tab;
+  document.querySelectorAll('.finance-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.finance-panel').forEach(p => p.style.display = 'none');
+  const panel = document.getElementById('finance-' + tab);
+  if (panel) panel.style.display = 'block';
+};
+
+function renderFinance() {
+  if (!document.getElementById('fin-income')) return;
+  const income = feeHistory.reduce((s, h) => s + Number(h.amountPaid || 0), 0);
+  const expenseAmt = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+  const net = income - expenseAmt;
+  const bankTotal = bankEntries.reduce((s, b) => s + Number(b.bankAmount || 0), 0);
+  document.getElementById('fin-income').textContent = '₹' + income.toLocaleString();
+  document.getElementById('fin-expense').textContent = '₹' + expenseAmt.toLocaleString();
+  document.getElementById('fin-expense-count').textContent = expenses.length + ' entries';
+  document.getElementById('fin-net').textContent = '₹' + net.toLocaleString();
+  document.getElementById('fin-bank').textContent = '₹' + bankTotal.toLocaleString();
+  renderCashbook();
+  renderExpenses();
+}
+
+function renderCashbook() {
+  const body = document.getElementById('cashbookBody'); if (!body) return;
+  const entries = [];
+  feeHistory.forEach(h => { entries.push({ date: h.dateTime, desc: `Fee from ${h.studentName} (${h.payMode || 'Cash'})`, type: 'Credit', amount: Number(h.amountPaid), ts: parseDateTime(h.dateTime) }); });
+  expenses.forEach(e => { entries.push({ date: e.date, desc: `${e.category}: ${e.description}`, type: 'Debit', amount: Number(e.amount), ts: new Date(e.date).getTime() }); });
+  entries.sort((a, b) => b.ts - a.ts);
+  let balance = 0;
+  const sorted = [...entries].sort((a, b) => a.ts - b.ts);
+  sorted.forEach(e => { balance += (e.type === 'Credit' ? e.amount : -e.amount); e.balance = balance; });
+  entries.sort((a, b) => b.ts - a.ts);
+  if (entries.length === 0) { body.innerHTML = '<tr><td colspan="5"><div class="empty-state"><p>No cashbook entries yet</p></div></td></tr>'; return; }
+  body.innerHTML = entries.slice(0, 100).map(e => `<tr><td>${e.date}</td><td>${e.desc}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600;background:${e.type === 'Credit' ? 'rgba(16,185,129,.15)' : 'rgba(239,68,68,.15)'};color:${e.type === 'Credit' ? 'var(--success)' : 'var(--danger)'}">${e.type}</span></td><td style="font-weight:600;color:${e.type === 'Credit' ? 'var(--success)' : 'var(--danger)'}">${e.type === 'Credit' ? '+' : '-'}₹${e.amount.toLocaleString()}</td><td style="font-weight:600">₹${e.balance.toLocaleString()}</td></tr>`).join('');
+}
+
+function renderExpenses() {
+  const body = document.getElementById('expensesBody'); if (!body) return;
+  if (expenses.length === 0) { body.innerHTML = '<tr><td colspan="5"><div class="empty-state"><p>No expenses yet</p></div></td></tr>'; return; }
+  const sorted = [...expenses].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  body.innerHTML = sorted.map(e => `<tr><td>${new Date(e.date).toLocaleDateString('en-GB')}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600;background:rgba(245,158,11,.15);color:var(--warning)">${e.category}</span></td><td>${e.description}</td><td style="font-weight:700;color:var(--danger)">₹${Number(e.amount).toLocaleString()}</td><td><button class="btn btn-danger" style="padding:4px 10px;font-size:11px" onclick="deleteExpense('${e.firebaseKey}')">🗑️ Delete</button></td></tr>`).join('');
+}
+
+function renderBankTable() {
+  const body = document.getElementById('bankBody'); if (!body) return;
+  if (bankEntries.length === 0) { body.innerHTML = '<tr><td colspan="5"><div class="empty-state"><p>No bank entries yet</p></div></td></tr>'; return; }
+  const sorted = [...bankEntries].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  body.innerHTML = sorted.map(b => { const diff = Number(b.bankAmount) - Number(b.bookAmount); const diffColor = diff === 0 ? 'var(--success)' : 'var(--danger)'; return `<tr><td>${new Date(b.date).toLocaleDateString('en-GB')}</td><td>${b.description}</td><td>₹${Number(b.bankAmount).toLocaleString()}</td><td>₹${Number(b.bookAmount).toLocaleString()}</td><td style="font-weight:700;color:${diffColor}">${diff >= 0 ? '+' : ''}₹${diff.toLocaleString()}</td></tr>`; }).join('');
+}
+
+window.openExpenseModal = function () { playWhoosh(); document.getElementById('expDate').value = new Date().toISOString().slice(0, 10); document.getElementById('expenseModal').style.display = 'block'; };
+window.closeExpenseModal = function () { playWhoosh(); document.getElementById('expenseModal').style.display = 'none'; };
+window.openBankModal = function () { playWhoosh(); document.getElementById('bankDate').value = new Date().toISOString().slice(0, 10); document.getElementById('bankModal').style.display = 'block'; };
+window.closeBankModal = function () { playWhoosh(); document.getElementById('bankModal').style.display = 'none'; };
+
+document.getElementById('expenseForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const exp = { category: document.getElementById('expCategory').value, description: document.getElementById('expDesc').value.trim(), amount: Number(document.getElementById('expAmount').value), date: document.getElementById('expDate').value, createdAt: Date.now() };
+  set(push(ref(db, 'expenses')), exp).then(() => {
+    playSuccess();
+    logActivity('expense', `Expense added: ${exp.category} - ₹${exp.amount} (${exp.description})`);
+    showToast('Expense saved!');
+    this.reset(); closeExpenseModal();
+  });
+});
+
+document.getElementById('bankForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const entry = { description: document.getElementById('bankDesc').value.trim(), bankAmount: Number(document.getElementById('bankAmt').value), bookAmount: Number(document.getElementById('bookAmt').value), date: document.getElementById('bankDate').value, createdAt: Date.now() };
+  set(push(ref(db, 'bankEntries')), entry).then(() => {
+    playSuccess();
+    logActivity('expense', `Bank entry added: ${entry.description}`);
+    showToast('Bank entry saved!');
+    this.reset(); closeBankModal();
+  });
+});
+
+window.deleteExpense = function (key) {
+  if (!confirm('Delete this expense?')) return;
+  playTap();
+  remove(ref(db, 'expenses/' + key)).then(() => { playSuccess(); logActivity('delete', 'Expense deleted'); showToast('Expense deleted'); });
+};
+
+/* ================= AUDIT LOGS ================= */
+window.setAuditFilter = function (filter, btn) {
+  playTap();
+  currentAuditFilter = filter;
+  document.querySelectorAll('#auditFilterBar .filter-chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAuditLogs();
+};
+
+function renderAuditLogs() {
+  const el = document.getElementById('auditLogList'); if (!el) return;
+  document.getElementById('af-all').textContent = auditLogs.length;
+  let filtered = auditLogs;
+  if (currentAuditFilter !== 'all') filtered = auditLogs.filter(l => l.action === currentAuditFilter);
+  if (filtered.length === 0) { el.innerHTML = '<div class="empty-state"><div class="emoji">📭</div><h3>No Logs</h3><p>Activity will appear here</p></div>'; return; }
+  const icons = { login: '🔐', admission: '👨‍🎓', payment: '💰', teacher: '👨‍🏫', edit: '✏️', delete: '🗑️', expense: '💸', promotion: '⬆️', backup: '💾' };
+  el.innerHTML = filtered.slice(0, 100).map(l => `<div class="log-item log-${l.action}"><span class="log-icon">${icons[l.action] || '📌'}</span><span class="log-action ${l.action}">${l.action}</span><div class="log-desc">${l.description}</div><div class="log-meta"><span>👤 ${l.user || 'System'}</span><span>🕒 ${l.dateTime || new Date(l.timestamp).toLocaleString('en-GB')}</span></div></div>`).join('');
 }
 
 /* ================= EXPORT ================= */
@@ -1798,67 +1864,29 @@ window.openExportPanel = function (type) {
   document.querySelectorAll('.export-card').forEach(c => c.classList.remove('active'));
   document.getElementById('card-' + type).classList.add('active');
   document.getElementById('exportPanel').style.display = 'block';
-  const title = document.getElementById('exportPanelTitle');
-  const sel = document.getElementById('exportFilterSelect');
-  if (type === 'studentList') {
-    title.textContent = '👨‍🎓 Student List Export';
-    sel.innerHTML = '<option value="ALL">All Classes</option>' + ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"].map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
-  } else if (type === 'fees') {
-    title.textContent = '💰 Student Fees Report';
-    sel.innerHTML = '<option value="ALL">All Students</option><option value="PAID">Fully Paid</option><option value="PARTIAL">Partially Paid</option><option value="PENDING">Fully Unpaid</option>';
-  } else if (type === 'teacherList') {
-    title.textContent = '👨‍🏫 Teacher List Export';
-    sel.innerHTML = '<option value="ALL">All Teachers</option>';
-  } else if (type === 'salary') {
-    title.textContent = '💵 Salary Report';
-    sel.innerHTML = '<option value="ALL">All</option><option value="Paid">Paid</option><option value="Pending">Pending</option>';
-  }
+  const title = document.getElementById('exportPanelTitle'), sel = document.getElementById('exportFilterSelect');
+  if (type === 'studentList') { title.textContent = '👨‍🎓 Student List Export'; sel.innerHTML = '<option value="ALL">All Classes</option>' + ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"].map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join(''); }
+  else if (type === 'fees') { title.textContent = '💰 Student Fees Report'; sel.innerHTML = '<option value="ALL">All Students</option><option value="PAID">Fully Paid</option><option value="PARTIAL">Partially Paid</option><option value="PENDING">Fully Unpaid</option>'; }
+  else if (type === 'teacherList') { title.textContent = '👨‍🏫 Teacher List Export'; sel.innerHTML = '<option value="ALL">All Teachers</option>'; }
+  else if (type === 'salary') { title.textContent = '💵 Salary Report'; sel.innerHTML = '<option value="ALL">All</option><option value="Paid">Paid</option><option value="Pending">Pending</option>'; }
   document.getElementById('exportPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 
 function getFilteredData(type, filter) {
   if (type === 'studentList') return filter === 'ALL' ? students : students.filter(s => s.class === filter);
-  if (type === 'fees') {
-    if (filter === 'PAID') return students.filter(s => s.paidFees >= s.totalFees);
-    if (filter === 'PARTIAL') return students.filter(s => s.paidFees > 0 && s.paidFees < s.totalFees);
-    if (filter === 'PENDING') return students.filter(s => s.paidFees === 0);
-    return students;
-  }
+  if (type === 'fees') { if (filter === 'PAID') return students.filter(s => s.paidFees >= s.totalFees); if (filter === 'PARTIAL') return students.filter(s => s.paidFees > 0 && s.paidFees < s.totalFees); if (filter === 'PENDING') return students.filter(s => s.paidFees === 0); return students; }
   if (type === 'teacherList') return teachers;
-  if (type === 'salary') {
-    if (['Paid', 'Pending'].includes(filter)) return teachers.filter(t => t.status === filter);
-    return teachers;
-  }
+  if (type === 'salary') { if (['Paid', 'Pending'].includes(filter)) return teachers.filter(t => t.status === filter); return teachers; }
   return [];
 }
 
 function buildHTMLTable(type, data) {
   let title, headers, rows;
-  if (type === 'studentList') {
-    title = 'Student List';
-    headers = ['ID','Name','Class','Father','Mobile','Total','Paid','Pending'];
-    rows = data.map(s => [s.id, s.name, s.class, s.father, s.mobile, s.totalFees, s.paidFees, s.totalFees - s.paidFees]);
-  } else if (type === 'fees') {
-    title = 'Fees Report';
-    headers = ['ID','Name','Class','Total','Paid','Pending','Status'];
-    rows = data.map(s => {
-      const st = getFeeStatus(s);
-      return [s.id, s.name, s.class, s.totalFees, s.paidFees, s.totalFees - s.paidFees, st === 'paid' ? 'Paid' : st === 'partial' ? 'Partial' : 'Unpaid'];
-    });
-  } else if (type === 'teacherList') {
-    title = 'Teacher List';
-    headers = ['ID','Name','Qualification','Mobile','Joining','Salary'];
-    rows = data.map(t => [t.id, t.name, t.qualification, t.mobile, t.joiningDate, t.salary]);
-  } else {
-    title = 'Salary Report';
-    headers = ['ID','Name','Salary','Status'];
-    rows = data.map(t => [t.id, t.name, t.salary, t.status]);
-  }
-  let html = `<h1 style="text-align:center;color:#000;">BK INTERNATIONAL SCHOOL</h1>
-    <h2 style="text-align:center;color:#333;">${title}</h2>
-    <p style="text-align:right;font-size:12px;color:#555;">Generated: ${new Date().toLocaleString('en-GB')}</p>
-    <table border="1" style="width:100%;border-collapse:collapse;font-size:12px;color:#000;border:1px solid #ccc;">
-    <thead><tr style="background:#f3f4f6;color:#000;">${headers.map(h => `<th style="padding:8px;text-align:left;border:1px solid #ccc;">${h}</th>`).join('')}</tr></thead><tbody>`;
+  if (type === 'studentList') { title = 'Student List'; headers = ['ID','Name','Class','Section','Father','Mobile','Total','Paid','Pending']; rows = data.map(s => [s.id, s.name, s.class, s.section || 'A', s.father, s.mobile, s.totalFees, s.paidFees, s.totalFees - s.paidFees]); }
+  else if (type === 'fees') { title = 'Fees Report'; headers = ['ID','Name','Class','Section','Total','Paid','Pending','Status']; rows = data.map(s => { const st = getFeeStatus(s); return [s.id, s.name, s.class, s.section || 'A', s.totalFees, s.paidFees, s.totalFees - s.paidFees, st === 'paid' ? 'Paid' : st === 'partial' ? 'Partial' : 'Unpaid']; }); }
+  else if (type === 'teacherList') { title = 'Teacher List'; headers = ['ID','Name','Qualification','Mobile','Joining','Salary']; rows = data.map(t => [t.id, t.name, t.qualification, t.mobile, t.joiningDate, t.salary]); }
+  else { title = 'Salary Report'; headers = ['ID','Name','Salary','Status']; rows = data.map(t => [t.id, t.name, t.salary, t.status]); }
+  let html = `<h1 style="text-align:center;color:#000;">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333;">${title}</h2><p style="text-align:right;font-size:12px;color:#555;">Generated: ${new Date().toLocaleString('en-GB')}</p><table border="1" style="width:100%;border-collapse:collapse;font-size:12px;color:#000;border:1px solid #ccc;"><thead><tr style="background:#f3f4f6;color:#000;">${headers.map(h => `<th style="padding:8px;text-align:left;border:1px solid #ccc;">${h}</th>`).join('')}</tr></thead><tbody>`;
   rows.forEach(r => { html += `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;color:#000;">${c}</td>`).join('')}</tr>`; });
   html += '</tbody></table>';
   return html;
@@ -1873,47 +1901,13 @@ window.doExport = function (format) {
   const filename = titleMap[currentExportType] + '_' + filter + '_' + new Date().toISOString().slice(0, 10);
   const html = buildHTMLTable(currentExportType, data);
   const temp = document.createElement('div'); temp.innerHTML = html;
-
   const exportCSS = `<style>body{background:#fff;color:#000;} table{color:#000;} th{background:#f3f4f6;color:#000;}</style>`;
 
-  if (format === 'pdf') {
-    html2pdf().set({
-      margin: 0.5, filename: filename + '.pdf',
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-      jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-    }).from(temp).save();
-    showToast('PDF downloaded!');
-  } else if (format === 'word') {
-    const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${filename}</title>${exportCSS}</head><body>${html}</body></html>`;
-    const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(wordHtml);
-    const a = document.createElement('a'); a.href = url; a.download = filename + '.doc';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    showToast('Word downloaded!');
-  } else if (format === 'excel') {
-    const excelHtml = `<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Sheet1</x:Name></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body>${html}</body></html>`;
-    const url = 'data:application/vnd.ms-excel;charset=utf-8,' + encodeURIComponent(excelHtml);
-    const a = document.createElement('a'); a.href = url; a.download = filename + '.xls';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    showToast('Excel downloaded!');
-  } else if (format === 'tally') {
-    let xml = '<?xml version="1.0" encoding="UTF-8"?><TALLYREQUEST><EXPORTDATA><REQUESTDESC><REPORTNAME>Vouchers</REPORTNAME></REQUESTDESC><REQUESTDATA><TALLYMESSAGE xmlns:UDF="TallyUDF">';
-    data.forEach(item => {
-      const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-      const amt = currentExportType === 'fees' ? item.paidFees : (currentExportType === 'salary' ? item.salary : 0);
-      xml += `<VOUCHER VCHTYPE="Receipt" ACTION="Create"><DATE>${date}</DATE><NARRATION>${item.name}</NARRATION><VOUCHERTYPENAME>Receipt</VOUCHERTYPENAME><ALLLEDGERENTRIES.LIST><LEDGERNAME>${item.name}</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-${amt}.00</AMOUNT></ALLLEDGERENTRIES.LIST><ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>${amt}.00</AMOUNT></ALLLEDGERENTRIES.LIST></VOUCHER>`;
-    });
-    xml += '</TALLYMESSAGE></REQUESTDATA></EXPORTDATA></TALLYREQUEST>';
-    const blob = new Blob([xml], { type: 'application/xml' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = filename + '_tally.xml';
-    a.click(); URL.revokeObjectURL(url);
-    showToast('Tally XML downloaded!');
-  } else if (format === 'print') {
-    const w = window.open('', '_blank');
-    w.document.write(`<html><head><title>${filename}</title>${exportCSS}<style>body{font-family:Arial;padding:20px;}table{border-collapse:collapse;width:100%;font-size:12px;}th,td{border:1px solid #ddd;padding:6px;text-align:left;color:#000;}h1{color:#4f46e5}</style></head><body>${html}<script>window.onload=function(){window.print()}<\/script></body></html>`);
-    w.document.close();
-  }
+  if (format === 'pdf') { html2pdf().set({ margin: 0.5, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } }).from(temp).save(); showToast('PDF downloaded!'); }
+  else if (format === 'word') { const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${filename}</title>${exportCSS}</head><body>${html}</body></html>`; const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(wordHtml); const a = document.createElement('a'); a.href = url; a.download = filename + '.doc'; document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast('Word downloaded!'); }
+  else if (format === 'excel') { const excelHtml = `<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>${html}</body></html>`; const url = 'data:application/vnd.ms-excel;charset=utf-8,' + encodeURIComponent(excelHtml); const a = document.createElement('a'); a.href = url; a.download = filename + '.xls'; document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast('Excel downloaded!'); }
+  else if (format === 'tally') { let xml = '<?xml version="1.0" encoding="UTF-8"?><TALLYREQUEST><EXPORTDATA><REQUESTDESC><REPORTNAME>Vouchers</REPORTNAME></REQUESTDESC><REQUESTDATA><TALLYMESSAGE xmlns:UDF="TallyUDF">'; data.forEach(item => { const date = new Date().toISOString().slice(0, 10).replace(/-/g, ''); const amt = currentExportType === 'fees' ? item.paidFees : (currentExportType === 'salary' ? item.salary : 0); xml += `<VOUCHER VCHTYPE="Receipt" ACTION="Create"><DATE>${date}</DATE><NARRATION>${item.name}</NARRATION><VOUCHERTYPENAME>Receipt</VOUCHERTYPENAME><ALLLEDGERENTRIES.LIST><LEDGERNAME>${item.name}</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-${amt}.00</AMOUNT></ALLLEDGERENTRIES.LIST><ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>${amt}.00</AMOUNT></ALLLEDGERENTRIES.LIST></VOUCHER>`; }); xml += '</TALLYMESSAGE></REQUESTDATA></EXPORTDATA></TALLYREQUEST>'; const blob = new Blob([xml], { type: 'application/xml' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename + '_tally.xml'; a.click(); URL.revokeObjectURL(url); showToast('Tally XML downloaded!'); }
+  else if (format === 'print') { const w = window.open('', '_blank'); w.document.write(`<html><head><title>${filename}</title>${exportCSS}<style>body{font-family:Arial;padding:20px;}table{border-collapse:collapse;width:100%;font-size:12px;}th,td{border:1px solid #ddd;padding:6px;text-align:left;color:#000;}h1{color:#4f46e5}</style></head><body>${html}<script>window.onload=function(){window.print()}<\/script></body></html>`); w.document.close(); }
 };
 
 /* ================= TOAST ================= */
@@ -1932,51 +1926,42 @@ window.showSection = function (id, btn) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   if (btn) btn.classList.add('active');
-  const titles = {
-    dashboard: 'Dashboard Overview', admission: 'New Admission', studentList: 'Student Directory',
-    teacherForm: 'Add Teacher', teacherList: 'Teacher Directory', fees: 'Fees Collection',
-    exportMenu: 'Export Data', settings: 'Settings & Backup'
-  };
+  const titles = { dashboard: 'Dashboard Overview', admission: 'New Admission', studentList: 'Student Directory', studentMgmt: 'Student Management', teacherForm: 'Add Teacher', teacherList: 'Teacher Directory', fees: 'Fees Collection', reports: 'Reports & Analytics', finance: 'Accounts & Finance', auditLogs: 'Audit Logs', exportMenu: 'Export Data', settings: 'Settings & Backup' };
   document.getElementById('pageTitle').textContent = titles[id] || 'Dashboard';
   if (id === 'dashboard') setTimeout(buildCharts, 100);
+  if (id === 'reports') setTimeout(renderReports, 100);
+  if (id === 'finance') setTimeout(renderFinance, 100);
+  if (id === 'auditLogs') setTimeout(renderAuditLogs, 100);
+  if (id === 'studentMgmt') { populatePromoClassDropdowns(); renderClassOverview(); }
   document.getElementById('sidebar').classList.remove('open');
 };
 
-/* ================= GLOBAL CLICK & TYPING SOUNDS ================= */
+/* ================= GLOBAL SOUNDS ================= */
 document.addEventListener('click', function(e) {
   const target = e.target.closest('button, .stat-card, .recent-card, .export-card, .filter-chip, .nav-btn, .pay-mode-option, .btn, .icon-btn, .logout-btn');
   if (!target) return;
-  // Skip sounds that are already played by specific handlers (nav, submit buttons handled separately)
   if (target.classList.contains('nav-btn')) return;
   if (target.classList.contains('stat-card')) { playTap(); return; }
   if (target.classList.contains('recent-card')) { playTap(); return; }
   if (target.classList.contains('export-card')) { playTap(); return; }
-  if (target.classList.contains('filter-chip')) return; // handled in setStudentFilter
-  if (target.classList.contains('pay-mode-option')) return; // handled in pay-mode handler
-  if (target.id === 'feeSubmitBtn') return; // handled in form submit
-  if (target.type === 'submit') return; // handled in form submit
-  if (target.classList.contains('btn') || target.classList.contains('icon-btn') || target.classList.contains('logout-btn') || target.tagName === 'BUTTON') {
-    playClick();
-  }
+  if (target.classList.contains('filter-chip')) return;
+  if (target.classList.contains('pay-mode-option')) return;
+  if (target.id === 'feeSubmitBtn') return;
+  if (target.type === 'submit') return;
+  if (target.classList.contains('btn') || target.classList.contains('icon-btn') || target.classList.contains('logout-btn') || target.tagName === 'BUTTON') playClick();
 });
 
 document.addEventListener('keydown', function(e) {
   const el = e.target;
   if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
-    if (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete') {
-      playType();
-    }
+    if (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete') playType();
   }
 });
-
-document.addEventListener('change', function(e) {
-  const el = e.target;
-  if (el.tagName === 'SELECT') playType();
-});
+document.addEventListener('change', function(e) { if (e.target.tagName === 'SELECT') playType(); });
 
 /* ================= KEYBOARD ================= */
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closeModal(); document.getElementById('sidebar').classList.remove('open'); }
+  if (e.key === 'Escape') { closeModal(); closeExpenseModal(); closeBankModal(); document.getElementById('sidebar').classList.remove('open'); }
 });
 </script>
 </body>
