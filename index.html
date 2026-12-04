@@ -329,6 +329,15 @@ tr:hover td{background:rgba(79,70,229,.03)}
 .finance-tab:hover{color:var(--primary)}
 .finance-tab.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 4px 15px rgba(79,70,229,.3)}
 
+/* Finance header row with export button */
+.finance-header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:14px;flex-wrap:wrap}
+.finance-header-row h3{font-size:15px;color:var(--primary);display:flex;align-items:center;gap:8px;margin:0}
+.finance-export-group{display:flex;gap:8px;align-items:center}
+.finance-export-group select{padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);color:var(--text-main);font-size:12px;font-weight:600;cursor:pointer;transition:.3s}
+.finance-export-group select:focus{outline:none;border-color:var(--primary)}
+.finance-export-btn{padding:10px 20px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:600;transition:.3s;display:inline-flex;align-items:center;gap:6px}
+.finance-export-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(16,185,129,.4)}
+
 /* ============ PROMOTION ============ */
 .promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .promo-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px}
@@ -737,8 +746,17 @@ tr:hover td{background:rgba(79,70,229,.03)}
 
           <!-- CASHBOOK -->
           <div id="finance-cashbook" class="finance-panel" style="margin-top:24px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-              <h3 style="font-size:15px;color:var(--primary)">📒 Cashbook Entries</h3>
+            <div class="finance-header-row">
+              <h3>📒 Cashbook Entries</h3>
+              <div class="finance-export-group">
+                <select id="cashbookExportFormat">
+                  <option value="pdf">📄 PDF</option>
+                  <option value="excel">📊 Excel</option>
+                  <option value="word">📝 Word</option>
+                  <option value="print">🖨️ Print</option>
+                </select>
+                <button class="finance-export-btn" onclick="exportFinance('cashbook')">📤 Export</button>
+              </div>
             </div>
             <div class="table-scroll">
               <table>
@@ -750,9 +768,18 @@ tr:hover td{background:rgba(79,70,229,.03)}
 
           <!-- EXPENSES -->
           <div id="finance-expenses" class="finance-panel" style="display:none;margin-top:24px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-              <h3 style="font-size:15px;color:var(--primary)">💸 Expense Entries</h3>
-              <button class="btn btn-warning" onclick="openExpenseModal()" style="padding:10px 18px;font-size:13px">➕ Add Expense</button>
+            <div class="finance-header-row">
+              <h3>💸 Expense Entries</h3>
+              <div class="finance-export-group">
+                <select id="expensesExportFormat">
+                  <option value="pdf">📄 PDF</option>
+                  <option value="excel">📊 Excel</option>
+                  <option value="word">📝 Word</option>
+                  <option value="print">🖨️ Print</option>
+                </select>
+                <button class="finance-export-btn" onclick="exportFinance('expenses')">📤 Export</button>
+                <button class="btn btn-warning" onclick="openExpenseModal()" style="padding:10px 18px;font-size:12.5px">➕ Add Expense</button>
+              </div>
             </div>
             <div class="table-scroll">
               <table>
@@ -764,9 +791,18 @@ tr:hover td{background:rgba(79,70,229,.03)}
 
           <!-- BANK -->
           <div id="finance-bank" class="finance-panel" style="display:none;margin-top:24px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-              <h3 style="font-size:15px;color:var(--primary)">🏦 Bank Reconciliation</h3>
-              <button class="btn btn-info" onclick="openBankModal()" style="padding:10px 18px;font-size:13px">➕ Add Bank Entry</button>
+            <div class="finance-header-row">
+              <h3>🏦 Bank Reconciliation</h3>
+              <div class="finance-export-group">
+                <select id="bankExportFormat">
+                  <option value="pdf">📄 PDF</option>
+                  <option value="excel">📊 Excel</option>
+                  <option value="word">📝 Word</option>
+                  <option value="print">🖨️ Print</option>
+                </select>
+                <button class="finance-export-btn" onclick="exportFinance('bank')">📤 Export</button>
+                <button class="btn btn-info" onclick="openBankModal()" style="padding:10px 18px;font-size:12.5px">➕ Add Bank Entry</button>
+              </div>
             </div>
             <div class="table-scroll">
               <table>
@@ -997,12 +1033,7 @@ function avatarFor(name, url, size = 100) { return (url && url.startsWith('http'
 
 /* ================= AUDIT LOGGER ================= */
 function logActivity(action, description) {
-  const entry = {
-    action, description,
-    user: currentUserEmail || 'admin@bk.com',
-    timestamp: Date.now(),
-    dateTime: new Date().toLocaleString('en-GB')
-  };
+  const entry = { action, description, user: currentUserEmail || 'admin@bk.com', timestamp: Date.now(), dateTime: new Date().toLocaleString('en-GB') };
   push(ref(db, 'auditLogs'), entry).catch(()=>{});
   auditLogs.unshift(entry);
   if (auditLogs.length > 500) auditLogs = auditLogs.slice(0, 500);
@@ -1279,10 +1310,11 @@ function populatePromoClassDropdowns() {
   const fromSel = document.getElementById('promoFromClass');
   const toSel = document.getElementById('promoToClass');
   if (!fromSel || !toSel) return;
-  fromSel.innerHTML = classOrder.map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
-  toSel.innerHTML = classOrder.map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
-  fromSel.addEventListener('change', loadPromoStudents);
-  toSel.addEventListener('change', ()=>{});
+  if (fromSel.options.length === 0) {
+    fromSel.innerHTML = classOrder.map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
+    toSel.innerHTML = classOrder.map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
+    fromSel.addEventListener('change', loadPromoStudents);
+  }
   loadPromoStudents();
 }
 
@@ -1634,7 +1666,7 @@ function buildCharts() {
   if (lineEl) { if (lineChart) lineChart.destroy(); const monthly = {}; feeHistory.forEach(h => { const parts = h.dateTime.split(',')[0].trim().split('/'); if (parts.length === 3) { const key = parts[1] + '/' + parts[2]; monthly[key] = (monthly[key] || 0) + Number(h.amountPaid); } }); const mKeys = Object.keys(monthly).sort(); lineChart = new Chart(lineEl, { type: 'line', data: { labels: mKeys, datasets: [{ label: 'Fees Collected (₹)', data: mKeys.map(k => monthly[k]), borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,.1)', fill: true, tension: 0.4, borderWidth: 3, pointRadius: 5, pointBackgroundColor: '#4f46e5' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } }); }
 }
 
-/* ================= REPORTS & ANALYTICS ================= */
+/* ================= REPORTS ================= */
 window.setReportPeriod = function (period, btn) {
   playTap();
   currentReportPeriod = period;
@@ -1645,20 +1677,9 @@ window.setReportPeriod = function (period, btn) {
 
 function getPeriodRange(period) {
   const now = new Date();
-  if (period === 'daily') {
-    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
-    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
-    return { start: start.getTime(), end: end.getTime(), label: 'Today (' + now.toLocaleDateString('en-GB') + ')' };
-  } else if (period === 'monthly') {
-    const start = new Date(now.getFullYear(), now.getMonth(), 1);
-    const end = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
-    const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    return { start: start.getTime(), end: end.getTime(), label: monthNames[now.getMonth()] + ' ' + now.getFullYear() };
-  } else {
-    const start = new Date(now.getFullYear(), 0, 1);
-    const end = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
-    return { start: start.getTime(), end: end.getTime(), label: 'Year ' + now.getFullYear() };
-  }
+  if (period === 'daily') { const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0); const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59); return { start: start.getTime(), end: end.getTime(), label: 'Today (' + now.toLocaleDateString('en-GB') + ')' }; }
+  else if (period === 'monthly') { const start = new Date(now.getFullYear(), now.getMonth(), 1); const end = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59); const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return { start: start.getTime(), end: end.getTime(), label: monthNames[now.getMonth()] + ' ' + now.getFullYear() }; }
+  else { const start = new Date(now.getFullYear(), 0, 1); const end = new Date(now.getFullYear(), 11, 31, 23, 59, 59); return { start: start.getTime(), end: end.getTime(), label: 'Year ' + now.getFullYear() }; }
 }
 
 function renderReports() {
@@ -1681,29 +1702,18 @@ function renderReports() {
   document.getElementById('rk-expenses-sub').textContent = periodExpenses.length + ' entries';
   document.getElementById('rk-net').textContent = '₹' + net.toLocaleString();
 
-  // Revenue chart
   const revEl = document.getElementById('reportRevenueChart');
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   const textColor = isDark ? '#f1f5f9' : '#1f2937', gridColor = isDark ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.05)';
   if (revEl) {
     if (reportRevenueChart) reportRevenueChart.destroy();
     let labels = [], data = [];
-    if (currentReportPeriod === 'daily') {
-      for (let h = 0; h < 24; h++) { labels.push(h + ':00'); data.push(0); }
-      periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); const h = d.getHours(); data[h] = (data[h] || 0) + Number(p.amountPaid); });
-    } else if (currentReportPeriod === 'monthly') {
-      const daysInMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
-      for (let d = 1; d <= daysInMonth; d++) { labels.push('' + d); data.push(0); }
-      periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); data[d.getDate() - 1] = (data[d.getDate() - 1] || 0) + Number(p.amountPaid); });
-    } else {
-      const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      for (let m = 0; m < 12; m++) { labels.push(monthNames[m]); data.push(0); }
-      periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); data[d.getMonth()] = (data[d.getMonth()] || 0) + Number(p.amountPaid); });
-    }
+    if (currentReportPeriod === 'daily') { for (let h = 0; h < 24; h++) { labels.push(h + ':00'); data.push(0); } periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); const h = d.getHours(); data[h] = (data[h] || 0) + Number(p.amountPaid); }); }
+    else if (currentReportPeriod === 'monthly') { const daysInMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate(); for (let d = 1; d <= daysInMonth; d++) { labels.push('' + d); data.push(0); } periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); data[d.getDate() - 1] = (data[d.getDate() - 1] || 0) + Number(p.amountPaid); }); }
+    else { const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; for (let m = 0; m < 12; m++) { labels.push(monthNames[m]); data.push(0); } periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); data[d.getMonth()] = (data[d.getMonth()] || 0) + Number(p.amountPaid); }); }
     reportRevenueChart = new Chart(revEl, { type: 'line', data: { labels, datasets: [{ label: 'Revenue (₹)', data, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,.15)', fill: true, tension: 0.4, borderWidth: 3, pointRadius: 3, pointBackgroundColor: '#10b981' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } });
   }
 
-  // Payment mode split
   const modeEl = document.getElementById('reportModeChart');
   if (modeEl) {
     if (reportModeChart) reportModeChart.destroy();
@@ -1712,7 +1722,6 @@ function renderReports() {
     reportModeChart = new Chart(modeEl, { type: 'doughnut', data: { labels: Object.keys(modeData), datasets: [{ data: Object.values(modeData), backgroundColor: ['#10b981', '#0ea5e9', '#f59e0b', '#8b5cf6'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 12 } } }, cutout: '60%' } });
   }
 
-  // Class-wise breakdown
   const classOrder = ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
   const classWise = {};
   students.forEach(s => { if (!classWise[s.class]) classWise[s.class] = { count: 0, paid: 0, pending: 0 }; classWise[s.class].count++; classWise[s.class].paid += s.paidFees; classWise[s.class].pending += (s.totalFees - s.paidFees); });
@@ -1805,6 +1814,71 @@ function renderBankTable() {
   body.innerHTML = sorted.map(b => { const diff = Number(b.bankAmount) - Number(b.bookAmount); const diffColor = diff === 0 ? 'var(--success)' : 'var(--danger)'; return `<tr><td>${new Date(b.date).toLocaleDateString('en-GB')}</td><td>${b.description}</td><td>₹${Number(b.bankAmount).toLocaleString()}</td><td>₹${Number(b.bookAmount).toLocaleString()}</td><td style="font-weight:700;color:${diffColor}">${diff >= 0 ? '+' : ''}₹${diff.toLocaleString()}</td></tr>`; }).join('');
 }
 
+/* ================= FINANCE EXPORT ================= */
+window.exportFinance = function (type) {
+  playClick();
+  let title = '', headers = [], rows = [], formatSel = '';
+  if (type === 'cashbook') {
+    title = 'Cashbook';
+    formatSel = document.getElementById('cashbookExportFormat').value;
+    headers = ['Date', 'Description', 'Type', 'Amount', 'Balance'];
+    const entries = [];
+    feeHistory.forEach(h => entries.push({ date: h.dateTime, desc: `Fee from ${h.studentName} (${h.payMode || 'Cash'})`, type: 'Credit', amount: Number(h.amountPaid), ts: parseDateTime(h.dateTime) }));
+    expenses.forEach(e => entries.push({ date: e.date, desc: `${e.category}: ${e.description}`, type: 'Debit', amount: Number(e.amount), ts: new Date(e.date).getTime() }));
+    entries.sort((a, b) => a.ts - b.ts);
+    let balance = 0;
+    entries.forEach(e => { balance += (e.type === 'Credit' ? e.amount : -e.amount); e.balance = balance; });
+    entries.reverse();
+    rows = entries.map(e => [e.date, e.desc, e.type, (e.type === 'Credit' ? '+' : '-') + '₹' + e.amount.toLocaleString(), '₹' + e.balance.toLocaleString()]);
+  } else if (type === 'expenses') {
+    title = 'Expenses';
+    formatSel = document.getElementById('expensesExportFormat').value;
+    headers = ['Date', 'Category', 'Description', 'Amount'];
+    const sorted = [...expenses].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    rows = sorted.map(e => [new Date(e.date).toLocaleDateString('en-GB'), e.category, e.description, '₹' + Number(e.amount).toLocaleString()]);
+  } else if (type === 'bank') {
+    title = 'Bank_Reconciliation';
+    formatSel = document.getElementById('bankExportFormat').value;
+    headers = ['Date', 'Description', 'Bank Amount', 'Book Amount', 'Difference'];
+    const sorted = [...bankEntries].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    rows = sorted.map(b => { const diff = Number(b.bankAmount) - Number(b.bookAmount); return [new Date(b.date).toLocaleDateString('en-GB'), b.description, '₹' + Number(b.bankAmount).toLocaleString(), '₹' + Number(b.bookAmount).toLocaleString(), (diff >= 0 ? '+' : '') + '₹' + diff.toLocaleString()]; });
+  }
+
+  if (rows.length === 0) { playError(); showToast('No data to export', 'error'); return; }
+
+  let totalSum = 0;
+  if (type === 'cashbook') { totalSum = feeHistory.reduce((s, h) => s + Number(h.amountPaid || 0), 0) - expenses.reduce((s, e) => s + Number(e.amount || 0), 0); }
+  else if (type === 'expenses') { totalSum = expenses.reduce((s, e) => s + Number(e.amount || 0), 0); }
+  else if (type === 'bank') { totalSum = bankEntries.reduce((s, b) => s + Number(b.bankAmount || 0), 0); }
+
+  let html = `<h1 style="text-align:center;color:#000">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333">${title.replace(/_/g, ' ')} Report</h2><p style="text-align:right;font-size:12px;color:#555">Generated: ${new Date().toLocaleString('en-GB')}</p><table border="1" style="width:100%;border-collapse:collapse;font-size:12px;color:#000;border:1px solid #ccc"><thead><tr style="background:#f3f4f6;color:#000">${headers.map(h => `<th style="padding:8px;text-align:left;border:1px solid #ccc">${h}</th>`).join('')}</tr></thead><tbody>`;
+  rows.forEach(r => { html += `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;color:#000">${c}</td>`).join('')}</tr>`; });
+  html += `</tbody></table><p style="text-align:right;font-size:14px;color:#000;font-weight:700;margin-top:14px">Total: ₹${totalSum.toLocaleString()}</p>`;
+
+  const filename = title + '_' + new Date().toISOString().slice(0, 10);
+  const exportCSS = `<style>body{background:#fff;color:#000;} table{color:#000;} th{background:#f3f4f6;color:#000;}</style>`;
+
+  if (formatSel === 'pdf') {
+    const temp = document.createElement('div'); temp.innerHTML = html;
+    html2pdf().set({ margin: 0.5, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } }).from(temp).save();
+    showToast(title + ' PDF downloaded!');
+  } else if (formatSel === 'excel') {
+    const excelHtml = `<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>${html}</body></html>`;
+    const url = 'data:application/vnd.ms-excel;charset=utf-8,' + encodeURIComponent(excelHtml);
+    const a = document.createElement('a'); a.href = url; a.download = filename + '.xls'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showToast(title + ' Excel downloaded!');
+  } else if (formatSel === 'word') {
+    const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${filename}</title>${exportCSS}</head><body>${html}</body></html>`;
+    const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(wordHtml);
+    const a = document.createElement('a'); a.href = url; a.download = filename + '.doc'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showToast(title + ' Word downloaded!');
+  } else if (formatSel === 'print') {
+    const w = window.open('', '_blank');
+    w.document.write(`<html><head><title>${filename}</title>${exportCSS}<style>body{font-family:Arial;padding:20px;}table{border-collapse:collapse;width:100%;font-size:12px;}th,td{border:1px solid #ddd;padding:6px;text-align:left;color:#000;}h1{color:#4f46e5}</style></head><body>${html}<script>window.onload=function(){window.print()}<\/script></body></html>`);
+    w.document.close();
+  }
+};
+
 window.openExpenseModal = function () { playWhoosh(); document.getElementById('expDate').value = new Date().toISOString().slice(0, 10); document.getElementById('expenseModal').style.display = 'block'; };
 window.closeExpenseModal = function () { playWhoosh(); document.getElementById('expenseModal').style.display = 'none'; };
 window.openBankModal = function () { playWhoosh(); document.getElementById('bankDate').value = new Date().toISOString().slice(0, 10); document.getElementById('bankModal').style.display = 'block'; };
@@ -1849,7 +1923,7 @@ window.setAuditFilter = function (filter, btn) {
 
 function renderAuditLogs() {
   const el = document.getElementById('auditLogList'); if (!el) return;
-  document.getElementById('af-all').textContent = auditLogs.length;
+  const afAll = document.getElementById('af-all'); if (afAll) afAll.textContent = auditLogs.length;
   let filtered = auditLogs;
   if (currentAuditFilter !== 'all') filtered = auditLogs.filter(l => l.action === currentAuditFilter);
   if (filtered.length === 0) { el.innerHTML = '<div class="empty-state"><div class="emoji">📭</div><h3>No Logs</h3><p>Activity will appear here</p></div>'; return; }
