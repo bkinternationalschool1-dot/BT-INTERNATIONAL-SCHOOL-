@@ -329,15 +329,6 @@ tr:hover td{background:rgba(79,70,229,.03)}
 .finance-tab:hover{color:var(--primary)}
 .finance-tab.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 4px 15px rgba(79,70,229,.3)}
 
-/* Finance header row with export button */
-.finance-header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:14px;flex-wrap:wrap}
-.finance-header-row h3{font-size:15px;color:var(--primary);display:flex;align-items:center;gap:8px;margin:0}
-.finance-export-group{display:flex;gap:8px;align-items:center}
-.finance-export-group select{padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);color:var(--text-main);font-size:12px;font-weight:600;cursor:pointer;transition:.3s}
-.finance-export-group select:focus{outline:none;border-color:var(--primary)}
-.finance-export-btn{padding:10px 20px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:600;transition:.3s;display:inline-flex;align-items:center;gap:6px}
-.finance-export-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(16,185,129,.4)}
-
 /* ============ PROMOTION ============ */
 .promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .promo-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px}
@@ -354,6 +345,45 @@ tr:hover td{background:rgba(79,70,229,.03)}
 
 /* SECTION BADGE */
 .sec-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(14,165,233,.15);color:var(--secondary);margin-left:4px}
+
+/* ============ SLIPS (ADMISSION / JOINING) ============ */
+.slip-box{max-width:780px;margin:0 auto;background:#fff;color:#1f2937;border-radius:16px;padding:0;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;border:1px solid #e5e7eb}
+.slip-header{background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;padding:28px 34px;position:relative;overflow:hidden}
+.slip-header::before{content:'';position:absolute;top:-50%;right:-10%;width:280px;height:280px;background:radial-gradient(circle,rgba(255,255,255,.15),transparent 70%);border-radius:50%}
+.slip-header::after{content:'';position:absolute;bottom:-60%;left:20%;width:220px;height:220px;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%);border-radius:50%}
+.slip-header h1{font-size:24px;font-weight:800;letter-spacing:1px;position:relative;z-index:2}
+.slip-header p{font-size:12px;opacity:.9;margin-top:4px;position:relative;z-index:2;letter-spacing:2px;text-transform:uppercase}
+.slip-type-badge{position:absolute;top:22px;right:34px;background:rgba(255,255,255,.25);padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;backdrop-filter:blur(6px);z-index:3}
+.slip-body{padding:30px 34px;position:relative}
+.slip-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-25deg);font-size:90px;font-weight:800;color:rgba(79,70,229,.05);letter-spacing:8px;pointer-events:none;z-index:0;white-space:nowrap}
+.slip-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;position:relative;z-index:2;margin-bottom:22px}
+.slip-info-item{padding:10px 0;border-bottom:1px dashed #e5e7eb}
+.slip-info-item strong{display:block;font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;font-weight:600}
+.slip-info-item span{font-size:14px;font-weight:600;color:#1f2937;word-break:break-word}
+.slip-photo-row{display:flex;gap:20px;align-items:center;margin-bottom:22px;position:relative;z-index:2}
+.slip-photo{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #4f46e5;background:#f3f4f6;flex-shrink:0}
+.slip-photo-name h3{font-size:20px;color:#4f46e5;margin-bottom:4px}
+.slip-photo-name p{font-size:12px;color:#6b7280}
+.slip-fees-box{background:linear-gradient(135deg,rgba(79,70,229,.08),rgba(14,165,233,.08));border:1px solid rgba(79,70,229,.2);border-radius:12px;padding:16px 20px;margin-bottom:22px;position:relative;z-index:2}
+.slip-fees-box h4{font-size:12px;color:#4f46e5;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-weight:700}
+.slip-fees-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.slip-fee-item{text-align:center;padding:8px;background:#fff;border-radius:8px;border:1px solid #e5e7eb}
+.slip-fee-item .sf-label{font-size:10px;color:#6b7280;text-transform:uppercase;font-weight:600;letter-spacing:.5px}
+.slip-fee-item .sf-val{font-size:16px;font-weight:700;margin-top:4px;color:#4f46e5}
+.slip-fee-item.paid .sf-val{color:#10b981}
+.slip-fee-item.pending .sf-val{color:#ef4444}
+.slip-footer{padding:20px 34px 28px;display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2;border-top:2px dashed #e5e7eb;margin-top:8px}
+.slip-sign{text-align:center}
+.slip-sign .sign-line{width:140px;border-top:1px solid #1f2937;padding-top:6px;font-size:11px;color:#6b7280;font-weight:600;margin-top:36px}
+.slip-stamp{text-align:center;color:#10b981;font-weight:800;font-size:13px;letter-spacing:2px;border:2px solid #10b981;padding:8px 16px;border-radius:8px;transform:rotate(-6deg);opacity:.85}
+.slip-issued{text-align:center;font-size:11px;color:#6b7280;padding:12px 34px 16px;background:#f9fafb;position:relative;z-index:2}
+.slip-issued b{color:#4f46e5}
+.slip-actions{display:flex;gap:10px;justify-content:center;padding:16px 34px 24px;flex-wrap:wrap}
+.slip-btn{padding:12px 24px;border:none;border-radius:10px;cursor:pointer;font-weight:700;font-size:13px;transition:.3s;display:inline-flex;align-items:center;gap:6px;color:#fff}
+.slip-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.slip-btn.print{background:linear-gradient(135deg,#10b981,#059669)}
+.slip-btn.pdf{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.slip-btn.close{background:linear-gradient(135deg,#475569,#334155)}
 </style>
 </head>
 <body>
@@ -746,16 +776,12 @@ tr:hover td{background:rgba(79,70,229,.03)}
 
           <!-- CASHBOOK -->
           <div id="finance-cashbook" class="finance-panel" style="margin-top:24px">
-            <div class="finance-header-row">
-              <h3>📒 Cashbook Entries</h3>
-              <div class="finance-export-group">
-                <select id="cashbookExportFormat">
-                  <option value="pdf">📄 PDF</option>
-                  <option value="excel">📊 Excel</option>
-                  <option value="word">📝 Word</option>
-                  <option value="print">🖨️ Print</option>
-                </select>
-                <button class="finance-export-btn" onclick="exportFinance('cashbook')">📤 Export</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+              <h3 style="font-size:15px;color:var(--primary)">📒 Cashbook Entries</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn" onclick="exportFinance('cashbook','pdf')" style="padding:9px 16px;font-size:12px;background:linear-gradient(135deg,#dc2626,#b91c1c)">📄 PDF</button>
+                <button class="btn" onclick="exportFinance('cashbook','excel')" style="padding:9px 16px;font-size:12px;background:linear-gradient(135deg,#16a34a,#15803d)">📊 Excel</button>
+                <button class="btn" onclick="exportFinance('cashbook','csv')" style="padding:9px 16px;font-size:12px;background:linear-gradient(135deg,#475569,#334155)">📁 CSV</button>
               </div>
             </div>
             <div class="table-scroll">
@@ -768,17 +794,13 @@ tr:hover td{background:rgba(79,70,229,.03)}
 
           <!-- EXPENSES -->
           <div id="finance-expenses" class="finance-panel" style="display:none;margin-top:24px">
-            <div class="finance-header-row">
-              <h3>💸 Expense Entries</h3>
-              <div class="finance-export-group">
-                <select id="expensesExportFormat">
-                  <option value="pdf">📄 PDF</option>
-                  <option value="excel">📊 Excel</option>
-                  <option value="word">📝 Word</option>
-                  <option value="print">🖨️ Print</option>
-                </select>
-                <button class="finance-export-btn" onclick="exportFinance('expenses')">📤 Export</button>
-                <button class="btn btn-warning" onclick="openExpenseModal()" style="padding:10px 18px;font-size:12.5px">➕ Add Expense</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+              <h3 style="font-size:15px;color:var(--primary)">💸 Expense Entries</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-warning" onclick="openExpenseModal()" style="padding:9px 16px;font-size:12px">➕ Add Expense</button>
+                <button class="btn" onclick="exportFinance('expenses','pdf')" style="padding:9px 16px;font-size:12px;background:linear-gradient(135deg,#dc2626,#b91c1c)">📄 PDF</button>
+                <button class="btn" onclick="exportFinance('expenses','excel')" style="padding:9px 16px;font-size:12px;background:linear-gradient(135deg,#16a34a,#15803d)">📊 Excel</button>
+                <button class="btn" onclick="exportFinance('expenses','csv')" style="padding:9px 16px;font-size:12px;background:linear-gradient(135deg,#475569,#334155)">📁 CSV</button>
               </div>
             </div>
             <div class="table-scroll">
@@ -791,17 +813,13 @@ tr:hover td{background:rgba(79,70,229,.03)}
 
           <!-- BANK -->
           <div id="finance-bank" class="finance-panel" style="display:none;margin-top:24px">
-            <div class="finance-header-row">
-              <h3>🏦 Bank Reconciliation</h3>
-              <div class="finance-export-group">
-                <select id="bankExportFormat">
-                  <option value="pdf">📄 PDF</option>
-                  <option value="excel">📊 Excel</option>
-                  <option value="word">📝 Word</option>
-                  <option value="print">🖨️ Print</option>
-                </select>
-                <button class="finance-export-btn" onclick="exportFinance('bank')">📤 Export</button>
-                <button class="btn btn-info" onclick="openBankModal()" style="padding:10px 18px;font-size:12.5px">➕ Add Bank Entry</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+              <h3 style="font-size:15px;color:var(--primary)">🏦 Bank Reconciliation</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-info" onclick="openBankModal()" style="padding:9px 16px;font-size:12px">➕ Add Bank Entry</button>
+                <button class="btn" onclick="exportFinance('bank','pdf')" style="padding:9px 16px;font-size:12px;background:linear-gradient(135deg,#dc2626,#b91c1c)">📄 PDF</button>
+                <button class="btn" onclick="exportFinance('bank','excel')" style="padding:9px 16px;font-size:12px;background:linear-gradient(135deg,#16a34a,#15803d)">📊 Excel</button>
+                <button class="btn" onclick="exportFinance('bank','csv')" style="padding:9px 16px;font-size:12px;background:linear-gradient(135deg,#475569,#334155)">📁 CSV</button>
               </div>
             </div>
             <div class="table-scroll">
@@ -944,6 +962,14 @@ tr:hover td{background:rgba(79,70,229,.03)}
   </div>
 </div>
 
+<!-- SLIP MODAL -->
+<div id="slipModal" class="modal">
+  <div class="modal-content" style="max-width:900px;padding:0;background:transparent;box-shadow:none">
+    <button class="close-btn" onclick="closeSlipModal()" style="top:10px;right:20px;color:#fff;background:rgba(0,0,0,.5);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:100">&times;</button>
+    <div id="slipModalBody"></div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div id="toast" class="toast"></div>
 
@@ -994,26 +1020,13 @@ function playNote(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   osc.start(now); osc.stop(now + duration + 0.05);
 }
-function playSuccess() {
-  [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => { playNote(f, 0.5, 'sine', 0.13, i * 0.11); playNote(f * 2, 0.4, 'sine', 0.05, i * 0.11); });
-}
-function playPaymentSuccess() {
-  [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => { playNote(f, 0.45, 'sine', 0.13, i * 0.09); playNote(f * 2, 0.35, 'sine', 0.05, i * 0.09); });
-  playNote(1975.53, 0.18, 'triangle', 0.08, 0.55); playNote(2637.02, 0.22, 'triangle', 0.06, 0.65);
-}
+function playSuccess() { [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => { playNote(f, 0.5, 'sine', 0.13, i * 0.11); playNote(f * 2, 0.4, 'sine', 0.05, i * 0.11); }); }
+function playPaymentSuccess() { [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => { playNote(f, 0.45, 'sine', 0.13, i * 0.09); playNote(f * 2, 0.35, 'sine', 0.05, i * 0.09); }); playNote(1975.53, 0.18, 'triangle', 0.08, 0.55); playNote(2637.02, 0.22, 'triangle', 0.06, 0.65); }
 function playClick() { playNote(1200, 0.06, 'sine', 0.06); playNote(1800, 0.05, 'sine', 0.03, 0.01); }
 function playTap() { playNote(800, 0.08, 'sine', 0.05); playNote(1200, 0.06, 'sine', 0.025, 0.02); }
 let lastTypeSound = 0;
 function playType() { const now = Date.now(); if (now - lastTypeSound < 60) return; lastTypeSound = now; playNote(1500 + Math.random() * 300, 0.035, 'sine', 0.025); }
-function playWhoosh() {
-  const ctx = getAudioCtx(); if (!ctx) return;
-  const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
-  filter.type = 'lowpass'; filter.frequency.value = 2500;
-  osc.type = 'sine'; osc.frequency.setValueAtTime(300, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.15);
-  osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-  gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
-  osc.start(); osc.stop(ctx.currentTime + 0.2);
-}
+function playWhoosh() { const ctx = getAudioCtx(); if (!ctx) return; const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 2500; osc.type = 'sine'; osc.frequency.setValueAtTime(300, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.15); osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18); osc.start(); osc.stop(ctx.currentTime + 0.2); }
 function playError() { playNote(330, 0.18, 'sawtooth', 0.08); playNote(247, 0.25, 'sawtooth', 0.08, 0.14); }
 function unlockAudio() { const ctx = getAudioCtx(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{}); }
 document.addEventListener('click', unlockAudio, { once: true });
@@ -1087,19 +1100,13 @@ onAuthStateChanged(auth, (user) => {
 function loadData() {
   onValue(ref(db, 'students'), (snap) => {
     students = [];
-    if (snap.exists()) snap.forEach(ch => {
-      const d = ch.val();
-      students.push({ firebaseKey: ch.key, ...d, id: String(d.id || ''), name: d.name || 'Unknown', class: String(d.class || ''), section: d.section || 'A', totalFees: Number(d.totalFees) || 0, paidFees: Number(d.paidFees) || 0, photo: d.photo || null, docs: d.docs || {} });
-    });
+    if (snap.exists()) snap.forEach(ch => { const d = ch.val(); students.push({ firebaseKey: ch.key, ...d, id: String(d.id || ''), name: d.name || 'Unknown', class: String(d.class || ''), section: d.section || 'A', totalFees: Number(d.totalFees) || 0, paidFees: Number(d.paidFees) || 0, photo: d.photo || null, docs: d.docs || {} }); });
     updateUI();
   }, (err) => { showToast('Students: ' + err.message, 'error'); });
 
   onValue(ref(db, 'teachers'), (snap) => {
     teachers = [];
-    if (snap.exists()) snap.forEach(ch => {
-      const d = ch.val();
-      teachers.push({ firebaseKey: ch.key, ...d, id: String(d.id || ''), name: d.name || 'Unknown', qualification: d.qualification || '', mobile: d.mobile || '', salary: Number(d.salary) || 0, status: d.status || 'Pending', photo: d.photo || null, docs: d.docs || {} });
-    });
+    if (snap.exists()) snap.forEach(ch => { const d = ch.val(); teachers.push({ firebaseKey: ch.key, ...d, id: String(d.id || ''), name: d.name || 'Unknown', qualification: d.qualification || '', mobile: d.mobile || '', salary: Number(d.salary) || 0, status: d.status || 'Pending', photo: d.photo || null, docs: d.docs || {} }); });
     updateUI();
   }, (err) => { showToast('Teachers: ' + err.message, 'error'); });
 
@@ -1148,6 +1155,71 @@ async function uploadToCloudinary(file) {
 function getNextId(arr) { let max = 0; arr.forEach(x => { const n = parseInt(x.id); if (!isNaN(n) && n > max) max = n; }); return String(max + 1); }
 function getFeeStatus(s) { if (s.paidFees >= s.totalFees) return 'paid'; if (s.paidFees > 0) return 'partial'; return 'unpaid'; }
 
+/* ================= IMPROVED EXCEL EXPORT (FIX FOR TITLE CUT / FORMAT) ================= */
+function buildExcelHTML(title, headers, rows, colWidths) {
+  const colgroup = colWidths ? `<colgroup>${colWidths.map(w => `<col style="width:${w}px">`).join('')}</colgroup>` : '';
+  let headerRow = headers.map(h => `<th style="background:#4f46e5;color:#fff;padding:10px 12px;border:1px solid #fff;text-align:left;font-weight:700;font-size:12px;">${h}</th>`).join('');
+  let bodyRows = rows.map(r => `<tr>${r.map(c => `<td style="padding:8px 12px;border:1px solid #d1d5db;color:#1f2937;font-size:11px;">${c === null || c === undefined ? '' : c}</td>`).join('')}</tr>`).join('');
+  return `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<!--[if gte mso 9]>
+<xml>
+<x:ExcelWorkbook>
+<x:ExcelWorksheets>
+<x:ExcelWorksheet>
+<x:Name>${title.replace(/[^a-zA-Z0-9]/g,'_')}</x:Name>
+<x:WorksheetOptions>
+<x:PageSetup>
+<x:Layout x:Orientation="Landscape"/>
+<x:Header x:Margin="0.3"/>
+<x:Footer x:Margin="0.3"/>
+<x:PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
+</x:PageSetup>
+<x:Print>
+<x:ValidPrinterInfo/>
+<x:PaperSizeIndex>9</x:PaperSizeIndex>
+<x:HorizontalResolution>600</x:HorizontalResolution>
+</x:Print>
+<x:Selected/>
+<x:FreezePanes/>
+<x:FrozenNoSplit/>
+<x:SplitHorizontal>3</x:SplitHorizontal>
+<x:TopRowBottomPane>3</x:TopRowBottomPane>
+<x:ActivePane>2</x:ActivePane>
+</x:WorksheetOptions>
+</x:ExcelWorksheet>
+</x:ExcelWorksheets>
+</x:ExcelWorkbook>
+</xml>
+<![endif]-->
+<style>
+  body{font-family:Calibri,Arial,sans-serif;}
+  table{border-collapse:collapse;width:100%;}
+  .report-title{font-size:20px;font-weight:800;color:#4f46e5;text-align:center;padding:14px 0 6px;letter-spacing:1px;}
+  .report-subtitle{font-size:13px;color:#6b7280;text-align:center;padding-bottom:14px;font-weight:600;}
+  .report-meta{font-size:11px;color:#9ca3af;text-align:right;padding:0 12px 10px;}
+</style>
+</head>
+<body>
+<div class="report-title">BK INTERNATIONAL SCHOOL</div>
+<div class="report-subtitle">${title}</div>
+<div class="report-meta">Generated: ${new Date().toLocaleString('en-GB')}</div>
+<table>${colgroup}<thead><tr>${headerRow}</tr></thead><tbody>${bodyRows}</tbody></table>
+</body>
+</html>`;
+}
+
+function downloadExcelFile(filename, htmlContent) {
+  const blob = new Blob([htmlContent], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename + '.xls';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 /* ================= FORMS ================= */
 document.getElementById('admissionForm').addEventListener('submit', async function (e) {
   e.preventDefault();
@@ -1171,6 +1243,8 @@ document.getElementById('admissionForm').addEventListener('submit', async functi
     showToast(`Student Admitted! ID: ${student.id}`);
     this.reset();
     showSection('studentList', document.querySelectorAll('.nav-btn')[2]);
+    // Auto-open admission slip
+    setTimeout(() => showAdmissionSlip(student), 600);
   });
 });
 
@@ -1199,6 +1273,8 @@ document.getElementById('teacherFormDetails').addEventListener('submit', async f
     showToast('Teacher Added!');
     this.reset();
     showSection('teacherList', document.querySelectorAll('.nav-btn')[5]);
+    // Auto-open joining slip
+    setTimeout(() => showTeacherJoiningSlip(teacher), 600);
   });
 });
 
@@ -1290,7 +1366,7 @@ function renderStudentTable() {
 
 /* ================= STUDENT MANAGEMENT (PROMOTION) ================= */
 function renderClassOverview() {
-  const el = document.getElementById('classOverview');
+  const el = document.getElementById('classOverview'); if (!el) return;
   const classOrder = ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
   const classWise = {};
   students.forEach(s => { classWise[s.class] = (classWise[s.class] || 0) + 1; });
@@ -1307,14 +1383,11 @@ function renderClassOverview() {
 
 function populatePromoClassDropdowns() {
   const classOrder = ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
-  const fromSel = document.getElementById('promoFromClass');
-  const toSel = document.getElementById('promoToClass');
+  const fromSel = document.getElementById('promoFromClass'), toSel = document.getElementById('promoToClass');
   if (!fromSel || !toSel) return;
-  if (fromSel.options.length === 0) {
-    fromSel.innerHTML = classOrder.map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
-    toSel.innerHTML = classOrder.map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
-    fromSel.addEventListener('change', loadPromoStudents);
-  }
+  fromSel.innerHTML = classOrder.map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
+  toSel.innerHTML = classOrder.map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('');
+  fromSel.addEventListener('change', loadPromoStudents);
   loadPromoStudents();
 }
 
@@ -1323,40 +1396,22 @@ function loadPromoStudents() {
   const el = document.getElementById('promoStudentList');
   const list = students.filter(s => s.class === fromClass);
   if (list.length === 0) { el.innerHTML = '<div class="empty-state" style="padding:20px"><p style="font-size:12px">No students in this class</p></div>'; return; }
-  el.innerHTML = list.map(s => `
-    <label class="promo-row">
-      <input type="checkbox" class="promo-check" data-key="${s.firebaseKey}">
-      <img src="${avatarFor(s.name, s.photo, 38)}" class="pr-img">
-      <div class="pr-info"><div class="pr-name">${s.name}</div><div class="pr-meta">ID: ${s.id} • Sec ${s.section || 'A'}</div></div>
-    </label>`).join('');
+  el.innerHTML = list.map(s => `<label class="promo-row"><input type="checkbox" class="promo-check" data-key="${s.firebaseKey}"><img src="${avatarFor(s.name, s.photo, 38)}" class="pr-img"><div class="pr-info"><div class="pr-name">${s.name}</div><div class="pr-meta">ID: ${s.id} • Sec ${s.section || 'A'}</div></div></label>`).join('');
 }
 
-window.selectAllPromo = function () {
-  playTap();
-  const checks = document.querySelectorAll('.promo-check');
-  const allChecked = [...checks].every(c => c.checked);
-  checks.forEach(c => c.checked = !allChecked);
-};
+window.selectAllPromo = function () { playTap(); const checks = document.querySelectorAll('.promo-check'); const allChecked = [...checks].every(c => c.checked); checks.forEach(c => c.checked = !allChecked); };
 
 window.promoteSelected = function () {
-  const fromClass = document.getElementById('promoFromClass').value;
-  const toClass = document.getElementById('promoToClass').value;
+  const fromClass = document.getElementById('promoFromClass').value, toClass = document.getElementById('promoToClass').value;
   if (fromClass === toClass) { playError(); showToast('From and To class must be different', 'error'); return; }
   const checked = [...document.querySelectorAll('.promo-check:checked')];
   if (checked.length === 0) { playError(); showToast('Select at least one student', 'error'); return; }
   if (!confirm(`Promote ${checked.length} student(s) from ${fromClass} to ${toClass}?`)) return;
   let done = 0;
   checked.forEach(c => {
-    const key = c.dataset.key;
-    update(ref(db, 'students/' + key), { class: toClass }).then(() => {
+    update(ref(db, 'students/' + c.dataset.key), { class: toClass }).then(() => {
       done++;
-      if (done === checked.length) {
-        playSuccess();
-        logActivity('promotion', `Promoted ${checked.length} student(s) from ${fromClass} to ${toClass}`);
-        showToast(`${checked.length} student(s) promoted to ${toClass}`);
-        loadPromoStudents();
-        renderClassOverview();
-      }
+      if (done === checked.length) { playSuccess(); logActivity('promotion', `Promoted ${checked.length} student(s) from ${fromClass} to ${toClass}`); showToast(`${checked.length} student(s) promoted to ${toClass}`); loadPromoStudents(); renderClassOverview(); }
     });
   });
 };
@@ -1383,7 +1438,10 @@ window.openEditModal = function (type, key) {
         </div>
         <h3 style="margin:16px 0 10px;font-size:14px;color:var(--primary)">📁 Documents</h3>
         <div class="docs-row">${s.docs.aadhar ? `<button class="btn btn-warning" onclick="window.open('${s.docs.aadhar}','_blank')">Aadhar</button>` : '<span style="color:var(--text-muted);font-size:12px">No Aadhar</span>'}${s.docs.marksheet ? `<button class="btn btn-warning" onclick="window.open('${s.docs.marksheet}','_blank')">Marksheet</button>` : ''}${s.docs.birth ? `<button class="btn btn-warning" onclick="window.open('${s.docs.birth}','_blank')">Birth Cert</button>` : ''}</div>
-        <button class="btn" style="width:100%;margin-top:20px" onclick="toggleEditMode('student')">✏️ Edit Details / Upload Docs</button>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn btn-success" style="flex:1" onclick="showAdmissionSlipByKey('${s.firebaseKey}')">🖨️ Admission Slip</button>
+          <button class="btn" style="flex:1" onclick="toggleEditMode('student')">✏️ Edit Details</button>
+        </div>
       </div>
       <div id="studentEditMode" style="display:none">
         <h3 style="color:var(--primary);margin-bottom:14px">Edit Student</h3>
@@ -1423,7 +1481,10 @@ window.openEditModal = function (type, key) {
           <div class="biodata-item"><strong>Address</strong><span>${t.address || 'N/A'}</span></div>
         </div>
         <div class="docs-row">${t.docs.aadhar ? `<button class="btn btn-warning" onclick="window.open('${t.docs.aadhar}','_blank')">Aadhar</button>` : ''}${t.docs.resume ? `<button class="btn btn-warning" onclick="window.open('${t.docs.resume}','_blank')">Resume</button>` : ''}${t.docs.degree ? `<button class="btn btn-warning" onclick="window.open('${t.docs.degree}','_blank')">Degree</button>` : ''}</div>
-        <button class="btn" style="width:100%;margin-top:20px" onclick="toggleEditMode('teacher')">✏️ Edit</button>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn btn-success" style="flex:1" onclick="showTeacherJoiningSlipByKey('${t.firebaseKey}')">🖨️ Joining Slip</button>
+          <button class="btn" style="flex:1" onclick="toggleEditMode('teacher')">✏️ Edit</button>
+        </div>
         <button class="btn btn-warning" style="width:100%;margin-top:8px" onclick="toggleSalaryStatus('${t.firebaseKey}','${t.status}')">💰 Mark Salary ${t.status==='Paid'?'Pending':'Paid'}</button>
       </div>
       <div id="teacherEditMode" style="display:none">
@@ -1453,93 +1514,187 @@ window.openEditModal = function (type, key) {
   document.getElementById('editModal').style.display = 'block';
 };
 
-window.toggleEditMode = function (type, show = true) {
-  playTap();
-  if (type === 'student') { document.getElementById('studentViewMode').style.display = show ? 'none' : 'block'; document.getElementById('studentEditMode').style.display = show ? 'block' : 'none'; }
-  else { document.getElementById('teacherViewMode').style.display = show ? 'none' : 'block'; document.getElementById('teacherEditMode').style.display = show ? 'block' : 'none'; }
-};
+window.toggleEditMode = function (type, show = true) { playTap(); if (type === 'student') { document.getElementById('studentViewMode').style.display = show ? 'none' : 'block'; document.getElementById('studentEditMode').style.display = show ? 'block' : 'none'; } else { document.getElementById('teacherViewMode').style.display = show ? 'none' : 'block'; document.getElementById('teacherEditMode').style.display = show ? 'block' : 'none'; } };
 window.closeModal = function () { playWhoosh(); document.getElementById('editModal').style.display = 'none'; };
 
 window.goToPayment = function (firebaseKey) {
-  playTap(); closeModal();
-  showSection('fees', document.querySelectorAll('.nav-btn')[6]);
-  setTimeout(() => {
-    const s = students.find(x => x.firebaseKey === firebaseKey); if (!s) return;
-    const input = document.getElementById('feeStudentIdInput');
-    input.value = s.id; input.dispatchEvent(new Event('input'));
-    const amtInput = document.getElementById('feeAmount'); amtInput.value = s.totalFees - s.paidFees;
-    amtInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); amtInput.focus();
-  }, 200);
+  playTap(); closeModal(); showSection('fees', document.querySelectorAll('.nav-btn')[6]);
+  setTimeout(() => { const s = students.find(x => x.firebaseKey === firebaseKey); if (!s) return; const input = document.getElementById('feeStudentIdInput'); input.value = s.id; input.dispatchEvent(new Event('input')); const amtInput = document.getElementById('feeAmount'); amtInput.value = s.totalFees - s.paidFees; amtInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); amtInput.focus(); }, 200);
 };
 
 window.saveStudentEdit = async function (key) {
   showToast('Saving & Uploading…');
   const s = students.find(x => x.firebaseKey === key); if (!s) { showToast('Student not found', 'error'); return; }
-  const [photo, aadhar, marksheet, birth] = await Promise.all([
-    uploadToCloudinary(document.getElementById('edit_sPhoto').files[0]),
-    uploadToCloudinary(document.getElementById('edit_sAadhar').files[0]),
-    uploadToCloudinary(document.getElementById('edit_sMarksheet').files[0]),
-    uploadToCloudinary(document.getElementById('edit_sBirth').files[0])
-  ]);
-  const upd = {
-    name: document.getElementById('edit_sName').value.trim(), father: document.getElementById('edit_sFather').value.trim(),
-    class: document.getElementById('edit_sClass').value, section: document.getElementById('edit_sSection').value,
-    mobile: document.getElementById('edit_sMobile').value.trim(),
-    totalFees: Number(document.getElementById('edit_sTotalFees').value) || 0,
-    paidFees: Number(document.getElementById('edit_sPaidFees').value) || 0
-  };
+  const [photo, aadhar, marksheet, birth] = await Promise.all([uploadToCloudinary(document.getElementById('edit_sPhoto').files[0]), uploadToCloudinary(document.getElementById('edit_sAadhar').files[0]), uploadToCloudinary(document.getElementById('edit_sMarksheet').files[0]), uploadToCloudinary(document.getElementById('edit_sBirth').files[0])]);
+  const upd = { name: document.getElementById('edit_sName').value.trim(), father: document.getElementById('edit_sFather').value.trim(), class: document.getElementById('edit_sClass').value, section: document.getElementById('edit_sSection').value, mobile: document.getElementById('edit_sMobile').value.trim(), totalFees: Number(document.getElementById('edit_sTotalFees').value) || 0, paidFees: Number(document.getElementById('edit_sPaidFees').value) || 0 };
   if (photo) upd.photo = photo;
   if (aadhar || marksheet || birth) upd.docs = { aadhar: aadhar || (s.docs && s.docs.aadhar) || null, marksheet: marksheet || (s.docs && s.docs.marksheet) || null, birth: birth || (s.docs && s.docs.birth) || null };
-  try {
-    await update(ref(db, 'students/' + key), upd);
-    const idx = students.findIndex(x => x.firebaseKey === key);
-    if (idx !== -1) students[idx] = { ...students[idx], ...upd, totalFees: Number(upd.totalFees), paidFees: Number(upd.paidFees), class: String(upd.class) };
-    updateUI(); playSuccess();
-    logActivity('edit', `Student updated: ${upd.name}`);
-    showToast('✅ Student updated successfully with new docs!'); closeModal();
-  } catch (err) { console.error(err); playError(); showToast('Update failed: ' + err.message, 'error'); }
+  try { await update(ref(db, 'students/' + key), upd); const idx = students.findIndex(x => x.firebaseKey === key); if (idx !== -1) students[idx] = { ...students[idx], ...upd, totalFees: Number(upd.totalFees), paidFees: Number(upd.paidFees), class: String(upd.class) }; updateUI(); playSuccess(); logActivity('edit', `Student updated: ${upd.name}`); showToast('✅ Student updated successfully with new docs!'); closeModal(); } catch (err) { console.error(err); playError(); showToast('Update failed: ' + err.message, 'error'); }
 };
 
 window.saveTeacherEdit = async function (key) {
   showToast('Saving & Uploading…');
   const t = teachers.find(x => x.firebaseKey === key); if (!t) { showToast('Teacher not found', 'error'); return; }
-  const [photo, aadhar, resume, degree] = await Promise.all([
-    uploadToCloudinary(document.getElementById('edit_tPhoto').files[0]),
-    uploadToCloudinary(document.getElementById('edit_tAadharDoc').files[0]),
-    uploadToCloudinary(document.getElementById('edit_tResume').files[0]),
-    uploadToCloudinary(document.getElementById('edit_tDegreeDoc').files[0])
-  ]);
-  const upd = {
-    name: document.getElementById('edit_tName').value.trim(), mobile: document.getElementById('edit_tMobile').value.trim(),
-    email: document.getElementById('edit_tEmail').value.trim(), qualification: document.getElementById('edit_tQual').value.trim(),
-    experience: document.getElementById('edit_tExp').value.trim(), joiningDate: document.getElementById('edit_tJoinDate').value,
-    salary: Number(document.getElementById('edit_tSalary').value) || 0, aadharNo: document.getElementById('edit_tAadhar').value.trim(),
-    panNo: document.getElementById('edit_tPan').value.trim(), bank: document.getElementById('edit_tBank').value.trim(),
-    ifsc: document.getElementById('edit_tIfsc').value.trim(), address: document.getElementById('edit_tAddress').value.trim()
-  };
+  const [photo, aadhar, resume, degree] = await Promise.all([uploadToCloudinary(document.getElementById('edit_tPhoto').files[0]), uploadToCloudinary(document.getElementById('edit_tAadharDoc').files[0]), uploadToCloudinary(document.getElementById('edit_tResume').files[0]), uploadToCloudinary(document.getElementById('edit_tDegreeDoc').files[0])]);
+  const upd = { name: document.getElementById('edit_tName').value.trim(), mobile: document.getElementById('edit_tMobile').value.trim(), email: document.getElementById('edit_tEmail').value.trim(), qualification: document.getElementById('edit_tQual').value.trim(), experience: document.getElementById('edit_tExp').value.trim(), joiningDate: document.getElementById('edit_tJoinDate').value, salary: Number(document.getElementById('edit_tSalary').value) || 0, aadharNo: document.getElementById('edit_tAadhar').value.trim(), panNo: document.getElementById('edit_tPan').value.trim(), bank: document.getElementById('edit_tBank').value.trim(), ifsc: document.getElementById('edit_tIfsc').value.trim(), address: document.getElementById('edit_tAddress').value.trim() };
   if (photo) upd.photo = photo;
   if (aadhar || resume || degree) upd.docs = { aadhar: aadhar || (t.docs && t.docs.aadhar) || null, resume: resume || (t.docs && t.docs.resume) || null, degree: degree || (t.docs && t.docs.degree) || null };
-  try {
-    await update(ref(db, 'teachers/' + key), upd);
-    const idx = teachers.findIndex(x => x.firebaseKey === key);
-    if (idx !== -1) teachers[idx] = { ...teachers[idx], ...upd, salary: Number(upd.salary) };
-    updateUI(); playSuccess();
-    logActivity('edit', `Teacher updated: ${upd.name}`);
-    showToast('✅ Teacher updated successfully!'); closeModal();
-  } catch (err) { console.error(err); playError(); showToast('Update failed: ' + err.message, 'error'); }
+  try { await update(ref(db, 'teachers/' + key), upd); const idx = teachers.findIndex(x => x.firebaseKey === key); if (idx !== -1) teachers[idx] = { ...teachers[idx], ...upd, salary: Number(upd.salary) }; updateUI(); playSuccess(); logActivity('edit', `Teacher updated: ${upd.name}`); showToast('✅ Teacher updated successfully!'); closeModal(); } catch (err) { console.error(err); playError(); showToast('Update failed: ' + err.message, 'error'); }
 };
 
-window.toggleSalaryStatus = function (key, current) {
-  playTap();
-  const next = current === 'Paid' ? 'Pending' : 'Paid';
-  update(ref(db, 'teachers/' + key), { status: next }).then(() => {
-    const idx = teachers.findIndex(x => x.firebaseKey === key);
-    if (idx !== -1) teachers[idx].status = next;
-    updateUI(); playSuccess();
-    logActivity('edit', `Salary status changed to ${next}`);
-    showToast('Salary marked ' + next); closeModal();
-  });
+window.toggleSalaryStatus = function (key, current) { playTap(); const next = current === 'Paid' ? 'Pending' : 'Paid'; update(ref(db, 'teachers/' + key), { status: next }).then(() => { const idx = teachers.findIndex(x => x.firebaseKey === key); if (idx !== -1) teachers[idx].status = next; updateUI(); playSuccess(); logActivity('edit', `Salary status changed to ${next}`); showToast('Salary marked ' + next); closeModal(); }); };
+
+/* ================= ADMISSION SLIP ================= */
+window.showAdmissionSlipByKey = function (key) {
+  const s = students.find(x => x.firebaseKey === key);
+  if (s) showAdmissionSlip(s);
 };
+
+window.showAdmissionSlip = function (student) {
+  playSuccess();
+  const photo = avatarFor(student.name, student.photo, 100);
+  const pending = student.totalFees - student.paidFees;
+  const admissionNo = 'ADM-' + String(student.id).padStart(4, '0');
+  const slipHTML = `
+    <div class="slip-box" id="admissionSlipContent">
+      <div class="slip-header">
+        <span class="slip-type-badge">Admission Granted</span>
+        <h1>🏫 BK INTERNATIONAL SCHOOL</h1>
+        <p>Official Admission Confirmation</p>
+      </div>
+      <div class="slip-body">
+        <div class="slip-watermark">APPROVED</div>
+        <div class="slip-photo-row">
+          <img src="${photo}" class="slip-photo" onerror="this.src='${generateAvatarSVG(student.name, 100)}'">
+          <div class="slip-photo-name">
+            <h3>${student.name}</h3>
+            <p>Admission No: <b style="color:#4f46e5">${admissionNo}</b></p>
+          </div>
+        </div>
+        <div class="slip-info-grid">
+          <div class="slip-info-item"><strong>Student ID</strong><span>${student.id}</span></div>
+          <div class="slip-info-item"><strong>Class</strong><span>${['Nursery','LKG','UKG'].includes(student.class) ? student.class : 'Class ' + student.class} - ${student.section || 'A'}</span></div>
+          <div class="slip-info-item"><strong>Father's Name</strong><span>${student.father || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Mobile</strong><span>${student.mobile || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Admission Date</strong><span>${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div>
+          <div class="slip-info-item"><strong>Session</strong><span>${new Date().getFullYear()} - ${new Date().getFullYear() + 1}</span></div>
+        </div>
+        <div class="slip-fees-box">
+          <h4>💰 Fee Summary</h4>
+          <div class="slip-fees-grid">
+            <div class="slip-fee-item"><div class="sf-label">Total Fees</div><div class="sf-val">₹${Number(student.totalFees).toLocaleString()}</div></div>
+            <div class="slip-fee-item paid"><div class="sf-label">Paid</div><div class="sf-val">₹${Number(student.paidFees).toLocaleString()}</div></div>
+            <div class="slip-fee-item pending"><div class="sf-label">Pending</div><div class="sf-val">₹${Number(pending).toLocaleString()}</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slip-footer">
+        <div class="slip-sign"><div class="sign-line">Parent / Guardian</div></div>
+        <div class="slip-stamp">✓ ADMITTED</div>
+        <div class="slip-sign"><div class="sign-line">Principal</div></div>
+      </div>
+      <div class="slip-issued">Issued on <b>${new Date().toLocaleString('en-GB')}</b> • Computer-generated document</div>
+      <div class="slip-actions">
+        <button class="slip-btn print" onclick="printSlip('admissionSlipContent')">🖨️ Print Slip</button>
+        <button class="slip-btn pdf" onclick="downloadSlipPDF('admissionSlipContent', 'Admission_${student.name.replace(/\s+/g,'_')}')">📥 Download PDF</button>
+        <button class="slip-btn close" onclick="closeSlipModal()">✕ Close</button>
+      </div>
+    </div>`;
+  document.getElementById('slipModalBody').innerHTML = slipHTML;
+  document.getElementById('slipModal').style.display = 'block';
+};
+
+/* ================= TEACHER JOINING SLIP ================= */
+window.showTeacherJoiningSlipByKey = function (key) {
+  const t = teachers.find(x => x.firebaseKey === key);
+  if (t) showTeacherJoiningSlip(t);
+};
+
+window.showTeacherJoiningSlip = function (teacher) {
+  playSuccess();
+  const photo = avatarFor(teacher.name, teacher.photo, 100);
+  const joiningNo = 'JOIN-' + String(teacher.id).padStart(4, '0');
+  const joinDate = teacher.joiningDate ? new Date(teacher.joiningDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const slipHTML = `
+    <div class="slip-box" id="teacherSlipContent">
+      <div class="slip-header" style="background:linear-gradient(135deg,#0ea5e9,#10b981)">
+        <span class="slip-type-badge">Joining Confirmed</span>
+        <h1>🏫 BK INTERNATIONAL SCHOOL</h1>
+        <p>Official Teacher Joining Letter</p>
+      </div>
+      <div class="slip-body">
+        <div class="slip-watermark" style="color:rgba(14,165,233,.06)">CONFIRMED</div>
+        <div class="slip-photo-row">
+          <img src="${photo}" class="slip-photo" style="border-color:#0ea5e9" onerror="this.src='${generateAvatarSVG(teacher.name, 100)}'">
+          <div class="slip-photo-name">
+            <h3 style="color:#0ea5e9">${teacher.name}</h3>
+            <p>Joining No: <b style="color:#0ea5e9">${joiningNo}</b></p>
+          </div>
+        </div>
+        <div class="slip-info-grid">
+          <div class="slip-info-item"><strong>Teacher ID</strong><span>${teacher.id}</span></div>
+          <div class="slip-info-item"><strong>Qualification</strong><span>${teacher.qualification || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Experience</strong><span>${teacher.experience || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Joining Date</strong><span>${joinDate}</span></div>
+          <div class="slip-info-item"><strong>Mobile</strong><span>${teacher.mobile || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Email</strong><span>${teacher.email || 'N/A'}</span></div>
+        </div>
+        <div class="slip-fees-box" style="background:linear-gradient(135deg,rgba(14,165,233,.08),rgba(16,185,129,.08));border-color:rgba(14,165,233,.2)">
+          <h4 style="color:#0ea5e9">💼 Employment Details</h4>
+          <div class="slip-fees-grid">
+            <div class="slip-fee-item"><div class="sf-label">Monthly Salary</div><div class="sf-val" style="color:#0ea5e9">₹${Number(teacher.salary).toLocaleString()}</div></div>
+            <div class="slip-fee-item paid"><div class="sf-label">Annual CTC</div><div class="sf-val">₹${(Number(teacher.salary) * 12).toLocaleString()}</div></div>
+            <div class="slip-fee-item"><div class="sf-label">Status</div><div class="sf-val" style="color:#f59e0b;font-size:13px">${teacher.status || 'Active'}</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slip-footer">
+        <div class="slip-sign"><div class="sign-line">Teacher Signature</div></div>
+        <div class="slip-stamp" style="color:#0ea5e9;border-color:#0ea5e9">✓ JOINED</div>
+        <div class="slip-sign"><div class="sign-line">Principal</div></div>
+      </div>
+      <div class="slip-issued">Issued on <b>${new Date().toLocaleString('en-GB')}</b> • Computer-generated document</div>
+      <div class="slip-actions">
+        <button class="slip-btn print" onclick="printSlip('teacherSlipContent')">🖨️ Print Letter</button>
+        <button class="slip-btn pdf" onclick="downloadSlipPDF('teacherSlipContent', 'Joining_${teacher.name.replace(/\s+/g,'_')}')">📥 Download PDF</button>
+        <button class="slip-btn close" onclick="closeSlipModal()">✕ Close</button>
+      </div>
+    </div>`;
+  document.getElementById('slipModalBody').innerHTML = slipHTML;
+  document.getElementById('slipModal').style.display = 'block';
+};
+
+window.printSlip = function (elementId) {
+  playTap();
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const w = window.open('', '_blank', 'width=900,height=900');
+  w.document.write(`<html><head><title>BK International School — Slip</title><style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',Arial,sans-serif}
+    body{background:#f3f4f6;padding:20px;display:flex;justify-content:center}
+    ${document.querySelector('style').innerHTML}
+    .slip-actions{display:none!important}
+    .close-btn{display:none!important}
+    .slip-box{box-shadow:none!important;max-width:780px;width:100%}
+  </style></head><body>${el.outerHTML}<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>`);
+  w.document.close();
+};
+
+window.downloadSlipPDF = function (elementId, filename) {
+  playTap();
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const clone = el.cloneNode(true);
+  clone.querySelector('.slip-actions').remove();
+  const wrapper = document.createElement('div');
+  wrapper.style.background = '#fff';
+  wrapper.style.padding = '20px';
+  wrapper.appendChild(clone);
+  html2pdf().set({ margin: 0.3, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } }).from(wrapper).save();
+  showToast('PDF downloading…');
+};
+
+window.closeSlipModal = function () { playWhoosh(); document.getElementById('slipModal').style.display = 'none'; };
 
 /* ================= PRINT FEE SLIP ================= */
 window.printFeeSlip = function (index) {
@@ -1555,7 +1710,6 @@ window.printFeeSlip = function (index) {
 function parseDateTime(dt) { try { const [d, t] = dt.split(','); const [dd, mm, yy] = d.trim().split('/').map(Number); return new Date(yy, mm - 1, dd, ...t.trim().split(':').map(Number)).getTime(); } catch { return 0; } }
 window.toggleHistoryView = function () { playTap(); showAllHistory = !showAllHistory; document.getElementById('toggleHistoryBtn').innerHTML = showAllHistory ? '📦 Recent Only' : '👁️ Show All'; updateUI(); };
 
-/* ================= GLOBAL SEARCH ================= */
 window.globalSearchHandler = function (q) {
   if (!q.trim()) return;
   const sMatch = students.find(s => s.name.toLowerCase().includes(q.toLowerCase()) || s.id === q);
@@ -1564,20 +1718,12 @@ window.globalSearchHandler = function (q) {
   else if (tMatch) { showSection('teacherList', document.querySelectorAll('.nav-btn')[5]); openEditModal('teacher', tMatch.firebaseKey); }
 };
 
-/* ================= THEME ================= */
-window.toggleTheme = function () {
-  playTap();
-  const cur = document.documentElement.getAttribute('data-theme');
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('bk_theme', next); buildCharts();
-};
+window.toggleTheme = function () { playTap(); const cur = document.documentElement.getAttribute('data-theme'); const next = cur === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next); localStorage.setItem('bk_theme', next); buildCharts(); };
 (function initTheme() { const saved = localStorage.getItem('bk_theme'); if (saved) document.documentElement.setAttribute('data-theme', saved); })();
 
 window.toggleSidebar = function () { playClick(); document.getElementById('sidebar').classList.toggle('open'); };
 window.toggleNotifications = function () { playClick(); document.getElementById('notifDropdown').classList.toggle('show'); };
 
-/* ================= BACKUP ================= */
 window.exportBackup = function () {
   playClick();
   const data = { students, teachers, feeHistory, auditLogs, expenses, bankEntries, exportedAt: new Date().toISOString() };
@@ -1597,9 +1743,7 @@ window.restoreBackup = function (e) {
       if (data.teachers) data.teachers.forEach(t => { delete t.firebaseKey; set(push(ref(db, 'teachers')), t); });
       if (data.feeHistory) data.feeHistory.forEach(f => { delete f.firebaseKey; push(ref(db, 'feesHistory'), f); });
       if (data.expenses) data.expenses.forEach(f => { delete f.firebaseKey; push(ref(db, 'expenses'), f); });
-      playSuccess();
-      logActivity('backup', 'Backup restored');
-      showToast('Backup restored!');
+      playSuccess(); logActivity('backup', 'Backup restored'); showToast('Backup restored!');
     } catch (err) { playError(); showToast('Invalid backup file', 'error'); }
   };
   reader.readAsText(file); e.target.value = '';
@@ -1640,10 +1784,7 @@ function updateUI() {
   else { hBody.innerHTML = shown.map(h => { const idx = feeHistory.findIndex(f => f.firebaseKey === h.firebaseKey); const modeEmoji = { Cash: '💵', Online: '🌐', UPI: '📱', Cheque: '🏦' }[h.payMode] || '💵'; return `<tr><td>${h.dateTime}</td><td>${h.studentName}</td><td>${h.studentClass}</td><td style="color:var(--success);font-weight:700">₹${h.amountPaid}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;background:rgba(79,70,229,.1);color:var(--primary);font-weight:600">${modeEmoji} ${h.payMode || 'Cash'}</span></td><td><button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="printFeeSlip(${idx})">🖨️ Print</button></td></tr>`; }).join(''); }
 
   document.getElementById('notifBadge').textContent = students.length + teachers.length;
-  buildCharts();
-  renderClassOverview();
-  renderReports();
-  renderFinance();
+  buildCharts(); renderClassOverview(); renderReports(); renderFinance();
 }
 
 /* ================= CHARTS ================= */
@@ -1666,14 +1807,8 @@ function buildCharts() {
   if (lineEl) { if (lineChart) lineChart.destroy(); const monthly = {}; feeHistory.forEach(h => { const parts = h.dateTime.split(',')[0].trim().split('/'); if (parts.length === 3) { const key = parts[1] + '/' + parts[2]; monthly[key] = (monthly[key] || 0) + Number(h.amountPaid); } }); const mKeys = Object.keys(monthly).sort(); lineChart = new Chart(lineEl, { type: 'line', data: { labels: mKeys, datasets: [{ label: 'Fees Collected (₹)', data: mKeys.map(k => monthly[k]), borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,.1)', fill: true, tension: 0.4, borderWidth: 3, pointRadius: 5, pointBackgroundColor: '#4f46e5' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } }); }
 }
 
-/* ================= REPORTS ================= */
-window.setReportPeriod = function (period, btn) {
-  playTap();
-  currentReportPeriod = period;
-  document.querySelectorAll('.report-tab').forEach(t => t.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  renderReports();
-};
+/* ================= REPORTS & ANALYTICS ================= */
+window.setReportPeriod = function (period, btn) { playTap(); currentReportPeriod = period; document.querySelectorAll('.report-tab').forEach(t => t.classList.remove('active')); if (btn) btn.classList.add('active'); renderReports(); };
 
 function getPeriodRange(period) {
   const now = new Date();
@@ -1686,15 +1821,12 @@ function renderReports() {
   if (!document.getElementById('reportKpis')) return;
   const range = getPeriodRange(currentReportPeriod);
   document.getElementById('reportPeriodLabel').innerHTML = `Showing: <b>${range.label}</b>`;
-
   const periodPayments = feeHistory.filter(h => { const t = parseDateTime(h.dateTime); return t >= range.start && t <= range.end; });
   const periodExpenses = expenses.filter(e => { const d = new Date(e.date); return d.getTime() >= range.start && d.getTime() <= range.end; });
-
   const collected = periodPayments.reduce((s, p) => s + Number(p.amountPaid), 0);
   const expenseAmt = periodExpenses.reduce((s, e) => s + Number(e.amount), 0);
   const pending = students.reduce((s, x) => s + (x.totalFees - x.paidFees), 0);
   const net = collected - expenseAmt;
-
   document.getElementById('rk-collected').textContent = '₹' + collected.toLocaleString();
   document.getElementById('rk-collected-sub').textContent = periodPayments.length + ' payments';
   document.getElementById('rk-pending').textContent = '₹' + pending.toLocaleString();
@@ -1744,19 +1876,21 @@ window.exportReport = function (format) {
   const classOrder = ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
   const classWise = {};
   students.forEach(s => { if (!classWise[s.class]) classWise[s.class] = { count: 0, paid: 0, pending: 0 }; classWise[s.class].count++; classWise[s.class].paid += s.paidFees; classWise[s.class].pending += (s.totalFees - s.paidFees); });
-  let rows = '';
-  classOrder.forEach(c => { if (classWise[c]) { const d = classWise[c]; const total = d.paid + d.pending; const pct = total > 0 ? Math.round((d.paid / total) * 100) : 0; const label = ['Nursery','LKG','UKG'].includes(c) ? c : 'Class ' + c; rows += `<tr><td>${label}</td><td>${d.count}</td><td>₹${d.paid}</td><td>₹${d.pending}</td><td>${pct}%</td></tr>`; } });
-  const html = `<h1 style="text-align:center;color:#000">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333">${currentReportPeriod.toUpperCase()} Report - ${range.label}</h2><table border="1" style="width:100%;border-collapse:collapse;color:#000"><thead><tr style="background:#f3f4f6"><th>Class</th><th>Students</th><th>Collected</th><th>Pending</th><th>Collection %</th></tr></thead><tbody>${rows}</tbody></table>`;
+  let rows = [];
+  classOrder.forEach(c => { if (classWise[c]) { const d = classWise[c]; const total = d.paid + d.pending; const pct = total > 0 ? Math.round((d.paid / total) * 100) : 0; const label = ['Nursery','LKG','UKG'].includes(c) ? c : 'Class ' + c; rows.push([label, d.count, '₹' + d.paid.toLocaleString(), '₹' + d.pending.toLocaleString(), pct + '%']); } });
+  const headers = ['Class','Students','Collected','Pending','Collection %'];
   const filename = 'Report_' + currentReportPeriod + '_' + new Date().toISOString().slice(0, 10);
+
   if (format === 'pdf') {
+    let rowsHtml = rows.map(r => `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;color:#000;">${c}</td>`).join('')}</tr>`).join('');
+    const html = `<h1 style="text-align:center;color:#000">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333">${currentReportPeriod.toUpperCase()} Report - ${range.label}</h2><table border="1" style="width:100%;border-collapse:collapse;color:#000"><thead><tr style="background:#f3f4f6">${headers.map(h => `<th style="padding:8px;border:1px solid #ccc;color:#000;">${h}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
     const temp = document.createElement('div'); temp.innerHTML = html;
     html2pdf().set({ margin: 0.5, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, backgroundColor: '#fff' }, jsPDF: { unit: 'in', format: 'letter' } }).from(temp).save();
     showToast('PDF downloaded!');
   } else {
-    const excelHtml = `<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>${html}</body></html>`;
-    const url = 'data:application/vnd.ms-excel;charset=utf-8,' + encodeURIComponent(excelHtml);
-    const a = document.createElement('a'); a.href = url; a.download = filename + '.xls'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    showToast('Excel downloaded!');
+    const html = buildExcelHTML(currentReportPeriod.toUpperCase() + ' Report - ' + range.label, headers, rows, [120, 100, 130, 130, 130]);
+    downloadExcelFile(filename, html);
+    showToast('Excel downloaded with proper format!');
   }
 };
 
@@ -1782,8 +1916,7 @@ function renderFinance() {
   document.getElementById('fin-expense-count').textContent = expenses.length + ' entries';
   document.getElementById('fin-net').textContent = '₹' + net.toLocaleString();
   document.getElementById('fin-bank').textContent = '₹' + bankTotal.toLocaleString();
-  renderCashbook();
-  renderExpenses();
+  renderCashbook(); renderExpenses();
 }
 
 function renderCashbook() {
@@ -1791,7 +1924,6 @@ function renderCashbook() {
   const entries = [];
   feeHistory.forEach(h => { entries.push({ date: h.dateTime, desc: `Fee from ${h.studentName} (${h.payMode || 'Cash'})`, type: 'Credit', amount: Number(h.amountPaid), ts: parseDateTime(h.dateTime) }); });
   expenses.forEach(e => { entries.push({ date: e.date, desc: `${e.category}: ${e.description}`, type: 'Debit', amount: Number(e.amount), ts: new Date(e.date).getTime() }); });
-  entries.sort((a, b) => b.ts - a.ts);
   let balance = 0;
   const sorted = [...entries].sort((a, b) => a.ts - b.ts);
   sorted.forEach(e => { balance += (e.type === 'Credit' ? e.amount : -e.amount); e.balance = balance; });
@@ -1814,68 +1946,58 @@ function renderBankTable() {
   body.innerHTML = sorted.map(b => { const diff = Number(b.bankAmount) - Number(b.bookAmount); const diffColor = diff === 0 ? 'var(--success)' : 'var(--danger)'; return `<tr><td>${new Date(b.date).toLocaleDateString('en-GB')}</td><td>${b.description}</td><td>₹${Number(b.bankAmount).toLocaleString()}</td><td>₹${Number(b.bookAmount).toLocaleString()}</td><td style="font-weight:700;color:${diffColor}">${diff >= 0 ? '+' : ''}₹${diff.toLocaleString()}</td></tr>`; }).join('');
 }
 
-/* ================= FINANCE EXPORT ================= */
-window.exportFinance = function (type) {
+/* ================= FINANCE EXPORT (PDF / EXCEL / CSV) ================= */
+window.exportFinance = function (type, format) {
   playClick();
-  let title = '', headers = [], rows = [], formatSel = '';
+  let title, headers, rows, colWidths, filename;
   if (type === 'cashbook') {
-    title = 'Cashbook';
-    formatSel = document.getElementById('cashbookExportFormat').value;
-    headers = ['Date', 'Description', 'Type', 'Amount', 'Balance'];
+    title = 'Cashbook Statement';
+    headers = ['Date', 'Description', 'Type', 'Amount (₹)', 'Balance (₹)'];
+    colWidths = [140, 320, 90, 120, 130];
     const entries = [];
-    feeHistory.forEach(h => entries.push({ date: h.dateTime, desc: `Fee from ${h.studentName} (${h.payMode || 'Cash'})`, type: 'Credit', amount: Number(h.amountPaid), ts: parseDateTime(h.dateTime) }));
-    expenses.forEach(e => entries.push({ date: e.date, desc: `${e.category}: ${e.description}`, type: 'Debit', amount: Number(e.amount), ts: new Date(e.date).getTime() }));
-    entries.sort((a, b) => a.ts - b.ts);
+    feeHistory.forEach(h => { entries.push({ date: h.dateTime, desc: `Fee from ${h.studentName} (${h.payMode || 'Cash'})`, type: 'Credit', amount: Number(h.amountPaid), ts: parseDateTime(h.dateTime) }); });
+    expenses.forEach(e => { entries.push({ date: e.date, desc: `${e.category}: ${e.description}`, type: 'Debit', amount: Number(e.amount), ts: new Date(e.date).getTime() }); });
     let balance = 0;
-    entries.forEach(e => { balance += (e.type === 'Credit' ? e.amount : -e.amount); e.balance = balance; });
-    entries.reverse();
-    rows = entries.map(e => [e.date, e.desc, e.type, (e.type === 'Credit' ? '+' : '-') + '₹' + e.amount.toLocaleString(), '₹' + e.balance.toLocaleString()]);
+    const sorted = [...entries].sort((a, b) => a.ts - b.ts);
+    sorted.forEach(e => { balance += (e.type === 'Credit' ? e.amount : -e.amount); e.balance = balance; });
+    entries.sort((a, b) => b.ts - a.ts);
+    rows = entries.map(e => [e.date, e.desc, e.type, '₹' + e.amount.toLocaleString(), '₹' + e.balance.toLocaleString()]);
+    filename = 'Cashbook_' + new Date().toISOString().slice(0, 10);
   } else if (type === 'expenses') {
-    title = 'Expenses';
-    formatSel = document.getElementById('expensesExportFormat').value;
-    headers = ['Date', 'Category', 'Description', 'Amount'];
+    title = 'Expense Statement';
+    headers = ['Date', 'Category', 'Description', 'Amount (₹)'];
+    colWidths = [140, 150, 350, 130];
     const sorted = [...expenses].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
     rows = sorted.map(e => [new Date(e.date).toLocaleDateString('en-GB'), e.category, e.description, '₹' + Number(e.amount).toLocaleString()]);
-  } else if (type === 'bank') {
-    title = 'Bank_Reconciliation';
-    formatSel = document.getElementById('bankExportFormat').value;
-    headers = ['Date', 'Description', 'Bank Amount', 'Book Amount', 'Difference'];
+    filename = 'Expenses_' + new Date().toISOString().slice(0, 10);
+  } else {
+    title = 'Bank Reconciliation';
+    headers = ['Date', 'Description', 'Bank Amount (₹)', 'Book Amount (₹)', 'Difference (₹)'];
+    colWidths = [140, 300, 150, 150, 140];
     const sorted = [...bankEntries].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
     rows = sorted.map(b => { const diff = Number(b.bankAmount) - Number(b.bookAmount); return [new Date(b.date).toLocaleDateString('en-GB'), b.description, '₹' + Number(b.bankAmount).toLocaleString(), '₹' + Number(b.bookAmount).toLocaleString(), (diff >= 0 ? '+' : '') + '₹' + diff.toLocaleString()]; });
+    filename = 'BankReconciliation_' + new Date().toISOString().slice(0, 10);
   }
 
-  if (rows.length === 0) { playError(); showToast('No data to export', 'error'); return; }
+  if (rows.length === 0) { showToast('No data to export', 'error'); playError(); return; }
 
-  let totalSum = 0;
-  if (type === 'cashbook') { totalSum = feeHistory.reduce((s, h) => s + Number(h.amountPaid || 0), 0) - expenses.reduce((s, e) => s + Number(e.amount || 0), 0); }
-  else if (type === 'expenses') { totalSum = expenses.reduce((s, e) => s + Number(e.amount || 0), 0); }
-  else if (type === 'bank') { totalSum = bankEntries.reduce((s, b) => s + Number(b.bankAmount || 0), 0); }
-
-  let html = `<h1 style="text-align:center;color:#000">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333">${title.replace(/_/g, ' ')} Report</h2><p style="text-align:right;font-size:12px;color:#555">Generated: ${new Date().toLocaleString('en-GB')}</p><table border="1" style="width:100%;border-collapse:collapse;font-size:12px;color:#000;border:1px solid #ccc"><thead><tr style="background:#f3f4f6;color:#000">${headers.map(h => `<th style="padding:8px;text-align:left;border:1px solid #ccc">${h}</th>`).join('')}</tr></thead><tbody>`;
-  rows.forEach(r => { html += `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;color:#000">${c}</td>`).join('')}</tr>`; });
-  html += `</tbody></table><p style="text-align:right;font-size:14px;color:#000;font-weight:700;margin-top:14px">Total: ₹${totalSum.toLocaleString()}</p>`;
-
-  const filename = title + '_' + new Date().toISOString().slice(0, 10);
-  const exportCSS = `<style>body{background:#fff;color:#000;} table{color:#000;} th{background:#f3f4f6;color:#000;}</style>`;
-
-  if (formatSel === 'pdf') {
+  if (format === 'pdf') {
+    let rowsHtml = rows.map(r => `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;color:#000;font-size:11px;">${c}</td>`).join('')}</tr>`).join('');
+    const html = `<h1 style="text-align:center;color:#000;margin-bottom:6px;">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333;margin-bottom:8px;">${title}</h2><p style="text-align:right;font-size:11px;color:#555;margin-bottom:12px;">Generated: ${new Date().toLocaleString('en-GB')}</p><table border="1" style="width:100%;border-collapse:collapse;color:#000;font-size:11px;"><thead><tr style="background:#f3f4f6">${headers.map(h => `<th style="padding:8px;border:1px solid #ccc;color:#000;text-align:left;">${h}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
     const temp = document.createElement('div'); temp.innerHTML = html;
-    html2pdf().set({ margin: 0.5, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } }).from(temp).save();
-    showToast(title + ' PDF downloaded!');
-  } else if (formatSel === 'excel') {
-    const excelHtml = `<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>${html}</body></html>`;
-    const url = 'data:application/vnd.ms-excel;charset=utf-8,' + encodeURIComponent(excelHtml);
-    const a = document.createElement('a'); a.href = url; a.download = filename + '.xls'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    showToast(title + ' Excel downloaded!');
-  } else if (formatSel === 'word') {
-    const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${filename}</title>${exportCSS}</head><body>${html}</body></html>`;
-    const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(wordHtml);
-    const a = document.createElement('a'); a.href = url; a.download = filename + '.doc'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    showToast(title + ' Word downloaded!');
-  } else if (formatSel === 'print') {
-    const w = window.open('', '_blank');
-    w.document.write(`<html><head><title>${filename}</title>${exportCSS}<style>body{font-family:Arial;padding:20px;}table{border-collapse:collapse;width:100%;font-size:12px;}th,td{border:1px solid #ddd;padding:6px;text-align:left;color:#000;}h1{color:#4f46e5}</style></head><body>${html}<script>window.onload=function(){window.print()}<\/script></body></html>`);
-    w.document.close();
+    html2pdf().set({ margin: 0.5, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, backgroundColor: '#fff' }, jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' } }).from(temp).save();
+    showToast('PDF downloaded!');
+  } else if (format === 'excel') {
+    const html = buildExcelHTML(title, headers, rows, colWidths);
+    downloadExcelFile(filename, html);
+    showToast('Excel downloaded with proper format!');
+  } else if (format === 'csv') {
+    const csv = [headers, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename + '.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('CSV downloaded!');
   }
 };
 
@@ -1888,10 +2010,7 @@ document.getElementById('expenseForm').addEventListener('submit', function (e) {
   e.preventDefault();
   const exp = { category: document.getElementById('expCategory').value, description: document.getElementById('expDesc').value.trim(), amount: Number(document.getElementById('expAmount').value), date: document.getElementById('expDate').value, createdAt: Date.now() };
   set(push(ref(db, 'expenses')), exp).then(() => {
-    playSuccess();
-    logActivity('expense', `Expense added: ${exp.category} - ₹${exp.amount} (${exp.description})`);
-    showToast('Expense saved!');
-    this.reset(); closeExpenseModal();
+    playSuccess(); logActivity('expense', `Expense added: ${exp.category} - ₹${exp.amount} (${exp.description})`); showToast('Expense saved!'); this.reset(); closeExpenseModal();
   });
 });
 
@@ -1899,31 +2018,18 @@ document.getElementById('bankForm').addEventListener('submit', function (e) {
   e.preventDefault();
   const entry = { description: document.getElementById('bankDesc').value.trim(), bankAmount: Number(document.getElementById('bankAmt').value), bookAmount: Number(document.getElementById('bookAmt').value), date: document.getElementById('bankDate').value, createdAt: Date.now() };
   set(push(ref(db, 'bankEntries')), entry).then(() => {
-    playSuccess();
-    logActivity('expense', `Bank entry added: ${entry.description}`);
-    showToast('Bank entry saved!');
-    this.reset(); closeBankModal();
+    playSuccess(); logActivity('expense', `Bank entry added: ${entry.description}`); showToast('Bank entry saved!'); this.reset(); closeBankModal();
   });
 });
 
-window.deleteExpense = function (key) {
-  if (!confirm('Delete this expense?')) return;
-  playTap();
-  remove(ref(db, 'expenses/' + key)).then(() => { playSuccess(); logActivity('delete', 'Expense deleted'); showToast('Expense deleted'); });
-};
+window.deleteExpense = function (key) { if (!confirm('Delete this expense?')) return; playTap(); remove(ref(db, 'expenses/' + key)).then(() => { playSuccess(); logActivity('delete', 'Expense deleted'); showToast('Expense deleted'); }); };
 
 /* ================= AUDIT LOGS ================= */
-window.setAuditFilter = function (filter, btn) {
-  playTap();
-  currentAuditFilter = filter;
-  document.querySelectorAll('#auditFilterBar .filter-chip').forEach(c => c.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  renderAuditLogs();
-};
+window.setAuditFilter = function (filter, btn) { playTap(); currentAuditFilter = filter; document.querySelectorAll('#auditFilterBar .filter-chip').forEach(c => c.classList.remove('active')); if (btn) btn.classList.add('active'); renderAuditLogs(); };
 
 function renderAuditLogs() {
   const el = document.getElementById('auditLogList'); if (!el) return;
-  const afAll = document.getElementById('af-all'); if (afAll) afAll.textContent = auditLogs.length;
+  document.getElementById('af-all').textContent = auditLogs.length;
   let filtered = auditLogs;
   if (currentAuditFilter !== 'all') filtered = auditLogs.filter(l => l.action === currentAuditFilter);
   if (filtered.length === 0) { el.innerHTML = '<div class="empty-state"><div class="emoji">📭</div><h3>No Logs</h3><p>Activity will appear here</p></div>'; return; }
@@ -1954,16 +2060,13 @@ function getFilteredData(type, filter) {
   return [];
 }
 
-function buildHTMLTable(type, data) {
-  let title, headers, rows;
-  if (type === 'studentList') { title = 'Student List'; headers = ['ID','Name','Class','Section','Father','Mobile','Total','Paid','Pending']; rows = data.map(s => [s.id, s.name, s.class, s.section || 'A', s.father, s.mobile, s.totalFees, s.paidFees, s.totalFees - s.paidFees]); }
-  else if (type === 'fees') { title = 'Fees Report'; headers = ['ID','Name','Class','Section','Total','Paid','Pending','Status']; rows = data.map(s => { const st = getFeeStatus(s); return [s.id, s.name, s.class, s.section || 'A', s.totalFees, s.paidFees, s.totalFees - s.paidFees, st === 'paid' ? 'Paid' : st === 'partial' ? 'Partial' : 'Unpaid']; }); }
-  else if (type === 'teacherList') { title = 'Teacher List'; headers = ['ID','Name','Qualification','Mobile','Joining','Salary']; rows = data.map(t => [t.id, t.name, t.qualification, t.mobile, t.joiningDate, t.salary]); }
-  else { title = 'Salary Report'; headers = ['ID','Name','Salary','Status']; rows = data.map(t => [t.id, t.name, t.salary, t.status]); }
-  let html = `<h1 style="text-align:center;color:#000;">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333;">${title}</h2><p style="text-align:right;font-size:12px;color:#555;">Generated: ${new Date().toLocaleString('en-GB')}</p><table border="1" style="width:100%;border-collapse:collapse;font-size:12px;color:#000;border:1px solid #ccc;"><thead><tr style="background:#f3f4f6;color:#000;">${headers.map(h => `<th style="padding:8px;text-align:left;border:1px solid #ccc;">${h}</th>`).join('')}</tr></thead><tbody>`;
-  rows.forEach(r => { html += `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;color:#000;">${c}</td>`).join('')}</tr>`; });
-  html += '</tbody></table>';
-  return html;
+function buildExportData(type, data) {
+  let title, headers, rows, colWidths;
+  if (type === 'studentList') { title = 'Student List'; headers = ['ID','Name','Class','Section','Father','Mobile','Total','Paid','Pending']; colWidths = [60,180,100,80,180,120,110,110,110]; rows = data.map(s => [s.id, s.name, s.class, s.section || 'A', s.father, s.mobile, s.totalFees, s.paidFees, s.totalFees - s.paidFees]); }
+  else if (type === 'fees') { title = 'Fees Report'; headers = ['ID','Name','Class','Section','Total','Paid','Pending','Status']; colWidths = [60,180,100,80,110,110,110,100]; rows = data.map(s => { const st = getFeeStatus(s); return [s.id, s.name, s.class, s.section || 'A', s.totalFees, s.paidFees, s.totalFees - s.paidFees, st === 'paid' ? 'Paid' : st === 'partial' ? 'Partial' : 'Unpaid']; }); }
+  else if (type === 'teacherList') { title = 'Teacher List'; headers = ['ID','Name','Qualification','Mobile','Joining','Salary']; colWidths = [60,180,180,120,120,110]; rows = data.map(t => [t.id, t.name, t.qualification, t.mobile, t.joiningDate, t.salary]); }
+  else { title = 'Salary Report'; headers = ['ID','Name','Salary','Status']; colWidths = [60,220,130,120]; rows = data.map(t => [t.id, t.name, t.salary, t.status]); }
+  return { title, headers, rows, colWidths };
 }
 
 window.doExport = function (format) {
@@ -1973,15 +2076,35 @@ window.doExport = function (format) {
   if (data.length === 0) return showToast('No data found', 'error');
   const titleMap = { studentList: 'Student_List', fees: 'Fees_Report', teacherList: 'Teacher_List', salary: 'Salary_Report' };
   const filename = titleMap[currentExportType] + '_' + filter + '_' + new Date().toISOString().slice(0, 10);
-  const html = buildHTMLTable(currentExportType, data);
-  const temp = document.createElement('div'); temp.innerHTML = html;
-  const exportCSS = `<style>body{background:#fff;color:#000;} table{color:#000;} th{background:#f3f4f6;color:#000;}</style>`;
+  const { title, headers, rows, colWidths } = buildExportData(currentExportType, data);
 
-  if (format === 'pdf') { html2pdf().set({ margin: 0.5, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } }).from(temp).save(); showToast('PDF downloaded!'); }
-  else if (format === 'word') { const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${filename}</title>${exportCSS}</head><body>${html}</body></html>`; const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(wordHtml); const a = document.createElement('a'); a.href = url; a.download = filename + '.doc'; document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast('Word downloaded!'); }
-  else if (format === 'excel') { const excelHtml = `<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>${html}</body></html>`; const url = 'data:application/vnd.ms-excel;charset=utf-8,' + encodeURIComponent(excelHtml); const a = document.createElement('a'); a.href = url; a.download = filename + '.xls'; document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast('Excel downloaded!'); }
-  else if (format === 'tally') { let xml = '<?xml version="1.0" encoding="UTF-8"?><TALLYREQUEST><EXPORTDATA><REQUESTDESC><REPORTNAME>Vouchers</REPORTNAME></REQUESTDESC><REQUESTDATA><TALLYMESSAGE xmlns:UDF="TallyUDF">'; data.forEach(item => { const date = new Date().toISOString().slice(0, 10).replace(/-/g, ''); const amt = currentExportType === 'fees' ? item.paidFees : (currentExportType === 'salary' ? item.salary : 0); xml += `<VOUCHER VCHTYPE="Receipt" ACTION="Create"><DATE>${date}</DATE><NARRATION>${item.name}</NARRATION><VOUCHERTYPENAME>Receipt</VOUCHERTYPENAME><ALLLEDGERENTRIES.LIST><LEDGERNAME>${item.name}</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-${amt}.00</AMOUNT></ALLLEDGERENTRIES.LIST><ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>${amt}.00</AMOUNT></ALLLEDGERENTRIES.LIST></VOUCHER>`; }); xml += '</TALLYMESSAGE></REQUESTDATA></EXPORTDATA></TALLYREQUEST>'; const blob = new Blob([xml], { type: 'application/xml' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename + '_tally.xml'; a.click(); URL.revokeObjectURL(url); showToast('Tally XML downloaded!'); }
-  else if (format === 'print') { const w = window.open('', '_blank'); w.document.write(`<html><head><title>${filename}</title>${exportCSS}<style>body{font-family:Arial;padding:20px;}table{border-collapse:collapse;width:100%;font-size:12px;}th,td{border:1px solid #ddd;padding:6px;text-align:left;color:#000;}h1{color:#4f46e5}</style></head><body>${html}<script>window.onload=function(){window.print()}<\/script></body></html>`); w.document.close(); }
+  if (format === 'pdf') {
+    let rowsHtml = rows.map(r => `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;color:#000;font-size:11px;">${c}</td>`).join('')}</tr>`).join('');
+    const html = `<h1 style="text-align:center;color:#000;margin-bottom:6px;">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333;margin-bottom:8px;">${title}</h2><p style="text-align:right;font-size:11px;color:#555;margin-bottom:12px;">Generated: ${new Date().toLocaleString('en-GB')}</p><table border="1" style="width:100%;border-collapse:collapse;color:#000;font-size:11px;"><thead><tr style="background:#f3f4f6">${headers.map(h => `<th style="padding:8px;border:1px solid #ccc;color:#000;text-align:left;">${h}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
+    const temp = document.createElement('div'); temp.innerHTML = html;
+    html2pdf().set({ margin: 0.5, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'in', format: 'letter', orientation: 'landscape' } }).from(temp).save();
+    showToast('PDF downloaded!');
+  } else if (format === 'word') {
+    const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${filename}</title></head><body><h1 style="text-align:center;color:#000">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333">${title}</h2><table border="1" style="width:100%;border-collapse:collapse;color:#000"><thead><tr>${headers.map(h => `<th style="padding:8px;border:1px solid #ccc;background:#f3f4f6;">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></body></html>`;
+    const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(wordHtml);
+    const a = document.createElement('a'); a.href = url; a.download = filename + '.doc'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showToast('Word downloaded!');
+  } else if (format === 'excel') {
+    const html = buildExcelHTML(title, headers, rows, colWidths);
+    downloadExcelFile(filename, html);
+    showToast('Excel downloaded with proper format!');
+  } else if (format === 'tally') {
+    let xml = '<?xml version="1.0" encoding="UTF-8"?><TALLYREQUEST><EXPORTDATA><REQUESTDESC><REPORTNAME>Vouchers</REPORTNAME></REQUESTDESC><REQUESTDATA><TALLYMESSAGE xmlns:UDF="TallyUDF">';
+    data.forEach(item => { const date = new Date().toISOString().slice(0, 10).replace(/-/g, ''); const amt = currentExportType === 'fees' ? item.paidFees : (currentExportType === 'salary' ? item.salary : 0); xml += `<VOUCHER VCHTYPE="Receipt" ACTION="Create"><DATE>${date}</DATE><NARRATION>${item.name}</NARRATION><VOUCHERTYPENAME>Receipt</VOUCHERTYPENAME><ALLLEDGERENTRIES.LIST><LEDGERNAME>${item.name}</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><AMOUNT>-${amt}.00</AMOUNT></ALLLEDGERENTRIES.LIST><ALLLEDGERENTRIES.LIST><LEDGERNAME>Cash</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>${amt}.00</AMOUNT></ALLLEDGERENTRIES.LIST></VOUCHER>`; });
+    xml += '</TALLYMESSAGE></REQUESTDATA></EXPORTDATA></TALLYREQUEST>';
+    const blob = new Blob([xml], { type: 'application/xml' }); const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename + '_tally.xml'; a.click(); URL.revokeObjectURL(url);
+    showToast('Tally XML downloaded!');
+  } else if (format === 'print') {
+    const w = window.open('', '_blank');
+    w.document.write(`<html><head><title>${filename}</title><style>body{font-family:Arial;padding:20px;}table{border-collapse:collapse;width:100%;font-size:12px;}th,td{border:1px solid #ddd;padding:6px;text-align:left;color:#000;}h1{color:#4f46e5;text-align:center}</style></head><body><h1>BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center">${title}</h2><table><thead><tr>${headers.map(h => `<th style="background:#f3f4f6;">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><script>window.onload=function(){window.print()}<\/script></body></html>`);
+    w.document.close();
+  }
 };
 
 /* ================= TOAST ================= */
@@ -2012,7 +2135,7 @@ window.showSection = function (id, btn) {
 
 /* ================= GLOBAL SOUNDS ================= */
 document.addEventListener('click', function(e) {
-  const target = e.target.closest('button, .stat-card, .recent-card, .export-card, .filter-chip, .nav-btn, .pay-mode-option, .btn, .icon-btn, .logout-btn');
+  const target = e.target.closest('button, .stat-card, .recent-card, .export-card, .filter-chip, .nav-btn, .pay-mode-option, .btn, .icon-btn, .logout-btn, .slip-btn');
   if (!target) return;
   if (target.classList.contains('nav-btn')) return;
   if (target.classList.contains('stat-card')) { playTap(); return; }
@@ -2022,6 +2145,7 @@ document.addEventListener('click', function(e) {
   if (target.classList.contains('pay-mode-option')) return;
   if (target.id === 'feeSubmitBtn') return;
   if (target.type === 'submit') return;
+  if (target.classList.contains('slip-btn')) return; // slip buttons have own handlers
   if (target.classList.contains('btn') || target.classList.contains('icon-btn') || target.classList.contains('logout-btn') || target.tagName === 'BUTTON') playClick();
 });
 
@@ -2035,7 +2159,7 @@ document.addEventListener('change', function(e) { if (e.target.tagName === 'SELE
 
 /* ================= KEYBOARD ================= */
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closeModal(); closeExpenseModal(); closeBankModal(); document.getElementById('sidebar').classList.remove('open'); }
+  if (e.key === 'Escape') { closeModal(); closeExpenseModal(); closeBankModal(); closeSlipModal(); document.getElementById('sidebar').classList.remove('open'); }
 });
 </script>
 </body>
