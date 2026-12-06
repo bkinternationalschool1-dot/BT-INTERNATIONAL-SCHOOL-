@@ -442,6 +442,10 @@ tr:hover td{background:rgba(79,70,229,.03)}
       </div>
       <div class="header-right">
         <input type="text" id="globalSearch" class="global-search" placeholder="🔍 Search students, teachers, staff…" oninput="globalSearchHandler(this.value)">
+        
+        <!-- SOUND ON/OFF BUTTON -->
+        <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Sound">🔕</button>
+        
         <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
         <button class="icon-btn" onclick="toggleNotifications()" title="Notifications">🔔<span class="badge" id="notifBadge">0</span></button>
         <button class="logout-btn" onclick="logoutUser()">Logout</button>
@@ -1082,12 +1086,25 @@ let autoRefreshTimer = null;
 
 /* ================= SOUND ENGINE ================= */
 let audioCtx = null;
+let soundEnabled = false; // Default sound OFF
+
 function getAudioCtx() {
   if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
   if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
   return audioCtx;
 }
+
+window.toggleSound = function() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('soundToggleBtn');
+  btn.innerHTML = soundEnabled ? '🔔' : '🔕';
+  btn.style.color = soundEnabled ? 'var(--success)' : 'var(--text-muted)';
+  showToast(soundEnabled ? 'Sound ON' : 'Sound OFF');
+  if (soundEnabled) playClick();
+};
+
 function playNote(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
+  if (!soundEnabled) return;
   const ctx = getAudioCtx(); if (!ctx) return;
   const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
   filter.type = 'lowpass'; filter.frequency.value = 5000;
@@ -1108,7 +1125,7 @@ function playType() { const now = Date.now(); if (now - lastTypeSound < 60) retu
 function playWhoosh() { const ctx = getAudioCtx(); if (!ctx) return; const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 2500; osc.type = 'sine'; osc.frequency.setValueAtTime(300, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.15); osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18); osc.start(); osc.stop(ctx.currentTime + 0.2); }
 function playError() { playNote(330, 0.18, 'sawtooth', 0.08); playNote(247, 0.25, 'sawtooth', 0.08, 0.14); }
 
-// NEW LIGHT REFRESH SOUND (Replaces the heavy Tick sound)
+// LIGHT REFRESH SOUND (Graph Update)
 function playRefreshSound() {
   playNote(600, 0.15, 'sine', 0.04);
   playNote(800, 0.15, 'sine', 0.03, 0.1);
@@ -1215,7 +1232,7 @@ function startAutoRefresh() {
   autoRefreshTimer = setInterval(() => {
     // Only refresh if dashboard is active and user is logged in
     if (auth.currentUser && document.getElementById('dashboard').classList.contains('active')) {
-      playRefreshSound(); // Play light sound
+      playRefreshSound(); // Play light sound ONLY if sound is enabled
       updateUI(); // Lightweight re-render & chart data animation
     }
   }, 5000); // 5000ms = 5 seconds
