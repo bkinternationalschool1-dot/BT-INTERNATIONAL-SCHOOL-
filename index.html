@@ -72,7 +72,6 @@ body{background:var(--bg-main);color:var(--text-main);display:flex;height:100vh;
 .global-search:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
 .icon-btn{width:42px;height:42px;border-radius:10px;border:none;background:var(--bg-main);color:var(--text-main);cursor:pointer;font-size:18px;position:relative;display:flex;align-items:center;justify-content:center;transition:.3s}
 .icon-btn:hover{background:var(--primary);color:#fff}
-.badge{position:absolute;top:-3px;right:-3px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .logout-btn{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;padding:11px 20px;border:none;border-radius:10px;cursor:pointer;font-weight:600;font-size:13px;transition:.3s}
 .logout-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(239,68,68,.4)}
 
@@ -210,12 +209,6 @@ tr:hover td{background:rgba(79,70,229,.03)}
 .empty-state .emoji{font-size:48px;margin-bottom:12px;opacity:.5}
 .empty-state h3{font-size:16px;margin-bottom:6px;color:var(--text-main)}
 .empty-state p{font-size:13px}
-
-/* NOTIFICATIONS */
-.notif-dropdown{position:absolute;top:65px;right:40px;width:360px;max-height:420px;overflow-y:auto;background:var(--bg-card);border-radius:14px;box-shadow:var(--shadow-lg);border:1px solid var(--border);display:none;z-index:5000}
-.notif-dropdown.show{display:block}
-.notif-item{padding:14px 18px;border-bottom:1px solid var(--border);font-size:13px}
-.notif-item .notif-time{font-size:11px;color:var(--text-muted);margin-top:3px}
 
 /* BACKUP */
 .backup-card{background:var(--bg-card);padding:24px;border-radius:16px;box-shadow:var(--shadow-md);border:1px solid var(--border);margin-bottom:22px}
@@ -443,17 +436,12 @@ tr:hover td{background:rgba(79,70,229,.03)}
       <div class="header-right">
         <input type="text" id="globalSearch" class="global-search" placeholder="🔍 Search students, teachers, staff…" oninput="globalSearchHandler(this.value)">
         
-        <!-- SOUND ON/OFF BUTTON -->
+        <!-- ONLY SOUND TOGGLE BUTTON -->
         <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Sound">🔕</button>
         
         <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
-        <button class="icon-btn" onclick="toggleNotifications()" title="Notifications">🔔<span class="badge" id="notifBadge">0</span></button>
         <button class="logout-btn" onclick="logoutUser()">Logout</button>
       </div>
-    </div>
-
-    <div class="notif-dropdown" id="notifDropdown">
-      <div class="notif-item"><b>Welcome!</b><div class="notif-time">Logged in successfully</div></div>
     </div>
 
     <div class="content-area">
