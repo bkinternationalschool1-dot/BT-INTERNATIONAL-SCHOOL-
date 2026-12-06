@@ -72,6 +72,7 @@ body{background:var(--bg-main);color:var(--text-main);display:flex;height:100vh;
 .global-search:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
 .icon-btn{width:42px;height:42px;border-radius:10px;border:none;background:var(--bg-main);color:var(--text-main);cursor:pointer;font-size:18px;position:relative;display:flex;align-items:center;justify-content:center;transition:.3s}
 .icon-btn:hover{background:var(--primary);color:#fff}
+.badge{position:absolute;top:-3px;right:-3px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .logout-btn{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;padding:11px 20px;border:none;border-radius:10px;cursor:pointer;font-weight:600;font-size:13px;transition:.3s}
 .logout-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(239,68,68,.4)}
 
@@ -209,6 +210,12 @@ tr:hover td{background:rgba(79,70,229,.03)}
 .empty-state .emoji{font-size:48px;margin-bottom:12px;opacity:.5}
 .empty-state h3{font-size:16px;margin-bottom:6px;color:var(--text-main)}
 .empty-state p{font-size:13px}
+
+/* NOTIFICATIONS */
+.notif-dropdown{position:absolute;top:65px;right:40px;width:360px;max-height:420px;overflow-y:auto;background:var(--bg-card);border-radius:14px;box-shadow:var(--shadow-lg);border:1px solid var(--border);display:none;z-index:5000}
+.notif-dropdown.show{display:block}
+.notif-item{padding:14px 18px;border-bottom:1px solid var(--border);font-size:13px}
+.notif-item .notif-time{font-size:11px;color:var(--text-muted);margin-top:3px}
 
 /* BACKUP */
 .backup-card{background:var(--bg-card);padding:24px;border-radius:16px;box-shadow:var(--shadow-md);border:1px solid var(--border);margin-bottom:22px}
@@ -377,6 +384,24 @@ tr:hover td{background:rgba(79,70,229,.03)}
 .slip-btn.print{background:linear-gradient(135deg,#10b981,#059669)}
 .slip-btn.pdf{background:linear-gradient(135deg,#ef4444,#dc2626)}
 .slip-btn.close{background:linear-gradient(135deg,#475569,#334155)}
+
+/* FIX: Print Size (Full Page A4) */
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  body { margin: 0; padding: 0; background: #fff; }
+  .slip-box { 
+    max-width: 100% !important; 
+    width: 100% !important; 
+    box-shadow: none !important; 
+    border: none !important; 
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: scale(1) !important;
+  }
+  .slip-header { padding: 40px 30px !important; }
+  .slip-body { padding: 30px !important; }
+  .slip-actions, .close-btn { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -435,13 +460,15 @@ tr:hover td{background:rgba(79,70,229,.03)}
       </div>
       <div class="header-right">
         <input type="text" id="globalSearch" class="global-search" placeholder="🔍 Search students, teachers, staff…" oninput="globalSearchHandler(this.value)">
-        
-        <!-- ONLY SOUND TOGGLE BUTTON -->
-        <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Sound">🔕</button>
-        
+        <button class="icon-btn" id="heartbeatBtn" onclick="toggleHeartbeat()" title="Toggle Heartbeat Sound">❤️ ON</button>
         <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+        <button class="icon-btn" onclick="toggleNotifications()" title="Notifications">🔔<span class="badge" id="notifBadge">0</span></button>
         <button class="logout-btn" onclick="logoutUser()">Logout</button>
       </div>
+    </div>
+
+    <div class="notif-dropdown" id="notifDropdown">
+      <div class="notif-item"><b>Welcome!</b><div class="notif-time">Logged in successfully</div></div>
     </div>
 
     <div class="content-area">
@@ -742,19 +769,22 @@ tr:hover td{background:rgba(79,70,229,.03)}
         <div class="table-container" style="margin-top:28px">
           <div class="history-header-row">
             <h2 style="color:var(--primary);margin:0;font-size:19px">📜 Recent Payments</h2>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <select id="feeHistoryPeriod" style="padding:8px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);color:var(--text-main);font-size:13px;font-weight:600">
-                <option value="all">All Records</option>
-                <option value="daily">Daily (Today)</option>
-                <option value="monthly">Monthly (This Month)</option>
-                <option value="quarterly">Quarterly (Last 3 Months)</option>
-                <option value="yearly">Yearly (This Year)</option>
-              </select>
-              <button class="toggle-history-btn" onclick="exportFeeHistory()" style="background:linear-gradient(135deg,#16a34a,#15803d)">📥 Export Report</button>
+            <div style="display:flex;align-items:center;gap:10px">
               <span class="history-count" id="historyCount">0 of 0</span>
               <button class="toggle-history-btn" id="toggleHistoryBtn" onclick="toggleHistoryView()">👁️ Show All</button>
             </div>
           </div>
+          <!-- New Fees Collection Export Buttons -->
+          <div style="background:var(--bg-main);padding:16px;border-radius:12px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <span style="font-size:13px;font-weight:600;color:var(--primary)">📥 Export Fees Collection Report:</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" onclick="exportFeesCollection('daily')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#4f46e5,#0ea5e9)">📅 Daily</button>
+              <button class="btn" onclick="exportFeesCollection('monthly')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#16a34a,#15803d)">📆 Monthly</button>
+              <button class="btn" onclick="exportFeesCollection('quarterly')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#f59e0b,#d97706)">📊 Quarterly</button>
+              <button class="btn" onclick="exportFeesCollection('yearly')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#dc2626,#b91c1c)">🗓️ Yearly</button>
+            </div>
+          </div>
+
           <div class="table-scroll">
             <table>
               <thead><tr><th>Date</th><th>Student</th><th>Class</th><th>Amount</th><th>Mode</th><th>Action</th></tr></thead>
@@ -1070,29 +1100,17 @@ let currentReportPeriod = 'daily', currentFinanceTab = 'cashbook';
 let barChart, pieChart, lineChart, reportRevenueChart, reportModeChart;
 let currentUserEmail = '';
 let inactivityTimer;
-let autoRefreshTimer = null;
+let heartbeatInterval;
+let isHeartbeatOn = true;
 
 /* ================= SOUND ENGINE ================= */
 let audioCtx = null;
-let soundEnabled = false; // Default sound OFF
-
 function getAudioCtx() {
   if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
   if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
   return audioCtx;
 }
-
-window.toggleSound = function() {
-  soundEnabled = !soundEnabled;
-  const btn = document.getElementById('soundToggleBtn');
-  btn.innerHTML = soundEnabled ? '🔔' : '🔕';
-  btn.style.color = soundEnabled ? 'var(--success)' : 'var(--text-muted)';
-  showToast(soundEnabled ? 'Sound ON' : 'Sound OFF');
-  if (soundEnabled) playClick();
-};
-
 function playNote(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
-  if (!soundEnabled) return;
   const ctx = getAudioCtx(); if (!ctx) return;
   const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
   filter.type = 'lowpass'; filter.frequency.value = 5000;
@@ -1112,17 +1130,44 @@ let lastTypeSound = 0;
 function playType() { const now = Date.now(); if (now - lastTypeSound < 60) return; lastTypeSound = now; playNote(1500 + Math.random() * 300, 0.035, 'sine', 0.025); }
 function playWhoosh() { const ctx = getAudioCtx(); if (!ctx) return; const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 2500; osc.type = 'sine'; osc.frequency.setValueAtTime(300, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.15); osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18); osc.start(); osc.stop(ctx.currentTime + 0.2); }
 function playError() { playNote(330, 0.18, 'sawtooth', 0.08); playNote(247, 0.25, 'sawtooth', 0.08, 0.14); }
-
-// LIGHT REFRESH SOUND (Graph Update)
-function playRefreshSound() {
-  playNote(600, 0.15, 'sine', 0.04);
-  playNote(800, 0.15, 'sine', 0.03, 0.1);
+function playHeartbeat() { 
+  playNote(60, 0.15, 'sine', 0.15, 0); 
+  playNote(50, 0.2, 'sine', 0.12, 0.25); 
+  playNote(60, 0.15, 'sine', 0.1, 0.5); 
 }
-
 function unlockAudio() { const ctx = getAudioCtx(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{}); }
 document.addEventListener('click', unlockAudio, { once: true });
 document.addEventListener('keydown', unlockAudio, { once: true });
 document.addEventListener('touchstart', unlockAudio, { once: true });
+
+/* ================= HEARTBEAT & REFRESH ================= */
+window.toggleHeartbeat = function() {
+  playTap();
+  isHeartbeatOn = !isHeartbeatOn;
+  const btn = document.getElementById('heartbeatBtn');
+  if (isHeartbeatOn) {
+    btn.innerHTML = '❤️ ON';
+    btn.style.color = 'var(--danger)';
+    startHeartbeat();
+  } else {
+    btn.innerHTML = '🤍 OFF';
+    btn.style.color = 'var(--text-muted)';
+    clearInterval(heartbeatInterval);
+  }
+};
+
+function startHeartbeat() {
+  clearInterval(heartbeatInterval);
+  heartbeatInterval = setInterval(() => {
+    if (auth.currentUser && isHeartbeatOn) {
+      playHeartbeat();
+      // Silent data refresh (updates UI if data changed)
+      if (document.getElementById('dashboard').classList.contains('active')) {
+        updateUI();
+      }
+    }
+  }, 7000); // 7 Seconds
+}
 
 /* ================= AVATAR ================= */
 function generateAvatarSVG(name, size = 100) {
@@ -1152,7 +1197,7 @@ function resetInactivityTimer() {
       showToast('Session expired due to inactivity. Logging out...', 'warning');
       setTimeout(() => signOut(auth), 2000);
     }
-  }, 15 * 60 * 1000); // 15 minutes
+  }, 15 * 60 * 1000);
 }
 ['mousemove', 'keydown', 'click', 'scroll'].forEach(evt => document.addEventListener(evt, resetInactivityTimer, true));
 
@@ -1187,7 +1232,7 @@ window.loginUser = function () {
       logActivity('login', `${email} logged in successfully`);
       setTimeout(() => document.getElementById('loadingOverlay').classList.remove('show'), 900);
       resetInactivityTimer();
-      startAutoRefresh(); // START AUTO REFRESH AFTER LOGIN
+      startHeartbeat();
     })
     .catch((error) => {
       document.getElementById('loadingOverlay').classList.remove('show');
@@ -1196,7 +1241,7 @@ window.loginUser = function () {
       errEl.textContent = msgs[error.code] || error.message;
     });
 };
-window.logoutUser = function () { playClick(); logActivity('login', `${currentUserEmail} logged out`); signOut(auth); };
+window.logoutUser = function () { playClick(); logActivity('login', `${currentUserEmail} logged out`); signOut(auth); clearInterval(heartbeatInterval); };
 
 onAuthStateChanged(auth, (user) => {
   const ls = document.getElementById('loginScreen'), ds = document.getElementById('dashboardScreen');
@@ -1206,32 +1251,13 @@ onAuthStateChanged(auth, (user) => {
     document.getElementById('loginPassword').value = '';
     loadData();
     resetInactivityTimer();
-    startAutoRefresh(); // START AUTO REFRESH
+    startHeartbeat();
   } else {
     ls.style.display = 'flex'; ds.style.display = 'none'; ds.classList.remove('show');
     clearTimeout(inactivityTimer);
-    stopAutoRefresh(); // STOP AUTO REFRESH ON LOGOUT
+    clearInterval(heartbeatInterval);
   }
 });
-
-/* ================= AUTO REFRESH LOGIC (EVERY 5 SECONDS) ================= */
-function startAutoRefresh() {
-  stopAutoRefresh(); // Clear existing if any
-  autoRefreshTimer = setInterval(() => {
-    // Only refresh if dashboard is active and user is logged in
-    if (auth.currentUser && document.getElementById('dashboard').classList.contains('active')) {
-      playRefreshSound(); // Play light sound ONLY if sound is enabled
-      updateUI(); // Lightweight re-render & chart data animation
-    }
-  }, 5000); // 5000ms = 5 seconds
-}
-
-function stopAutoRefresh() {
-  if (autoRefreshTimer) {
-    clearInterval(autoRefreshTimer);
-    autoRefreshTimer = null;
-  }
-}
 
 /* ================= DATA ================= */
 function loadData() {
@@ -1508,6 +1534,48 @@ document.getElementById('feesForm').addEventListener('submit', function (e) {
     document.querySelectorAll('.pay-mode-option').forEach((o, i) => o.classList.toggle('selected', i === 0));
   });
 });
+
+/* ================= FEES COLLECTION DIRECT EXPORT ================= */
+window.exportFeesCollection = function(period) {
+  playClick();
+  const now = new Date();
+  let start = 0, end = Date.now(), label = '';
+  
+  if (period === 'daily') {
+    start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0).getTime();
+    end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59).getTime();
+    label = 'Daily (' + now.toLocaleDateString('en-GB') + ')';
+  } else if (period === 'monthly') {
+    start = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+    end = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59).getTime();
+    label = 'Monthly (' + now.toLocaleString('default', { month: 'long' }) + ' ' + now.getFullYear() + ')';
+  } else if (period === 'quarterly') {
+    const q = Math.floor(now.getMonth() / 3);
+    start = new Date(now.getFullYear(), q * 3, 1).getTime();
+    end = new Date(now.getFullYear(), q * 3 + 3, 0, 23, 59, 59).getTime();
+    label = 'Quarterly (Q' + (q + 1) + ' ' + now.getFullYear() + ')';
+  } else {
+    start = new Date(now.getFullYear(), 0, 1).getTime();
+    end = new Date(now.getFullYear(), 11, 31, 23, 59, 59).getTime();
+    label = 'Yearly (' + now.getFullYear() + ')';
+  }
+
+  const filteredPayments = feeHistory.filter(h => {
+    const t = parseDateTime(h.dateTime);
+    return t >= start && t <= end;
+  });
+
+  if (filteredPayments.length === 0) return showToast('No records found for this period', 'error');
+
+  const headers = ['Date & Time', 'Student Name', 'Class', 'Amount (₹)', 'Payment Mode', 'Receipt No'];
+  const rows = filteredPayments.map(h => [h.dateTime, h.studentName, h.studentClass, '₹' + Number(h.amountPaid).toLocaleString(), h.payMode || 'Cash', h.receiptNo || '-']);
+  const filename = 'Fees_Collection_' + period + '_' + new Date().toISOString().slice(0, 10);
+
+  // Generate Excel
+  const html = buildExcelHTML('Fees Collection Report - ' + label, headers, rows, [140, 180, 100, 100, 120, 120]);
+  downloadExcelFile(filename, html);
+  showToast('Fees Report (' + period + ') downloaded successfully!');
+};
 
 /* ================= STUDENT FILTERS ================= */
 window.setStudentFilter = function (filter, btn) {
@@ -1967,19 +2035,39 @@ window.printSlip = function (elementId) {
   playTap();
   const el = document.getElementById(elementId);
   if (!el) return;
-  const w = window.open('', '_blank', 'width=900,height=900');
   
-  // FIX: Make print window full width and remove body padding for perfect fit
-  w.document.write(`<html><head><title>BK International School — Slip</title><style>
+  // Create a hidden iframe to handle printing without affecting main page
+  const iframe = document.createElement('iframe');
+  iframe.style.position = 'fixed';
+  iframe.style.right = '0';
+  iframe.style.bottom = '0';
+  iframe.style.width = '0';
+  iframe.style.height = '0';
+  iframe.style.border = '0';
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentWindow.document;
+  doc.open();
+  doc.write(`<html><head><title>BK International School — Slip</title><style>
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',Arial,sans-serif}
-    @page { size: auto; margin: 10mm; } /* Fix for print margins */
-    body{background:#fff;padding:0;display:flex;justify-content:center;align-items:flex-start;width:100%;}
+    body{background:#fff;padding:20px;display:flex;justify-content:center}
     ${document.querySelector('style').innerHTML}
-    .slip-box{box-shadow:none!important;max-width:100%;width:100%;border:none;} /* Force full width */
     .slip-actions{display:none!important}
     .close-btn{display:none!important}
-  </style></head><body>${el.outerHTML}<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>`);
-  w.document.close();
+    .slip-box{box-shadow:none!important;border:none!important;max-width:100%;width:100%}
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { padding: 0; }
+    }
+  </style></head><body>${el.outerHTML}</body></html>`);
+  doc.close();
+
+  // Wait for images/fonts to load before printing
+  setTimeout(() => {
+    iframe.contentWindow.focus();
+    iframe.contentWindow.print();
+    setTimeout(() => document.body.removeChild(iframe), 1000);
+  }, 500);
 };
 
 window.downloadSlipPDF = function (elementId, filename) {
@@ -1988,24 +2076,13 @@ window.downloadSlipPDF = function (elementId, filename) {
   if (!el) return;
   const clone = el.cloneNode(true);
   clone.querySelector('.slip-actions').remove();
-  
-  // Create a full width wrapper for PDF
   const wrapper = document.createElement('div');
   wrapper.style.background = '#fff';
-  wrapper.style.width = '100%';
-  wrapper.style.maxWidth = '100%';
-  wrapper.style.padding = '0';
+  wrapper.style.padding = '20px';
+  wrapper.style.width = '100%'; // Force full width
   wrapper.appendChild(clone);
-  
-  html2pdf().set({ 
-    margin: 0.2, 
-    filename: filename + '.pdf', 
-    image: { type: 'jpeg', quality: 0.98 }, 
-    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 1000 }, 
-    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } 
-  }).from(wrapper).save();
-  
-  showToast('PDF downloading with full width…');
+  html2pdf().set({ margin: 0.3, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 1000 }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } }).from(wrapper).save();
+  showToast('PDF downloading…');
 };
 
 window.closeSlipModal = function () { playWhoosh(); document.getElementById('slipModal').style.display = 'none'; };
@@ -2020,45 +2097,9 @@ window.printFeeSlip = function (index) {
   w.document.close();
 };
 
-/* ================= HISTORY & FILTERS ================= */
+/* ================= HISTORY ================= */
 function parseDateTime(dt) { try { const [d, t] = dt.split(','); const [dd, mm, yy] = d.trim().split('/').map(Number); return new Date(yy, mm - 1, dd, ...t.trim().split(':').map(Number)).getTime(); } catch { return 0; } }
 window.toggleHistoryView = function () { playTap(); showAllHistory = !showAllHistory; document.getElementById('toggleHistoryBtn').innerHTML = showAllHistory ? '📦 Recent Only' : '👁️ Show All'; updateUI(); };
-
-document.getElementById('feeHistoryPeriod').addEventListener('change', function() {
-  playTap();
-  updateUI();
-});
-
-window.exportFeeHistory = function() {
-  playClick();
-  const period = document.getElementById('feeHistoryPeriod').value;
-  let filtered = [...feeHistory];
-  const now = new Date();
-  
-  if (period === 'daily') {
-    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    filtered = filtered.filter(h => parseDateTime(h.dateTime) >= start);
-  } else if (period === 'monthly') {
-    const start = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-    filtered = filtered.filter(h => parseDateTime(h.dateTime) >= start);
-  } else if (period === 'quarterly') {
-    const start = new Date(now.getFullYear(), now.getMonth() - 3, 1).getTime();
-    filtered = filtered.filter(h => parseDateTime(h.dateTime) >= start);
-  } else if (period === 'yearly') {
-    const start = new Date(now.getFullYear(), 0, 1).getTime();
-    filtered = filtered.filter(h => parseDateTime(h.dateTime) >= start);
-  }
-  
-  if (filtered.length === 0) return showToast('No records found for this period', 'error');
-  
-  const headers = ['Date', 'Student', 'Class', 'Amount (₹)', 'Mode', 'Receipt No'];
-  const rows = filtered.map(h => [h.dateTime, h.studentName, h.studentClass, h.amountPaid, h.payMode, h.receiptNo]);
-  const title = `Fees Collection Report (${period.toUpperCase()})`;
-  const filename = `Fees_${period}_${new Date().toISOString().slice(0,10)}`;
-  const html = buildExcelHTML(title, headers, rows, [140, 160, 90, 110, 90, 120]);
-  downloadExcelFile(filename, html);
-  showToast(`Excel downloaded for ${period} period!`);
-};
 
 window.globalSearchHandler = function (q) {
   if (!q.trim()) return;
@@ -2133,36 +2174,18 @@ function updateUI() {
   if (recent.length === 0) { recentGrid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="emoji">🌟</div><h3>No Recent Admissions</h3></div>'; }
   else { recentGrid.innerHTML = recent.map(s => `<div class="recent-card" onclick="openEditModal('student','${s.firebaseKey}')"><img src="${avatarFor(s.name, s.photo, 60)}" class="recent-img"><div><h4>${escapeHTML(s.name)}</h4><p>ID: ${s.id} | Class: ${s.class}-${s.section || 'A'}</p></div></div>`).join(''); }
 
-  // FEES HISTORY FILTER LOGIC
-  const period = document.getElementById('feeHistoryPeriod') ? document.getElementById('feeHistoryPeriod').value : 'all';
-  const now = new Date();
-  let filteredHistory = [...feeHistory].sort((a, b) => parseDateTime(b.dateTime) - parseDateTime(a.dateTime));
-  
-  if (period === 'daily') {
-    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    filteredHistory = filteredHistory.filter(h => parseDateTime(h.dateTime) >= start);
-  } else if (period === 'monthly') {
-    const start = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-    filteredHistory = filteredHistory.filter(h => parseDateTime(h.dateTime) >= start);
-  } else if (period === 'quarterly') {
-    const start = new Date(now.getFullYear(), now.getMonth() - 3, 1).getTime();
-    filteredHistory = filteredHistory.filter(h => parseDateTime(h.dateTime) >= start);
-  } else if (period === 'yearly') {
-    const start = new Date(now.getFullYear(), 0, 1).getTime();
-    filteredHistory = filteredHistory.filter(h => parseDateTime(h.dateTime) >= start);
-  }
-
-  const shown = showAllHistory ? filteredHistory : filteredHistory.slice(0, 5);
-  document.getElementById('historyCount').textContent = `${shown.length} of ${filteredHistory.length}`;
+  const sorted = [...feeHistory].sort((a, b) => parseDateTime(b.dateTime) - parseDateTime(a.dateTime));
+  const shown = showAllHistory ? sorted : sorted.slice(0, 5);
+  document.getElementById('historyCount').textContent = `${shown.length} of ${feeHistory.length}`;
   const hBody = document.getElementById('feesHistoryBody');
-  if (shown.length === 0) { hBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">💸</div><h3>No Payments Found</h3><p>For selected period</p></div></td></tr>'; }
+  if (shown.length === 0) { hBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">💸</div><h3>No Payments Yet</h3></div></td></tr>'; }
   else { hBody.innerHTML = shown.map(h => { const idx = feeHistory.findIndex(f => f.firebaseKey === h.firebaseKey); const modeEmoji = { Cash: '💵', Online: '🌐', UPI: '📱', Cheque: '🏦' }[h.payMode] || '💵'; return `<tr><td>${h.dateTime}</td><td>${escapeHTML(h.studentName)}</td><td>${escapeHTML(h.studentClass)}</td><td style="color:var(--success);font-weight:700">₹${h.amountPaid}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;background:rgba(79,70,229,.1);color:var(--primary);font-weight:600">${modeEmoji} ${h.payMode || 'Cash'}</span></td><td><button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="printFeeSlip(${idx})">🖨️ Print</button></td></tr>`; }).join(''); }
 
   document.getElementById('notifBadge').textContent = students.length + teachers.length + staffs.length;
   buildCharts(); renderClassOverview(); renderReports(); renderFinance();
 }
 
-/* ================= CHARTS & ANIMATIONS ================= */
+/* ================= CHARTS ================= */
 function buildCharts() {
   const classWise = {};
   students.forEach(s => { if (!classWise[s.class]) classWise[s.class] = { paid: 0, pending: 0 }; classWise[s.class].paid += s.paidFees; classWise[s.class].pending += (s.totalFees - s.paidFees); });
@@ -2173,84 +2196,13 @@ function buildCharts() {
   const textColor = isDark ? '#f1f5f9' : '#1f2937', gridColor = isDark ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.05)';
 
   const barEl = document.getElementById('feesBarChart');
-  if (barEl) { 
-    if (barChart) {
-      // If chart exists, just update data smoothly instead of recreating
-      barChart.data.labels = labels;
-      barChart.data.datasets[0].data = paidData;
-      barChart.data.datasets[1].data = pendingData;
-      barChart.update();
-    } else {
-      barChart = new Chart(barEl, { 
-        type: 'bar', 
-        data: { 
-          labels, 
-          datasets: [
-            { label: 'Collected', data: paidData, backgroundColor: 'rgba(16,185,129,.8)', borderRadius: 6, borderSkipped: false }, 
-            { label: 'Pending', data: pendingData, backgroundColor: 'rgba(239,68,68,.8)', borderRadius: 6, borderSkipped: false }
-          ] 
-        }, 
-        options: { 
-          responsive: true, maintainAspectRatio: false, 
-          plugins: { legend: { labels: { color: textColor, font: { size: 13, weight: 'bold' } } } }, 
-          scales: { x: { ticks: { color: textColor, font: { size: 12, weight: 500 } }, grid: { display: false } }, y: { ticks: { color: textColor, font: { size: 12 } }, grid: { color: gridColor } } },
-          animation: { duration: 1000, easing: 'easeOutQuart' }
-        } 
-      }); 
-    }
-  }
+  if (barEl) { if (barChart) barChart.destroy(); barChart = new Chart(barEl, { type: 'bar', data: { labels, datasets: [{ label: 'Collected', data: paidData, backgroundColor: 'rgba(16,185,129,.8)', borderRadius: 6 }, { label: 'Pending', data: pendingData, backgroundColor: 'rgba(239,68,68,.8)', borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } }); }
 
   const pieEl = document.getElementById('feesPieChart');
-  if (pieEl) { 
-    const totPaid = students.reduce((s, x) => s + x.paidFees, 0); 
-    const totPending = students.reduce((s, x) => s + (x.totalFees - x.paidFees), 0); 
-    
-    if (pieChart) {
-      pieChart.data.datasets[0].data = [totPaid, totPending];
-      pieChart.update();
-    } else {
-      pieChart = new Chart(pieEl, { 
-        type: 'doughnut', 
-        data: { 
-          labels: ['Paid', 'Pending'], 
-          datasets: [{ data: [totPaid, totPending], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0 }] 
-        }, 
-        options: { 
-          responsive: true, maintainAspectRatio: false, 
-          plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 20, font: { size: 13, weight: 'bold' } } } }, 
-          cutout: '70%',
-          animation: { animateScale: true, animateRotate: true, duration: 1000, easing: 'easeOutQuart' }
-        } 
-      }); 
-    }
-  }
+  if (pieEl) { if (pieChart) pieChart.destroy(); const totPaid = students.reduce((s, x) => s + x.paidFees, 0); const totPending = students.reduce((s, x) => s + (x.totalFees - x.paidFees), 0); pieChart = new Chart(pieEl, { type: 'doughnut', data: { labels: ['Paid', 'Pending'], datasets: [{ data: [totPaid, totPending], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 15 } } }, cutout: '65%' } }); }
 
   const lineEl = document.getElementById('feesLineChart');
-  if (lineEl) { 
-    const monthly = {}; 
-    feeHistory.forEach(h => { const parts = h.dateTime.split(',')[0].trim().split('/'); if (parts.length === 3) { const key = parts[1] + '/' + parts[2]; monthly[key] = (monthly[key] || 0) + Number(h.amountPaid); } }); 
-    const mKeys = Object.keys(monthly).sort(); 
-    
-    if (lineChart) {
-      lineChart.data.labels = mKeys;
-      lineChart.data.datasets[0].data = mKeys.map(k => monthly[k]);
-      lineChart.update();
-    } else {
-      lineChart = new Chart(lineEl, { 
-        type: 'line', 
-        data: { 
-          labels: mKeys, 
-          datasets: [{ label: 'Fees Collected (₹)', data: mKeys.map(k => monthly[k]), borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,.15)', fill: true, tension: 0.4, borderWidth: 4, pointRadius: 6, pointBackgroundColor: '#4f46e5', pointBorderColor: '#fff', pointBorderWidth: 2 }] 
-        }, 
-        options: { 
-          responsive: true, maintainAspectRatio: false, 
-          plugins: { legend: { labels: { color: textColor, font: { size: 13, weight: 'bold' } } } }, 
-          scales: { x: { ticks: { color: textColor, font: { size: 12 } }, grid: { display: false } }, y: { ticks: { color: textColor, font: { size: 12 } }, grid: { color: gridColor } } },
-          animation: { duration: 1000, easing: 'easeOutQuart' }
-        } 
-      }); 
-    }
-  }
+  if (lineEl) { if (lineChart) lineChart.destroy(); const monthly = {}; feeHistory.forEach(h => { const parts = h.dateTime.split(',')[0].trim().split('/'); if (parts.length === 3) { const key = parts[1] + '/' + parts[2]; monthly[key] = (monthly[key] || 0) + Number(h.amountPaid); } }); const mKeys = Object.keys(monthly).sort(); lineChart = new Chart(lineEl, { type: 'line', data: { labels: mKeys, datasets: [{ label: 'Fees Collected (₹)', data: mKeys.map(k => monthly[k]), borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,.1)', fill: true, tension: 0.4, borderWidth: 3, pointRadius: 5, pointBackgroundColor: '#4f46e5' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } }); }
 }
 
 /* ================= REPORTS & ANALYTICS ================= */
@@ -2289,7 +2241,7 @@ function renderReports() {
     if (currentReportPeriod === 'daily') { for (let h = 0; h < 24; h++) { labels.push(h + ':00'); data.push(0); } periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); const h = d.getHours(); data[h] = (data[h] || 0) + Number(p.amountPaid); }); }
     else if (currentReportPeriod === 'monthly') { const daysInMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate(); for (let d = 1; d <= daysInMonth; d++) { labels.push('' + d); data.push(0); } periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); data[d.getDate() - 1] = (data[d.getDate() - 1] || 0) + Number(p.amountPaid); }); }
     else { const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; for (let m = 0; m < 12; m++) { labels.push(monthNames[m]); data.push(0); } periodPayments.forEach(p => { const d = new Date(parseDateTime(p.dateTime)); data[d.getMonth()] = (data[d.getMonth()] || 0) + Number(p.amountPaid); }); }
-    reportRevenueChart = new Chart(revEl, { type: 'line', data: { labels, datasets: [{ label: 'Revenue (₹)', data, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,.15)', fill: true, tension: 0.4, borderWidth: 3, pointRadius: 3, pointBackgroundColor: '#10b981' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } }, animation: { duration: 1000 } } });
+    reportRevenueChart = new Chart(revEl, { type: 'line', data: { labels, datasets: [{ label: 'Revenue (₹)', data, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,.15)', fill: true, tension: 0.4, borderWidth: 3, pointRadius: 3, pointBackgroundColor: '#10b981' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } });
   }
 
   const modeEl = document.getElementById('reportModeChart');
@@ -2297,7 +2249,7 @@ function renderReports() {
     if (reportModeChart) reportModeChart.destroy();
     const modeData = { Cash: 0, Online: 0, UPI: 0, Cheque: 0 };
     periodPayments.forEach(p => { modeData[p.payMode || 'Cash'] = (modeData[p.payMode || 'Cash'] || 0) + Number(p.amountPaid); });
-    reportModeChart = new Chart(modeEl, { type: 'doughnut', data: { labels: Object.keys(modeData), datasets: [{ data: Object.values(modeData), backgroundColor: ['#10b981', '#0ea5e9', '#f59e0b', '#8b5cf6'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 12 } } }, cutout: '60%', animation: { duration: 1000 } } });
+    reportModeChart = new Chart(modeEl, { type: 'doughnut', data: { labels: Object.keys(modeData), datasets: [{ data: Object.values(modeData), backgroundColor: ['#10b981', '#0ea5e9', '#f59e0b', '#8b5cf6'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 12 } } }, cutout: '60%' } });
   }
 
   const classOrder = ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
@@ -2622,6 +2574,7 @@ document.addEventListener('click', function(e) {
   if (target.id === 'feeSubmitBtn') return;
   if (target.type === 'submit') return;
   if (target.classList.contains('slip-btn')) return;
+  if (target.id === 'heartbeatBtn') return;
   if (target.classList.contains('btn') || target.classList.contains('icon-btn') || target.classList.contains('logout-btn') || target.tagName === 'BUTTON') playClick();
 });
 
