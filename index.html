@@ -188,7 +188,7 @@ tr:hover td{background:rgba(79,70,229,.03)}
 .export-panel{display:none;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:30px;margin-top:10px;box-shadow:var(--shadow-md)}
 .export-panel-header{padding-bottom:20px;border-bottom:2px dashed var(--border);margin-bottom:24px}
 .export-panel-header h3{color:var(--primary);font-size:19px}
-.filter-row{display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:end;margin-bottom:24px;background:var(--bg-main);padding:20px;border-radius:12px}
+.filter-row{display:grid;grid-template-columns:1fr 1fr 2fr;gap:20px;align-items:end;margin-bottom:24px;background:var(--bg-main);padding:20px;border-radius:12px}
 .format-buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .format-btn{padding:16px 10px;border:none;border-radius:12px;cursor:pointer;font-weight:600;font-size:12px;color:#fff;transition:.3s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
 .format-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.25);filter:brightness(1.1)}
@@ -422,6 +422,8 @@ tr:hover td{background:rgba(79,70,229,.03)}
       <button class="nav-btn" onclick="showSection('studentMgmt',this)">🎓 Student Management</button>
       <button class="nav-btn" onclick="showSection('teacherForm',this)">👨‍🏫 Add Teacher</button>
       <button class="nav-btn" onclick="showSection('teacherList',this)">💼 Teacher Directory</button>
+      <button class="nav-btn" onclick="showSection('staffForm',this)">👷 Add Staff/Emp</button>
+      <button class="nav-btn" onclick="showSection('staffList',this)">👥 Staff Directory</button>
       <button class="nav-btn" onclick="showSection('fees',this)">💰 Fees Collection</button>
       <button class="nav-btn" onclick="showSection('reports',this)">📈 Reports & Analytics</button>
       <button class="nav-btn" onclick="showSection('finance',this)">💵 Accounts & Finance</button>
@@ -439,7 +441,7 @@ tr:hover td{background:rgba(79,70,229,.03)}
         <h1 id="pageTitle">Dashboard Overview</h1>
       </div>
       <div class="header-right">
-        <input type="text" id="globalSearch" class="global-search" placeholder="🔍 Search students or teachers…" oninput="globalSearchHandler(this.value)">
+        <input type="text" id="globalSearch" class="global-search" placeholder="🔍 Search students, teachers, staff…" oninput="globalSearchHandler(this.value)">
         <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
         <button class="icon-btn" onclick="toggleNotifications()" title="Notifications">🔔<span class="badge" id="notifBadge">0</span></button>
         <button class="logout-btn" onclick="logoutUser()">Logout</button>
@@ -642,6 +644,61 @@ tr:hover td{background:rgba(79,70,229,.03)}
             <table>
               <thead><tr><th>ID & Photo</th><th>Name & Mobile</th><th>Qualification</th><th>Salary</th><th>Status</th><th>Action</th></tr></thead>
               <tbody id="teacherTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAFF FORM -->
+      <div id="staffForm" class="section">
+        <div class="form-container">
+          <h2>👷 Add New Staff / Employee</h2>
+          <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px">Add Homeguard, Clerk, Peon, Driver, Security, etc.</p>
+          <form id="staffFormDetails">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+              <div class="form-group"><label>Full Name *</label><input type="text" id="empName" required></div>
+              <div class="form-group"><label>Role / Department *</label>
+                <select id="empRole" required>
+                  <option value="Homeguard">Homeguard</option>
+                  <option value="Clerk">Clerk</option>
+                  <option value="Peon">Peon</option>
+                  <option value="Driver">Driver</option>
+                  <option value="Security Guard">Security Guard</option>
+                  <option value="Cleaner">Cleaner</option>
+                  <option value="Accountant">Accountant</option>
+                  <option value="Librarian">Librarian</option>
+                  <option value="Lab Assistant">Lab Assistant</option>
+                  <option value="Receptionist">Receptionist</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Mobile *</label><input type="tel" id="empMobile" pattern="[0-9]{10}" maxlength="10" required></div>
+              <div class="form-group"><label>Aadhar No</label><input type="text" id="empAadhar"></div>
+              <div class="form-group"><label>Joining Date *</label><input type="date" id="empJoinDate" required></div>
+              <div class="form-group"><label>Monthly Salary (₹) *</label><input type="number" id="empSalary" required min="0"></div>
+              <div class="form-group"><label>Bank A/C</label><input type="text" id="empBank"></div>
+              <div class="form-group"><label>IFSC</label><input type="text" id="empIfsc"></div>
+              <div class="form-group"><label>Address</label><input type="text" id="empAddress"></div>
+            </div>
+            <h3 style="margin:22px 0 16px;color:var(--primary);font-size:15px">📁 Documents</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;background:var(--bg-main);padding:20px;border-radius:12px;margin-bottom:22px">
+              <div class="form-group"><label>Photo</label><input type="file" id="empPhoto" accept="image/*"></div>
+              <div class="form-group"><label>Aadhar Copy</label><input type="file" id="empAadharDoc"></div>
+              <div class="form-group"><label>Police Verification</label><input type="file" id="empPoliceDoc"></div>
+            </div>
+            <button type="submit" class="btn btn-success" style="width:100%;padding:15px;font-size:15px">✅ Save Staff & Generate Joining Letter</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- STAFF LIST -->
+      <div id="staffList" class="section">
+        <div class="table-container">
+          <h2 style="margin-bottom:16px;color:var(--primary);font-size:19px">👥 All Staff & Employees</h2>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>ID & Photo</th><th>Name & Mobile</th><th>Role/Dept</th><th>Salary</th><th>Payment Status</th><th>Action</th></tr></thead>
+              <tbody id="staffTableBody"></tbody>
             </table>
           </div>
         </div>
@@ -863,7 +920,7 @@ tr:hover td{background:rgba(79,70,229,.03)}
               <div class="export-icon">👨‍🎓</div><h3>Student List</h3><p>Complete directory by class</p>
             </div>
             <div class="export-card" id="card-fees" onclick="openExportPanel('fees')">
-              <div class="export-icon">💰</div><h3>Fees Report</h3><p>Paid & pending status</p>
+              <div class="export-icon">💰</div><h3>Class & Period-wise Fees Report</h3><p>Monthly, Quarterly, Yearly</p>
             </div>
             <div class="export-card" id="card-teacherList" onclick="openExportPanel('teacherList')">
               <div class="export-icon">👨‍🏫</div><h3>Teacher List</h3><p>All teacher records</p>
@@ -874,8 +931,19 @@ tr:hover td{background:rgba(79,70,229,.03)}
           </div>
           <div id="exportPanel" class="export-panel">
             <div class="export-panel-header"><h3 id="exportPanelTitle">Select Report</h3></div>
-            <div class="filter-row">
-              <div class="form-group" style="margin-bottom:0"><label>Filter / Class</label><select id="exportFilterSelect"></select></div>
+            <div class="filter-row" id="exportFilterRow">
+              <div class="form-group" style="margin-bottom:0" id="exportClassGroup">
+                <label>Class Filter</label>
+                <select id="exportFilterSelect"></select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;display:none" id="exportPeriodGroup">
+                <label>Period</label>
+                <select id="exportPeriodSelect">
+                  <option value="Monthly">Monthly</option>
+                  <option value="Quarterly">Quarterly</option>
+                  <option value="Yearly">Yearly</option>
+                </select>
+              </div>
               <div style="font-size:13px;color:var(--text-muted)">💡 Choose filter then click format below.</div>
             </div>
             <div style="font-size:13px;font-weight:600;margin-bottom:14px">📥 Choose Download Format:</div>
@@ -994,7 +1062,7 @@ const db = getDatabase(app);
 const CLOUD_NAME = "dayyryb6n";
 const UPLOAD_PRESET = "hr2t0l4v";
 
-let students = [], teachers = [], feeHistory = [], auditLogs = [], expenses = [], bankEntries = [];
+let students = [], teachers = [], staffs = [], feeHistory = [], auditLogs = [], expenses = [], bankEntries = [];
 let currentExportType = '', showAllHistory = false;
 let currentStudentFilter = 'all', currentAuditFilter = 'all';
 let currentReportPeriod = 'daily', currentFinanceTab = 'cashbook';
@@ -1135,6 +1203,12 @@ function loadData() {
     updateUI();
   }, (err) => { showToast('Teachers: ' + err.message, 'error'); });
 
+  onValue(ref(db, 'staffs'), (snap) => {
+    staffs = [];
+    if (snap.exists()) snap.forEach(ch => { const d = ch.val(); staffs.push({ firebaseKey: ch.key, ...d, id: String(d.id || ''), name: d.name || 'Unknown', role: d.role || 'Other', mobile: d.mobile || '', salary: Number(d.salary) || 0, status: d.status || 'Pending', photo: d.photo || null, docs: d.docs || {} }); });
+    updateUI();
+  }, (err) => { showToast('Staffs: ' + err.message, 'error'); });
+
   onValue(ref(db, 'feesHistory'), (snap) => {
     feeHistory = [];
     if (snap.exists()) snap.forEach(ch => { feeHistory.push({ firebaseKey: ch.key, ...ch.val() }); });
@@ -1180,14 +1254,13 @@ async function uploadToCloudinary(file) {
 function getNextId(arr) { let max = 0; arr.forEach(x => { const n = parseInt(x.id); if (!isNaN(n) && n > max) max = n; }); return String(max + 1); }
 function getFeeStatus(s) { if (s.paidFees >= s.totalFees) return 'paid'; if (s.paidFees > 0) return 'partial'; return 'unpaid'; }
 
-/* ================= IMPROVED EXCEL EXPORT (CENTER TITLE FIX) ================= */
+/* ================= IMPROVED EXCEL EXPORT ================= */
 function buildExcelHTML(title, headers, rows, colWidths) {
   const totalWidth = colWidths ? colWidths.reduce((a,b)=>a+b,0) : (headers.length * 120);
   const colgroup = colWidths ? `<colgroup>${colWidths.map(w => `<col style="width:${w}px">`).join('')}</colgroup>` : '';
   let headerRow = headers.map(h => `<th style="background:#4f46e5;color:#fff;padding:10px 12px;border:1px solid #fff;text-align:left;font-weight:700;font-size:12px;">${h}</th>`).join('');
   let bodyRows = rows.map(r => `<tr>${r.map(c => `<td style="padding:8px 12px;border:1px solid #d1d5db;color:#1f2937;font-size:11px;">${c === null || c === undefined ? '' : c}</td>`).join('')}</tr>`).join('');
   
-  // Center Title Fix using Table and td colspan
   return `<!DOCTYPE html>
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
@@ -1305,6 +1378,34 @@ document.getElementById('teacherFormDetails').addEventListener('submit', async f
     this.reset();
     showSection('teacherList', document.querySelectorAll('.nav-btn')[5]);
     setTimeout(() => showTeacherJoiningSlip(teacher), 600);
+  });
+});
+
+document.getElementById('staffFormDetails').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  showToast('Uploading…');
+  const [photo, aadhar, police] = await Promise.all([
+    uploadToCloudinary(document.getElementById('empPhoto').files[0]),
+    uploadToCloudinary(document.getElementById('empAadharDoc').files[0]),
+    uploadToCloudinary(document.getElementById('empPoliceDoc').files[0])
+  ]);
+  const staff = {
+    id: getNextId(staffs), name: document.getElementById('empName').value.trim(),
+    role: document.getElementById('empRole').value,
+    mobile: document.getElementById('empMobile').value.trim(),
+    joiningDate: document.getElementById('empJoinDate').value, salary: Number(document.getElementById('empSalary').value),
+    aadharNo: document.getElementById('empAadhar').value.trim(),
+    bank: document.getElementById('empBank').value.trim(), ifsc: document.getElementById('empIfsc').value.trim(),
+    address: document.getElementById('empAddress').value.trim(), status: 'Pending',
+    photo, docs: { aadhar, police }, createdAt: Date.now()
+  };
+  set(push(ref(db, 'staffs')), staff).then(() => {
+    playSuccess();
+    logActivity('teacher', `New staff added: ${staff.name} (${staff.role})`);
+    showToast('Staff Added!');
+    this.reset();
+    showSection('staffList', document.querySelectorAll('.nav-btn')[7]);
+    setTimeout(() => showStaffJoiningSlip(staff), 600);
   });
 });
 
@@ -1515,7 +1616,7 @@ window.openEditModal = function (type, key) {
           <button class="btn btn-success" style="flex:1" onclick="showTeacherJoiningSlipByKey('${t.firebaseKey}')">🖨️ Joining Slip</button>
           <button class="btn" style="flex:1" onclick="toggleEditMode('teacher')">✏️ Edit</button>
         </div>
-        <button class="btn btn-warning" style="width:100%;margin-top:8px" onclick="toggleSalaryStatus('${t.firebaseKey}','${t.status}')">💰 Mark Salary ${t.status==='Paid'?'Pending':'Paid'}</button>
+        <button class="btn btn-warning" style="width:100%;margin-top:8px" onclick="toggleSalaryStatus('${t.firebaseKey}','${t.status}','teacher')">💰 Mark Salary ${t.status==='Paid'?'Pending':'Paid'}</button>
       </div>
       <div id="teacherEditMode" style="display:none">
         <h3 style="color:var(--primary);margin-bottom:14px">Edit Teacher</h3>
@@ -1540,6 +1641,52 @@ window.openEditModal = function (type, key) {
         </div>
         <div style="display:flex;gap:12px;margin-top:20px"><button class="btn btn-success" style="flex:1" onclick="saveTeacherEdit('${t.firebaseKey}')">💾 Save & Upload</button><button class="btn btn-danger" style="flex:1" onclick="toggleEditMode('teacher',false)">Cancel</button></div>
       </div>`;
+  } else if (type === 'staff') {
+    const t = staffs.find(x => x.firebaseKey === key);
+    if (!t) return;
+    const photo = avatarFor(t.name, t.photo, 100);
+    body.innerHTML = `
+      <div class="biodata-header"><img src="${photo}" class="biodata-img" onerror="this.src='${generateAvatarSVG(t.name, 100)}'"><div class="biodata-info"><h2>${escapeHTML(t.name)}</h2><p>ID: <b>${t.id}</b> | Role: <b>${escapeHTML(t.role)}</b></p></div></div>
+      <div id="teacherViewMode">
+        <div class="biodata-grid">
+          <div class="biodata-item"><strong>Mobile</strong><span>${escapeHTML(t.mobile) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Joining</strong><span>${escapeHTML(t.joiningDate) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Salary</strong><span>₹${t.salary}</span></div>
+          <div class="biodata-item"><strong>Status</strong><span>${escapeHTML(t.status)}</span></div>
+          <div class="biodata-item"><strong>Aadhar</strong><span>${escapeHTML(t.aadharNo) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Bank/IFSC</strong><span>${escapeHTML(t.bank) || 'N/A'} / ${escapeHTML(t.ifsc) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Address</strong><span>${escapeHTML(t.address) || 'N/A'}</span></div>
+        </div>
+        <div class="docs-row">${t.docs.aadhar ? `<button class="btn btn-warning" onclick="window.open('${t.docs.aadhar}','_blank')">Aadhar</button>` : ''}${t.docs.police ? `<button class="btn btn-warning" onclick="window.open('${t.docs.police}','_blank')">Police Verification</button>` : ''}</div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn btn-success" style="flex:1" onclick="showStaffJoiningSlipByKey('${t.firebaseKey}')">🖨️ Joining Letter</button>
+          <button class="btn" style="flex:1" onclick="toggleEditMode('teacher')">✏️ Edit</button>
+        </div>
+        <button class="btn btn-warning" style="width:100%;margin-top:8px" onclick="toggleSalaryStatus('${t.firebaseKey}','${t.status}','staff')">💰 Mark Salary ${t.status==='Paid'?'Pending':'Paid'}</button>
+      </div>
+      <div id="teacherEditMode" style="display:none">
+        <h3 style="color:var(--primary);margin-bottom:14px">Edit Staff</h3>
+        <div class="edit-form-grid">
+          <div class="form-group"><label>Name</label><input type="text" id="edit_tName" value="${escapeHTML(t.name)}"></div>
+          <div class="form-group"><label>Role</label>
+            <select id="edit_tRole" style="width:100%;padding:13px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg-main);color:var(--text-main);font-size:14px">
+              ${["Homeguard","Clerk","Peon","Driver","Security Guard","Cleaner","Accountant","Librarian","Lab Assistant","Receptionist","Other"].map(r => `<option value="${r}" ${t.role===r?'selected':''}>${r}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group"><label>Mobile</label><input type="text" id="edit_tMobile" value="${escapeHTML(t.mobile)}"></div>
+          <div class="form-group"><label>Joining Date</label><input type="date" id="edit_tJoinDate" value="${escapeHTML(t.joiningDate)}"></div>
+          <div class="form-group"><label>Salary</label><input type="number" id="edit_tSalary" value="${t.salary}"></div>
+          <div class="form-group"><label>Aadhar</label><input type="text" id="edit_tAadhar" value="${escapeHTML(t.aadharNo)}"></div>
+          <div class="form-group"><label>Bank</label><input type="text" id="edit_tBank" value="${escapeHTML(t.bank)}"></div>
+          <div class="form-group"><label>IFSC</label><input type="text" id="edit_tIfsc" value="${escapeHTML(t.ifsc)}"></div>
+          <div class="form-group"><label>Address</label><input type="text" id="edit_tAddress" value="${escapeHTML(t.address)}"></div>
+          <h4>📁 Update Files</h4>
+          <div class="form-group"><label>New Photo</label><input type="file" id="edit_tPhoto" accept="image/*"></div>
+          <div class="form-group"><label>New Aadhar</label><input type="file" id="edit_tAadharDoc"></div>
+          <div class="form-group"><label>New Police Doc</label><input type="file" id="edit_tResume"></div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:20px"><button class="btn btn-success" style="flex:1" onclick="saveStaffEdit('${t.firebaseKey}')">💾 Save & Upload</button><button class="btn btn-danger" style="flex:1" onclick="toggleEditMode('teacher',false)">Cancel</button></div>
+      </div>`;
   }
   document.getElementById('editModal').style.display = 'block';
 };
@@ -1548,7 +1695,7 @@ window.toggleEditMode = function (type, show = true) { playTap(); if (type === '
 window.closeModal = function () { playWhoosh(); document.getElementById('editModal').style.display = 'none'; };
 
 window.goToPayment = function (firebaseKey) {
-  playTap(); closeModal(); showSection('fees', document.querySelectorAll('.nav-btn')[6]);
+  playTap(); closeModal(); showSection('fees', document.querySelectorAll('.nav-btn')[8]);
   setTimeout(() => { const s = students.find(x => x.firebaseKey === firebaseKey); if (!s) return; const input = document.getElementById('feeStudentIdInput'); input.value = s.id; input.dispatchEvent(new Event('input')); const amtInput = document.getElementById('feeAmount'); amtInput.value = s.totalFees - s.paidFees; amtInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); amtInput.focus(); }, 200);
 };
 
@@ -1572,7 +1719,25 @@ window.saveTeacherEdit = async function (key) {
   try { await update(ref(db, 'teachers/' + key), upd); const idx = teachers.findIndex(x => x.firebaseKey === key); if (idx !== -1) teachers[idx] = { ...teachers[idx], ...upd, salary: Number(upd.salary) }; updateUI(); playSuccess(); logActivity('edit', `Teacher updated: ${upd.name}`); showToast('✅ Teacher updated successfully!'); closeModal(); } catch (err) { console.error(err); playError(); showToast('Update failed: ' + err.message, 'error'); }
 };
 
-window.toggleSalaryStatus = function (key, current) { playTap(); const next = current === 'Paid' ? 'Pending' : 'Paid'; update(ref(db, 'teachers/' + key), { status: next }).then(() => { const idx = teachers.findIndex(x => x.firebaseKey === key); if (idx !== -1) teachers[idx].status = next; updateUI(); playSuccess(); logActivity('edit', `Salary status changed to ${next}`); showToast('Salary marked ' + next); closeModal(); }); };
+window.saveStaffEdit = async function (key) {
+  showToast('Saving & Uploading…');
+  const t = staffs.find(x => x.firebaseKey === key); if (!t) { showToast('Staff not found', 'error'); return; }
+  const [photo, aadhar, resume] = await Promise.all([uploadToCloudinary(document.getElementById('edit_tPhoto').files[0]), uploadToCloudinary(document.getElementById('edit_tAadharDoc').files[0]), uploadToCloudinary(document.getElementById('edit_tResume').files[0])]);
+  const upd = { name: document.getElementById('edit_tName').value.trim(), role: document.getElementById('edit_tRole').value, mobile: document.getElementById('edit_tMobile').value.trim(), joiningDate: document.getElementById('edit_tJoinDate').value, salary: Number(document.getElementById('edit_tSalary').value) || 0, aadharNo: document.getElementById('edit_tAadhar').value.trim(), bank: document.getElementById('edit_tBank').value.trim(), ifsc: document.getElementById('edit_tIfsc').value.trim(), address: document.getElementById('edit_tAddress').value.trim() };
+  if (photo) upd.photo = photo;
+  if (aadhar || resume) upd.docs = { aadhar: aadhar || (t.docs && t.docs.aadhar) || null, police: resume || (t.docs && t.docs.police) || null };
+  try { await update(ref(db, 'staffs/' + key), upd); const idx = staffs.findIndex(x => x.firebaseKey === key); if (idx !== -1) staffs[idx] = { ...staffs[idx], ...upd, salary: Number(upd.salary) }; updateUI(); playSuccess(); logActivity('edit', `Staff updated: ${upd.name}`); showToast('✅ Staff updated successfully!'); closeModal(); } catch (err) { console.error(err); playError(); showToast('Update failed: ' + err.message, 'error'); }
+};
+
+window.toggleSalaryStatus = function (key, current, type = 'teacher') {
+  playTap(); const next = current === 'Paid' ? 'Pending' : 'Paid';
+  const collection = type === 'teacher' ? 'teachers' : 'staffs';
+  update(ref(db, collection + '/' + key), { status: next }).then(() => {
+    const arr = type === 'teacher' ? teachers : staffs;
+    const idx = arr.findIndex(x => x.firebaseKey === key); if (idx !== -1) arr[idx].status = next;
+    updateUI(); playSuccess(); logActivity('edit', `Salary status changed to ${next}`); showToast('Salary marked ' + next); closeModal();
+  });
+};
 
 /* ================= ADMISSION SLIP ================= */
 window.showAdmissionSlipByKey = function (key) {
@@ -1694,6 +1859,66 @@ window.showTeacherJoiningSlip = function (teacher) {
   document.getElementById('slipModal').style.display = 'block';
 };
 
+/* ================= STAFF JOINING SLIP ================= */
+window.showStaffJoiningSlipByKey = function (key) {
+  const t = staffs.find(x => x.firebaseKey === key);
+  if (t) showStaffJoiningSlip(t);
+};
+
+window.showStaffJoiningSlip = function (staff) {
+  playSuccess();
+  const photo = avatarFor(staff.name, staff.photo, 100);
+  const joiningNo = 'EMP-' + String(staff.id).padStart(4, '0');
+  const joinDate = staff.joiningDate ? new Date(staff.joiningDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const slipHTML = `
+    <div class="slip-box" id="teacherSlipContent">
+      <div class="slip-header" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">
+        <span class="slip-type-badge">Joining Confirmed</span>
+        <h1>🏫 BK INTERNATIONAL SCHOOL</h1>
+        <p>Official Staff Joining Letter</p>
+      </div>
+      <div class="slip-body">
+        <div class="slip-watermark" style="color:rgba(139,92,246,.06)">CONFIRMED</div>
+        <div class="slip-photo-row">
+          <img src="${photo}" class="slip-photo" style="border-color:#8b5cf6" onerror="this.src='${generateAvatarSVG(staff.name, 100)}'">
+          <div class="slip-photo-name">
+            <h3 style="color:#8b5cf6">${escapeHTML(staff.name)}</h3>
+            <p>Employee No: <b style="color:#8b5cf6">${joiningNo}</b></p>
+          </div>
+        </div>
+        <div class="slip-info-grid">
+          <div class="slip-info-item"><strong>Employee ID</strong><span>${staff.id}</span></div>
+          <div class="slip-info-item"><strong>Role / Dept</strong><span>${escapeHTML(staff.role) || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Joining Date</strong><span>${joinDate}</span></div>
+          <div class="slip-info-item"><strong>Mobile</strong><span>${escapeHTML(staff.mobile) || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Bank A/C</strong><span>${escapeHTML(staff.bank) || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Address</strong><span>${escapeHTML(staff.address) || 'N/A'}</span></div>
+        </div>
+        <div class="slip-fees-box" style="background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(236,72,153,.08));border-color:rgba(139,92,246,.2)">
+          <h4 style="color:#8b5cf6">💼 Employment Details</h4>
+          <div class="slip-fees-grid">
+            <div class="slip-fee-item"><div class="sf-label">Monthly Salary</div><div class="sf-val" style="color:#8b5cf6">₹${Number(staff.salary).toLocaleString()}</div></div>
+            <div class="slip-fee-item paid"><div class="sf-label">Annual CTC</div><div class="sf-val">₹${(Number(staff.salary) * 12).toLocaleString()}</div></div>
+            <div class="slip-fee-item"><div class="sf-label">Status</div><div class="sf-val" style="color:#f59e0b;font-size:13px">${escapeHTML(staff.status) || 'Active'}</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slip-footer">
+        <div class="slip-sign"><div class="sign-line">Staff Signature</div></div>
+        <div class="slip-stamp" style="color:#8b5cf6;border-color:#8b5cf6">✓ JOINED</div>
+        <div class="slip-sign"><div class="sign-line">Principal</div></div>
+      </div>
+      <div class="slip-issued">Issued on <b>${new Date().toLocaleString('en-GB')}</b> • Computer-generated document</div>
+      <div class="slip-actions">
+        <button class="slip-btn print" onclick="printSlip('teacherSlipContent')">🖨️ Print Letter</button>
+        <button class="slip-btn pdf" onclick="downloadSlipPDF('teacherSlipContent', 'Joining_${staff.name.replace(/\s+/g,'_')}')">📥 Download PDF</button>
+        <button class="slip-btn close" onclick="closeSlipModal()">✕ Close</button>
+      </div>
+    </div>`;
+  document.getElementById('slipModalBody').innerHTML = slipHTML;
+  document.getElementById('slipModal').style.display = 'block';
+};
+
 window.printSlip = function (elementId) {
   playTap();
   const el = document.getElementById(elementId);
@@ -1744,8 +1969,10 @@ window.globalSearchHandler = function (q) {
   if (!q.trim()) return;
   const sMatch = students.find(s => s.name.toLowerCase().includes(q.toLowerCase()) || s.id === q);
   const tMatch = teachers.find(t => t.name.toLowerCase().includes(q.toLowerCase()) || t.id === q);
+  const eMatch = staffs.find(e => e.name.toLowerCase().includes(q.toLowerCase()) || e.id === q);
   if (sMatch) { showSection('studentList', document.querySelectorAll('.nav-btn')[2]); openEditModal('student', sMatch.firebaseKey); }
   else if (tMatch) { showSection('teacherList', document.querySelectorAll('.nav-btn')[5]); openEditModal('teacher', tMatch.firebaseKey); }
+  else if (eMatch) { showSection('staffList', document.querySelectorAll('.nav-btn')[7]); openEditModal('staff', eMatch.firebaseKey); }
 };
 
 window.toggleTheme = function () { playTap(); const cur = document.documentElement.getAttribute('data-theme'); const next = cur === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next); localStorage.setItem('bk_theme', next); buildCharts(); };
@@ -1756,7 +1983,7 @@ window.toggleNotifications = function () { playClick(); document.getElementById(
 
 window.exportBackup = function () {
   playClick();
-  const data = { students, teachers, feeHistory, auditLogs, expenses, bankEntries, exportedAt: new Date().toISOString() };
+  const data = { students, teachers, staffs, feeHistory, auditLogs, expenses, bankEntries, exportedAt: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = 'BK_Backup_' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); URL.revokeObjectURL(url);
@@ -1771,6 +1998,7 @@ window.restoreBackup = function (e) {
       const data = JSON.parse(ev.target.result);
       if (data.students) data.students.forEach(s => { delete s.firebaseKey; set(push(ref(db, 'students')), s); });
       if (data.teachers) data.teachers.forEach(t => { delete t.firebaseKey; set(push(ref(db, 'teachers')), t); });
+      if (data.staffs) data.staffs.forEach(t => { delete t.firebaseKey; set(push(ref(db, 'staffs')), t); });
       if (data.feeHistory) data.feeHistory.forEach(f => { delete f.firebaseKey; push(ref(db, 'feesHistory'), f); });
       if (data.expenses) data.expenses.forEach(f => { delete f.firebaseKey; push(ref(db, 'expenses'), f); });
       playSuccess(); logActivity('backup', 'Backup restored'); showToast('Backup restored!');
@@ -1801,6 +2029,10 @@ function updateUI() {
   if (teachers.length === 0) { tBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">📭</div><h3>No Teachers Yet</h3><p>Click "Add Teacher"</p></div></td></tr>'; }
   else { tBody.innerHTML = teachers.map(t => `<tr><td><div class="table-profile"><img src="${avatarFor(t.name, t.photo, 45)}" class="table-img"><b>ID: ${t.id}</b></div></td><td>${escapeHTML(t.name)}<br><small style="color:var(--text-muted)">${escapeHTML(t.mobile)}</small></td><td>${escapeHTML(t.qualification)}</td><td>₹${t.salary}</td><td><span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;background:${t.status === 'Paid' ? 'rgba(16,185,129,.15)' : 'rgba(245,158,11,.15)'};color:${t.status === 'Paid' ? 'var(--success)' : 'var(--warning)'}">${t.status}</span></td><td><button class="btn btn-warning" style="padding:6px 12px;font-size:12px" onclick="openEditModal('teacher','${t.firebaseKey}')">🔍 View</button></td></tr>`).join(''); }
 
+  const sBody = document.getElementById('staffTableBody');
+  if (staffs.length === 0) { sBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">📭</div><h3>No Staffs Yet</h3><p>Click "Add Staff/Emp"</p></div></td></tr>'; }
+  else { sBody.innerHTML = staffs.map(t => `<tr><td><div class="table-profile"><img src="${avatarFor(t.name, t.photo, 45)}" class="table-img"><b>ID: ${t.id}</b></div></td><td>${escapeHTML(t.name)}<br><small style="color:var(--text-muted)">${escapeHTML(t.mobile)}</small></td><td>${escapeHTML(t.role)}</td><td>₹${t.salary}</td><td><span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;background:${t.status === 'Paid' ? 'rgba(16,185,129,.15)' : 'rgba(245,158,11,.15)'};color:${t.status === 'Paid' ? 'var(--success)' : 'var(--warning)'}">${t.status}</span></td><td><button class="btn btn-warning" style="padding:6px 12px;font-size:12px" onclick="openEditModal('staff','${t.firebaseKey}')">🔍 View</button></td></tr>`).join(''); }
+
   const recent = students.slice(-4).reverse();
   const recentGrid = document.getElementById('recentAdmissionsGrid');
   if (recent.length === 0) { recentGrid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="emoji">🌟</div><h3>No Recent Admissions</h3></div>'; }
@@ -1813,7 +2045,7 @@ function updateUI() {
   if (shown.length === 0) { hBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">💸</div><h3>No Payments Yet</h3></div></td></tr>'; }
   else { hBody.innerHTML = shown.map(h => { const idx = feeHistory.findIndex(f => f.firebaseKey === h.firebaseKey); const modeEmoji = { Cash: '💵', Online: '🌐', UPI: '📱', Cheque: '🏦' }[h.payMode] || '💵'; return `<tr><td>${h.dateTime}</td><td>${escapeHTML(h.studentName)}</td><td>${escapeHTML(h.studentClass)}</td><td style="color:var(--success);font-weight:700">₹${h.amountPaid}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;background:rgba(79,70,229,.1);color:var(--primary);font-weight:600">${modeEmoji} ${h.payMode || 'Cash'}</span></td><td><button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="printFeeSlip(${idx})">🖨️ Print</button></td></tr>`; }).join(''); }
 
-  document.getElementById('notifBadge').textContent = students.length + teachers.length;
+  document.getElementById('notifBadge').textContent = students.length + teachers.length + staffs.length;
   buildCharts(); renderClassOverview(); renderReports(); renderFinance();
 }
 
@@ -1976,7 +2208,7 @@ function renderBankTable() {
   body.innerHTML = sorted.map(b => { const diff = Number(b.bankAmount) - Number(b.bookAmount); const diffColor = diff === 0 ? 'var(--success)' : 'var(--danger)'; return `<tr><td>${new Date(b.date).toLocaleDateString('en-GB')}</td><td>${escapeHTML(b.description)}</td><td>₹${Number(b.bankAmount).toLocaleString()}</td><td>₹${Number(b.bookAmount).toLocaleString()}</td><td style="font-weight:700;color:${diffColor}">${diff >= 0 ? '+' : ''}₹${diff.toLocaleString()}</td></tr>`; }).join('');
 }
 
-/* ================= FINANCE EXPORT (PDF / EXCEL / CSV) ================= */
+/* ================= FINANCE EXPORT ================= */
 window.exportFinance = function (type, format) {
   playClick();
   let title, headers, rows, colWidths, filename;
@@ -2067,33 +2299,54 @@ function renderAuditLogs() {
   el.innerHTML = filtered.slice(0, 100).map(l => `<div class="log-item log-${l.action}"><span class="log-icon">${icons[l.action] || '📌'}</span><span class="log-action ${l.action}">${l.action}</span><div class="log-desc">${escapeHTML(l.description)}</div><div class="log-meta"><span>👤 ${escapeHTML(l.user) || 'System'}</span><span>🕒 ${l.dateTime || new Date(l.timestamp).toLocaleString('en-GB')}</span></div></div>`).join('');
 }
 
-/* ================= EXPORT ================= */
+/* ================= EXPORT PANEL ================= */
 window.openExportPanel = function (type) {
   playTap();
   currentExportType = type;
   document.querySelectorAll('.export-card').forEach(c => c.classList.remove('active'));
   document.getElementById('card-' + type).classList.add('active');
   document.getElementById('exportPanel').style.display = 'block';
-  const title = document.getElementById('exportPanelTitle'), sel = document.getElementById('exportFilterSelect');
+
+  const title = document.getElementById('exportPanelTitle');
+  const sel = document.getElementById('exportFilterSelect');
+  const periodSel = document.getElementById('exportPeriodSelect');
+  const classGroup = document.getElementById('exportClassGroup');
+  const periodGroup = document.getElementById('exportPeriodGroup');
+
+  classGroup.style.display = 'block';
+  periodGroup.style.display = 'none';
+  periodSel.value = 'Monthly'; // default
+
   if (type === 'studentList') { title.textContent = '👨‍🎓 Student List Export'; sel.innerHTML = '<option value="ALL">All Classes</option>' + ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"].map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join(''); }
-  else if (type === 'fees') { title.textContent = '💰 Student Fees Report'; sel.innerHTML = '<option value="ALL">All Students</option><option value="PAID">Fully Paid</option><option value="PARTIAL">Partially Paid</option><option value="PENDING">Fully Unpaid</option>'; }
+  else if (type === 'fees') { title.textContent = '💰 Student Fees Report'; sel.innerHTML = '<option value="ALL">All Classes</option>' + ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"].map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join(''); periodGroup.style.display = 'block'; }
   else if (type === 'teacherList') { title.textContent = '👨‍🏫 Teacher List Export'; sel.innerHTML = '<option value="ALL">All Teachers</option>'; }
   else if (type === 'salary') { title.textContent = '💵 Salary Report'; sel.innerHTML = '<option value="ALL">All</option><option value="Paid">Paid</option><option value="Pending">Pending</option>'; }
   document.getElementById('exportPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 
-function getFilteredData(type, filter) {
+function getFilteredData(type, filter, period) {
   if (type === 'studentList') return filter === 'ALL' ? students : students.filter(s => s.class === filter);
-  if (type === 'fees') { if (filter === 'PAID') return students.filter(s => s.paidFees >= s.totalFees); if (filter === 'PARTIAL') return students.filter(s => s.paidFees > 0 && s.paidFees < s.totalFees); if (filter === 'PENDING') return students.filter(s => s.paidFees === 0); return students; }
+  if (type === 'fees') {
+    const filtered = filter === 'ALL' ? students : students.filter(s => s.class === filter);
+    if (period === 'Monthly') return filtered.filter(s => s.paidFees > 0);
+    if (period === 'Quarterly') return filtered.filter(s => s.paidFees > 0);
+    if (period === 'Yearly') return filtered.filter(s => s.paidFees > 0);
+    return filtered;
+  }
   if (type === 'teacherList') return teachers;
   if (type === 'salary') { if (['Paid', 'Pending'].includes(filter)) return teachers.filter(t => t.status === filter); return teachers; }
   return [];
 }
 
-function buildExportData(type, data) {
+function buildExportData(type, data, period) {
   let title, headers, rows, colWidths;
   if (type === 'studentList') { title = 'Student List'; headers = ['ID','Name','Class','Section','Father','Mobile','Total','Paid','Pending']; colWidths = [60,180,100,80,180,120,110,110,110]; rows = data.map(s => [s.id, s.name, s.class, s.section || 'A', s.father, s.mobile, s.totalFees, s.paidFees, s.totalFees - s.paidFees]); }
-  else if (type === 'fees') { title = 'Fees Report'; headers = ['ID','Name','Class','Section','Total','Paid','Pending','Status']; colWidths = [60,180,100,80,110,110,110,100]; rows = data.map(s => { const st = getFeeStatus(s); return [s.id, s.name, s.class, s.section || 'A', s.totalFees, s.paidFees, s.totalFees - s.paidFees, st === 'paid' ? 'Paid' : st === 'partial' ? 'Partial' : 'Unpaid']; }); }
+  else if (type === 'fees') {
+    title = `${period} Fees Report`;
+    headers = ['ID','Name','Class','Section','Total','Paid','Pending','Status'];
+    colWidths = [60,180,100,80,110,110,110,100];
+    rows = data.map(s => { const st = getFeeStatus(s); return [s.id, s.name, s.class, s.section || 'A', s.totalFees, s.paidFees, s.totalFees - s.paidFees, st === 'paid' ? 'Paid' : st === 'partial' ? 'Partial' : 'Unpaid']; });
+  }
   else if (type === 'teacherList') { title = 'Teacher List'; headers = ['ID','Name','Qualification','Mobile','Joining','Salary']; colWidths = [60,180,180,120,120,110]; rows = data.map(t => [t.id, t.name, t.qualification, t.mobile, t.joiningDate, t.salary]); }
   else { title = 'Salary Report'; headers = ['ID','Name','Salary','Status']; colWidths = [60,220,130,120]; rows = data.map(t => [t.id, t.name, t.salary, t.status]); }
   return { title, headers, rows, colWidths };
@@ -2102,11 +2355,12 @@ function buildExportData(type, data) {
 window.doExport = function (format) {
   playClick();
   const filter = document.getElementById('exportFilterSelect').value;
-  const data = getFilteredData(currentExportType, filter);
+  const period = document.getElementById('exportPeriodSelect').value;
+  const data = getFilteredData(currentExportType, filter, period);
   if (data.length === 0) return showToast('No data found', 'error');
   const titleMap = { studentList: 'Student_List', fees: 'Fees_Report', teacherList: 'Teacher_List', salary: 'Salary_Report' };
   const filename = titleMap[currentExportType] + '_' + filter + '_' + new Date().toISOString().slice(0, 10);
-  const { title, headers, rows, colWidths } = buildExportData(currentExportType, data);
+  const { title, headers, rows, colWidths } = buildExportData(currentExportType, data, period);
 
   if (format === 'pdf') {
     let rowsHtml = rows.map(r => `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;color:#000;font-size:11px;">${c}</td>`).join('')}</tr>`).join('');
@@ -2161,7 +2415,7 @@ window.showSection = function (id, btn) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   if (btn) btn.classList.add('active');
-  const titles = { dashboard: 'Dashboard Overview', admission: 'New Admission', studentList: 'Student Directory', studentMgmt: 'Student Management', teacherForm: 'Add Teacher', teacherList: 'Teacher Directory', fees: 'Fees Collection', reports: 'Reports & Analytics', finance: 'Accounts & Finance', auditLogs: 'Audit Logs', exportMenu: 'Export Data', settings: 'Settings & Backup' };
+  const titles = { dashboard: 'Dashboard Overview', admission: 'New Admission', studentList: 'Student Directory', studentMgmt: 'Student Management', teacherForm: 'Add Teacher', teacherList: 'Teacher Directory', staffForm: 'Add Staff', staffList: 'Staff Directory', fees: 'Fees Collection', reports: 'Reports & Analytics', finance: 'Accounts & Finance', auditLogs: 'Audit Logs', exportMenu: 'Export Data', settings: 'Settings & Backup' };
   document.getElementById('pageTitle').textContent = titles[id] || 'Dashboard';
   if (id === 'dashboard') setTimeout(buildCharts, 100);
   if (id === 'reports') setTimeout(renderReports, 100);
