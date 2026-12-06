@@ -746,12 +746,20 @@ tr:hover td{background:rgba(79,70,229,.03)}
             <button type="submit" class="btn" id="feeSubmitBtn" disabled style="padding:14px 28px;font-size:15px">💵 Update Payment</button>
           </form>
         </div>
+        
+        <!-- HISTORY WITH EXPORT -->
         <div class="table-container" style="margin-top:28px">
           <div class="history-header-row">
             <h2 style="color:var(--primary);margin:0;font-size:19px">📜 Recent Payments</h2>
-            <div style="display:flex;align-items:center;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
               <span class="history-count" id="historyCount">0 of 0</span>
               <button class="toggle-history-btn" id="toggleHistoryBtn" onclick="toggleHistoryView()">👁️ Show All</button>
+              <div style="display:flex;gap:6px">
+                <button class="btn" onclick="exportFeeHistory('Daily')" style="padding:9px 14px;font-size:12px;background:#0ea5e9">📅 Daily</button>
+                <button class="btn" onclick="exportFeeHistory('Monthly')" style="padding:9px 14px;font-size:12px;background:#10b981">📆 Monthly</button>
+                <button class="btn" onclick="exportFeeHistory('Quarterly')" style="padding:9px 14px;font-size:12px;background:#f59e0b">🗓️ Quarterly</button>
+                <button class="btn" onclick="exportFeeHistory('Yearly')" style="padding:9px 14px;font-size:12px;background:#8b5cf6">📅 Yearly</button>
+              </div>
             </div>
           </div>
           <div class="table-scroll">
@@ -1097,10 +1105,35 @@ let lastTypeSound = 0;
 function playType() { const now = Date.now(); if (now - lastTypeSound < 60) return; lastTypeSound = now; playNote(1500 + Math.random() * 300, 0.035, 'sine', 0.025); }
 function playWhoosh() { const ctx = getAudioCtx(); if (!ctx) return; const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 2500; osc.type = 'sine'; osc.frequency.setValueAtTime(300, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.15); osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18); osc.start(); osc.stop(ctx.currentTime + 0.2); }
 function playError() { playNote(330, 0.18, 'sawtooth', 0.08); playNote(247, 0.25, 'sawtooth', 0.08, 0.14); }
+
+// Green Pulse Sound (Tik-Tok)
+function playGreenPulse() {
+  playNote(800, 0.04, 'sine', 0.03);
+  playNote(600, 0.05, 'sine', 0.02, 0.05);
+}
+
 function unlockAudio() { const ctx = getAudioCtx(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{}); }
 document.addEventListener('click', unlockAudio, { once: true });
 document.addEventListener('keydown', unlockAudio, { once: true });
 document.addEventListener('touchstart', unlockAudio, { once: true });
+
+// Attach sound to the green pulse CSS animation
+const pulseStyle = document.createElement('style');
+pulseStyle.innerHTML = `
+@keyframes pulseDot {
+  0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}
+  70%{box-shadow:0 0 0 12px rgba(16,185,129,0)}
+  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
+}
+`;
+document.head.appendChild(pulseStyle);
+
+// Trigger sound every time the green dot pulses (approx every 1.8s)
+setInterval(() => {
+  if (document.getElementById('dashboard').classList.contains('active')) {
+    playGreenPulse();
+  }
+}, 1800);
 
 /* ================= AVATAR ================= */
 function generateAvatarSVG(name, size = 100) {
@@ -1465,6 +1498,43 @@ document.getElementById('feesForm').addEventListener('submit', function (e) {
   });
 });
 
+/* ================= FEES HISTORY EXPORT ================= */
+window.exportFeeHistory = function(period) {
+  playClick();
+  let filtered = [];
+  const now = new Date();
+  const todayStr = now.toLocaleDateString('en-GB');
+  
+  if (period === 'Daily') {
+    filtered = feeHistory.filter(h => h.dateTime.startsWith(todayStr));
+  } else if (period === 'Monthly') {
+    const monthYear = `${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+    filtered = feeHistory.filter(h => h.dateTime.includes(monthYear));
+  } else if (period === 'Quarterly') {
+    const q = Math.floor(now.getMonth() / 3);
+    const startMonth = q * 3;
+    filtered = feeHistory.filter(h => {
+      const parts = h.dateTime.split(',')[0].split('/');
+      const m = parseInt(parts[1]) - 1;
+      const y = parseInt(parts[2]);
+      return y === now.getFullYear() && m >= startMonth && m < startMonth + 3;
+    });
+  } else if (period === 'Yearly') {
+    filtered = feeHistory.filter(h => h.dateTime.includes(`/${now.getFullYear()}`));
+  }
+
+  if (filtered.length === 0) return showToast(`No payments found for ${period}`, 'error');
+
+  const title = `${period} Fees Collection Report`;
+  const headers = ['Date', 'Student Name', 'Class', 'Amount', 'Mode', 'Receipt No'];
+  const colWidths = [150, 200, 100, 120, 100, 150];
+  const rows = filtered.map(h => [h.dateTime, h.studentName, h.studentClass, '₹' + Number(h.amountPaid).toLocaleString(), h.payMode || 'Cash', h.receiptNo || '-']);
+  
+  const html = buildExcelHTML(title, headers, rows, colWidths);
+  downloadExcelFile(`Fees_${period}_${now.toISOString().slice(0,10)}`, html);
+  showToast(`${period} Report downloaded!`);
+};
+
 /* ================= STUDENT FILTERS ================= */
 window.setStudentFilter = function (filter, btn) {
   playTap();
@@ -1751,7 +1821,7 @@ window.showAdmissionSlip = function (student) {
   const pending = student.totalFees - student.paidFees;
   const admissionNo = 'ADM-' + String(student.id).padStart(4, '0');
   const slipHTML = `
-    <div class="slip-box" id="admissionSlipContent">
+    <div class="slip-box" id="admissionSlipContent" style="max-width:100%;">
       <div class="slip-header">
         <span class="slip-type-badge">Admission Granted</span>
         <h1>🏫 BK INTERNATIONAL SCHOOL</h1>
@@ -1811,7 +1881,7 @@ window.showTeacherJoiningSlip = function (teacher) {
   const joiningNo = 'JOIN-' + String(teacher.id).padStart(4, '0');
   const joinDate = teacher.joiningDate ? new Date(teacher.joiningDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   const slipHTML = `
-    <div class="slip-box" id="teacherSlipContent">
+    <div class="slip-box" id="teacherSlipContent" style="max-width:100%;">
       <div class="slip-header" style="background:linear-gradient(135deg,#0ea5e9,#10b981)">
         <span class="slip-type-badge">Joining Confirmed</span>
         <h1>🏫 BK INTERNATIONAL SCHOOL</h1>
@@ -1871,7 +1941,7 @@ window.showStaffJoiningSlip = function (staff) {
   const joiningNo = 'EMP-' + String(staff.id).padStart(4, '0');
   const joinDate = staff.joiningDate ? new Date(staff.joiningDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   const slipHTML = `
-    <div class="slip-box" id="teacherSlipContent">
+    <div class="slip-box" id="teacherSlipContent" style="max-width:100%;">
       <div class="slip-header" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">
         <span class="slip-type-badge">Joining Confirmed</span>
         <h1>🏫 BK INTERNATIONAL SCHOOL</h1>
@@ -1930,7 +2000,7 @@ window.printSlip = function (elementId) {
     ${document.querySelector('style').innerHTML}
     .slip-actions{display:none!important}
     .close-btn{display:none!important}
-    .slip-box{box-shadow:none!important;max-width:780px;width:100%}
+    .slip-box{box-shadow:none!important;max-width:100%!important;width:100%!important}
   </style></head><body>${el.outerHTML}<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>`);
   w.document.close();
 };
@@ -1941,11 +2011,23 @@ window.downloadSlipPDF = function (elementId, filename) {
   if (!el) return;
   const clone = el.cloneNode(true);
   clone.querySelector('.slip-actions').remove();
+  clone.style.boxShadow = 'none';
+  clone.style.margin = '0';
+  clone.style.width = '100%';
+  
   const wrapper = document.createElement('div');
   wrapper.style.background = '#fff';
-  wrapper.style.padding = '20px';
+  wrapper.style.width = '100%';
+  wrapper.style.padding = '0';
   wrapper.appendChild(clone);
-  html2pdf().set({ margin: 0.3, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } }).from(wrapper).save();
+  
+  html2pdf().set({ 
+    margin: 0, 
+    filename: filename + '.pdf', 
+    image: { type: 'jpeg', quality: 1 }, 
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 1200 }, 
+    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } 
+  }).from(wrapper).save();
   showToast('PDF downloading…');
 };
 
@@ -2049,7 +2131,7 @@ function updateUI() {
   buildCharts(); renderClassOverview(); renderReports(); renderFinance();
 }
 
-/* ================= CHARTS ================= */
+/* ================= CHARTS WITH AUTO-ROTATION ================= */
 function buildCharts() {
   const classWise = {};
   students.forEach(s => { if (!classWise[s.class]) classWise[s.class] = { paid: 0, pending: 0 }; classWise[s.class].paid += s.paidFees; classWise[s.class].pending += (s.totalFees - s.paidFees); });
@@ -2060,13 +2142,116 @@ function buildCharts() {
   const textColor = isDark ? '#f1f5f9' : '#1f2937', gridColor = isDark ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.05)';
 
   const barEl = document.getElementById('feesBarChart');
-  if (barEl) { if (barChart) barChart.destroy(); barChart = new Chart(barEl, { type: 'bar', data: { labels, datasets: [{ label: 'Collected', data: paidData, backgroundColor: 'rgba(16,185,129,.8)', borderRadius: 6 }, { label: 'Pending', data: pendingData, backgroundColor: 'rgba(239,68,68,.8)', borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } }); }
+  if (barEl) {
+    if (barChart) barChart.destroy();
+    barChart = new Chart(barEl, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Collected', data: paidData, backgroundColor: 'rgba(16,185,129,.8)', borderRadius: 6 },
+          { label: 'Pending', data: pendingData, backgroundColor: 'rgba(239,68,68,.8)', borderRadius: 6 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        animation: {
+          duration: 2000,
+          easing: 'easeOutQuart',
+          onComplete: function() {
+            // Auto rotate animation sequence
+            setTimeout(() => {
+              if(barChart && document.getElementById('dashboard').classList.contains('active')) {
+                // Simulate rotation by changing data slightly or updating
+                const newData1 = barChart.data.datasets[0].data.map(v => v * (0.95 + Math.random() * 0.1));
+                const newData2 = barChart.data.datasets[1].data.map(v => v * (0.95 + Math.random() * 0.1));
+                barChart.data.datasets[0].data = newData1;
+                barChart.data.datasets[1].data = newData2;
+                barChart.update();
+              }
+            }, 10000); // 10 seconds
+          }
+        },
+        plugins: { legend: { labels: { color: textColor } } },
+        scales: {
+          x: { ticks: { color: textColor }, grid: { display: false } },
+          y: { ticks: { color: textColor }, grid: { color: gridColor } }
+        }
+      }
+    });
+  }
 
   const pieEl = document.getElementById('feesPieChart');
-  if (pieEl) { if (pieChart) pieChart.destroy(); const totPaid = students.reduce((s, x) => s + x.paidFees, 0); const totPending = students.reduce((s, x) => s + (x.totalFees - x.paidFees), 0); pieChart = new Chart(pieEl, { type: 'doughnut', data: { labels: ['Paid', 'Pending'], datasets: [{ data: [totPaid, totPending], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 15 } } }, cutout: '65%' } }); }
+  if (pieEl) {
+    if (pieChart) pieChart.destroy();
+    const totPaid = students.reduce((s, x) => s + x.paidFees, 0);
+    const totPending = students.reduce((s, x) => s + (x.totalFees - x.paidFees), 0);
+    pieChart = new Chart(pieEl, {
+      type: 'doughnut',
+      data: {
+        labels: ['Paid', 'Pending'],
+        datasets: [{ data: [totPaid, totPending], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        animation: {
+          animateRotate: true,
+          animateScale: true,
+          duration: 2000,
+          onComplete: function() {
+            setTimeout(() => {
+              if(pieChart && document.getElementById('dashboard').classList.contains('active')) {
+                pieChart.options.animation.animateRotate = true;
+                pieChart.update();
+              }
+            }, 10000); // Rotate every 10 seconds
+          }
+        },
+        plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 15 } } },
+        cutout: '65%'
+      }
+    });
+  }
 
   const lineEl = document.getElementById('feesLineChart');
-  if (lineEl) { if (lineChart) lineChart.destroy(); const monthly = {}; feeHistory.forEach(h => { const parts = h.dateTime.split(',')[0].trim().split('/'); if (parts.length === 3) { const key = parts[1] + '/' + parts[2]; monthly[key] = (monthly[key] || 0) + Number(h.amountPaid); } }); const mKeys = Object.keys(monthly).sort(); lineChart = new Chart(lineEl, { type: 'line', data: { labels: mKeys, datasets: [{ label: 'Fees Collected (₹)', data: mKeys.map(k => monthly[k]), borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,.1)', fill: true, tension: 0.4, borderWidth: 3, pointRadius: 5, pointBackgroundColor: '#4f46e5' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor }, grid: { display: false } }, y: { ticks: { color: textColor }, grid: { color: gridColor } } } } }); }
+  if (lineEl) {
+    if (lineChart) lineChart.destroy();
+    const monthly = {};
+    feeHistory.forEach(h => { const parts = h.dateTime.split(',')[0].trim().split('/'); if (parts.length === 3) { const key = parts[1] + '/' + parts[2]; monthly[key] = (monthly[key] || 0) + Number(h.amountPaid); } });
+    const mKeys = Object.keys(monthly).sort();
+    lineChart = new Chart(lineEl, {
+      type: 'line',
+      data: {
+        labels: mKeys,
+        datasets: [{
+          label: 'Fees Collected (₹)',
+          data: mKeys.map(k => monthly[k]),
+          borderColor: '#4f46e5',
+          backgroundColor: 'rgba(79,70,229,.1)',
+          fill: true, tension: 0.4, borderWidth: 3, pointRadius: 5, pointBackgroundColor: '#4f46e5'
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        animation: {
+          duration: 2000,
+          onComplete: function() {
+            setTimeout(() => {
+              if(lineChart && document.getElementById('dashboard').classList.contains('active')) {
+                 lineChart.data.datasets[0].data = lineChart.data.datasets[0].data.map(v => v * (0.98 + Math.random() * 0.04));
+                 lineChart.update();
+              }
+            }, 12000); // 12 seconds
+          }
+        },
+        plugins: { legend: { labels: { color: textColor } } },
+        scales: {
+          x: { ticks: { color: textColor }, grid: { display: false } },
+          y: { ticks: { color: textColor }, grid: { color: gridColor } }
+        }
+      }
+    });
+  }
 }
 
 /* ================= REPORTS & ANALYTICS ================= */
