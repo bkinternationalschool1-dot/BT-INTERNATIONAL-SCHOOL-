@@ -21,7 +21,7 @@
   --sidebar-bg:#020617; --border:#334155;
 }
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
-body{background:var(--bg-main);color:var(--text-main);display:flex;height:100vh;overflow:hidden;transition:background .3s;min-width:1280px}
+body{background:var(--bg-main);color:var(--text-main);display:flex;height:100vh;overflow:hidden;transition:background .3s;min-width:1280px;user-select:none;-webkit-user-select:none}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--primary-light);border-radius:10px}
@@ -1000,6 +1000,7 @@ let currentStudentFilter = 'all', currentAuditFilter = 'all';
 let currentReportPeriod = 'daily', currentFinanceTab = 'cashbook';
 let barChart, pieChart, lineChart, reportRevenueChart, reportModeChart;
 let currentUserEmail = '';
+let inactivityTimer;
 
 /* ================= SOUND ENGINE ================= */
 let audioCtx = null;
@@ -1044,6 +1045,27 @@ function generateAvatarSVG(name, size = 100) {
 }
 function avatarFor(name, url, size = 100) { return (url && url.startsWith('http')) ? url : generateAvatarSVG(name, size); }
 
+/* ================= SECURITY: ANTI-INSPECT & SESSION ================= */
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) || (e.ctrlKey && (e.key === 'U' || e.key === 'u'))) {
+    e.preventDefault();
+    showToast('Action blocked for security reasons.', 'error');
+    return false;
+  }
+});
+
+function resetInactivityTimer() {
+  clearTimeout(inactivityTimer);
+  inactivityTimer = setTimeout(() => {
+    if (auth.currentUser) {
+      showToast('Session expired due to inactivity. Logging out...', 'warning');
+      setTimeout(() => signOut(auth), 2000);
+    }
+  }, 15 * 60 * 1000); // 15 minutes
+}
+['mousemove', 'keydown', 'click', 'scroll'].forEach(evt => document.addEventListener(evt, resetInactivityTimer, true));
+
 /* ================= AUDIT LOGGER ================= */
 function logActivity(action, description) {
   const entry = { action, description, user: currentUserEmail || 'admin@bk.com', timestamp: Date.now(), dateTime: new Date().toLocaleString('en-GB') };
@@ -1074,6 +1096,7 @@ window.loginUser = function () {
       playSuccess();
       logActivity('login', `${email} logged in successfully`);
       setTimeout(() => document.getElementById('loadingOverlay').classList.remove('show'), 900);
+      resetInactivityTimer();
     })
     .catch((error) => {
       document.getElementById('loadingOverlay').classList.remove('show');
@@ -1091,8 +1114,10 @@ onAuthStateChanged(auth, (user) => {
     ls.style.display = 'none'; ds.style.display = 'flex'; ds.classList.add('show');
     document.getElementById('loginPassword').value = '';
     loadData();
+    resetInactivityTimer();
   } else {
     ls.style.display = 'flex'; ds.style.display = 'none'; ds.classList.remove('show');
+    clearTimeout(inactivityTimer);
   }
 });
 
@@ -1155,11 +1180,14 @@ async function uploadToCloudinary(file) {
 function getNextId(arr) { let max = 0; arr.forEach(x => { const n = parseInt(x.id); if (!isNaN(n) && n > max) max = n; }); return String(max + 1); }
 function getFeeStatus(s) { if (s.paidFees >= s.totalFees) return 'paid'; if (s.paidFees > 0) return 'partial'; return 'unpaid'; }
 
-/* ================= IMPROVED EXCEL EXPORT (FIX FOR TITLE CUT / FORMAT) ================= */
+/* ================= IMPROVED EXCEL EXPORT (CENTER TITLE FIX) ================= */
 function buildExcelHTML(title, headers, rows, colWidths) {
+  const totalWidth = colWidths ? colWidths.reduce((a,b)=>a+b,0) : (headers.length * 120);
   const colgroup = colWidths ? `<colgroup>${colWidths.map(w => `<col style="width:${w}px">`).join('')}</colgroup>` : '';
   let headerRow = headers.map(h => `<th style="background:#4f46e5;color:#fff;padding:10px 12px;border:1px solid #fff;text-align:left;font-weight:700;font-size:12px;">${h}</th>`).join('');
   let bodyRows = rows.map(r => `<tr>${r.map(c => `<td style="padding:8px 12px;border:1px solid #d1d5db;color:#1f2937;font-size:11px;">${c === null || c === undefined ? '' : c}</td>`).join('')}</tr>`).join('');
+  
+  // Center Title Fix using Table and td colspan
   return `<!DOCTYPE html>
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
@@ -1177,6 +1205,7 @@ function buildExcelHTML(title, headers, rows, colWidths) {
 <x:Footer x:Margin="0.3"/>
 <x:PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
 </x:PageSetup>
+<x:FitToPage/>
 <x:Print>
 <x:ValidPrinterInfo/>
 <x:PaperSizeIndex>9</x:PaperSizeIndex>
@@ -1185,8 +1214,8 @@ function buildExcelHTML(title, headers, rows, colWidths) {
 <x:Selected/>
 <x:FreezePanes/>
 <x:FrozenNoSplit/>
-<x:SplitHorizontal>3</x:SplitHorizontal>
-<x:TopRowBottomPane>3</x:TopRowBottomPane>
+<x:SplitHorizontal>4</x:SplitHorizontal>
+<x:TopRowBottomPane>4</x:TopRowBottomPane>
 <x:ActivePane>2</x:ActivePane>
 </x:WorksheetOptions>
 </x:ExcelWorksheet>
@@ -1197,15 +1226,18 @@ function buildExcelHTML(title, headers, rows, colWidths) {
 <style>
   body{font-family:Calibri,Arial,sans-serif;}
   table{border-collapse:collapse;width:100%;}
-  .report-title{font-size:20px;font-weight:800;color:#4f46e5;text-align:center;padding:14px 0 6px;letter-spacing:1px;}
-  .report-subtitle{font-size:13px;color:#6b7280;text-align:center;padding-bottom:14px;font-weight:600;}
-  .report-meta{font-size:11px;color:#9ca3af;text-align:right;padding:0 12px 10px;}
+  .report-title{font-size:22px;font-weight:800;color:#4f46e5;text-align:center;letter-spacing:1px;}
+  .report-subtitle{font-size:14px;color:#6b7280;text-align:center;font-weight:600;}
+  .report-meta{font-size:11px;color:#9ca3af;text-align:right;}
 </style>
 </head>
 <body>
-<div class="report-title">BK INTERNATIONAL SCHOOL</div>
-<div class="report-subtitle">${title}</div>
-<div class="report-meta">Generated: ${new Date().toLocaleString('en-GB')}</div>
+<table>
+  <colgroup><col style="width:${totalWidth}px"></colgroup>
+  <tr><td colspan="${headers.length}" style="text-align:center; border:none; padding-top:10px;" class="report-title">BK INTERNATIONAL SCHOOL</td></tr>
+  <tr><td colspan="${headers.length}" style="text-align:center; border:none; padding-bottom:10px;" class="report-subtitle">${title}</td></tr>
+  <tr><td colspan="${headers.length}" style="text-align:right; border:none; padding-bottom:15px;" class="report-meta">Generated: ${new Date().toLocaleString('en-GB')}</td></tr>
+</table>
 <table>${colgroup}<thead><tr>${headerRow}</tr></thead><tbody>${bodyRows}</tbody></table>
 </body>
 </html>`;
@@ -1243,7 +1275,6 @@ document.getElementById('admissionForm').addEventListener('submit', async functi
     showToast(`Student Admitted! ID: ${student.id}`);
     this.reset();
     showSection('studentList', document.querySelectorAll('.nav-btn')[2]);
-    // Auto-open admission slip
     setTimeout(() => showAdmissionSlip(student), 600);
   });
 });
@@ -1273,7 +1304,6 @@ document.getElementById('teacherFormDetails').addEventListener('submit', async f
     showToast('Teacher Added!');
     this.reset();
     showSection('teacherList', document.querySelectorAll('.nav-btn')[5]);
-    // Auto-open joining slip
     setTimeout(() => showTeacherJoiningSlip(teacher), 600);
   });
 });
@@ -1357,8 +1387,8 @@ function renderStudentTable() {
   body.innerHTML = filtered.map(s => `
     <tr>
       <td><div class="table-profile"><img src="${avatarFor(s.name, s.photo, 45)}" class="table-img"><b>ID: ${s.id}</b></div></td>
-      <td>${s.name}<br><small style="color:var(--text-muted)">${s.mobile}</small></td>
-      <td>${s.class} <span class="sec-badge">${s.section || 'A'}</span></td>
+      <td>${escapeHTML(s.name)}<br><small style="color:var(--text-muted)">${escapeHTML(s.mobile)}</small></td>
+      <td>${escapeHTML(s.class)} <span class="sec-badge">${s.section || 'A'}</span></td>
       <td>₹${s.totalFees} / <span style="color:var(--success)">₹${s.paidFees}</span></td>
       <td><button class="btn btn-warning" style="padding:6px 12px;font-size:12px" onclick="openEditModal('student','${s.firebaseKey}')">🔍 View</button></td>
     </tr>`).join('');
@@ -1396,7 +1426,7 @@ function loadPromoStudents() {
   const el = document.getElementById('promoStudentList');
   const list = students.filter(s => s.class === fromClass);
   if (list.length === 0) { el.innerHTML = '<div class="empty-state" style="padding:20px"><p style="font-size:12px">No students in this class</p></div>'; return; }
-  el.innerHTML = list.map(s => `<label class="promo-row"><input type="checkbox" class="promo-check" data-key="${s.firebaseKey}"><img src="${avatarFor(s.name, s.photo, 38)}" class="pr-img"><div class="pr-info"><div class="pr-name">${s.name}</div><div class="pr-meta">ID: ${s.id} • Sec ${s.section || 'A'}</div></div></label>`).join('');
+  el.innerHTML = list.map(s => `<label class="promo-row"><input type="checkbox" class="promo-check" data-key="${s.firebaseKey}"><img src="${avatarFor(s.name, s.photo, 38)}" class="pr-img"><div class="pr-info"><div class="pr-name">${escapeHTML(s.name)}</div><div class="pr-meta">ID: ${s.id} • Sec ${s.section || 'A'}</div></div></label>`).join('');
 }
 
 window.selectAllPromo = function () { playTap(); const checks = document.querySelectorAll('.promo-check'); const allChecked = [...checks].every(c => c.checked); checks.forEach(c => c.checked = !allChecked); };
@@ -1426,12 +1456,12 @@ window.openEditModal = function (type, key) {
     const photo = avatarFor(s.name, s.photo, 100);
     const pending = s.totalFees - s.paidFees;
     body.innerHTML = `
-      <div class="biodata-header"><img src="${photo}" class="biodata-img" onerror="this.src='${generateAvatarSVG(s.name, 100)}'"><div class="biodata-info"><h2>${s.name}</h2><p>Student ID: <b>${s.id}</b> | Class: <b>${s.class}</b> | Section: <b>${s.section || 'A'}</b></p></div></div>
+      <div class="biodata-header"><img src="${photo}" class="biodata-img" onerror="this.src='${generateAvatarSVG(s.name, 100)}'"><div class="biodata-info"><h2>${escapeHTML(s.name)}</h2><p>Student ID: <b>${s.id}</b> | Class: <b>${escapeHTML(s.class)}</b> | Section: <b>${s.section || 'A'}</b></p></div></div>
       <div id="studentViewMode">
         ${pending > 0 ? `<div class="pay-pending-box"><div><div class="lbl">Pending Fees</div><div class="amt">₹${pending}</div></div><button class="btn btn-danger" onclick="goToPayment('${s.firebaseKey}')">💳 Pay Now</button></div>` : `<div class="pay-pending-box" style="background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3)"><div><div class="lbl">Status</div><div class="amt" style="color:var(--success)">✅ Fully Paid</div></div></div>`}
         <div class="biodata-grid">
-          <div class="biodata-item"><strong>Father</strong><span>${s.father || 'N/A'}</span></div>
-          <div class="biodata-item"><strong>Mobile</strong><span>${s.mobile || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Father</strong><span>${escapeHTML(s.father) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Mobile</strong><span>${escapeHTML(s.mobile) || 'N/A'}</span></div>
           <div class="biodata-item"><strong>Total Fees</strong><span>₹${s.totalFees}</span></div>
           <div class="biodata-item"><strong>Paid Fees</strong><span style="color:var(--success)">₹${s.paidFees}</span></div>
           <div class="biodata-item"><strong>Pending</strong><span style="color:var(--danger)">₹${pending}</span></div>
@@ -1446,11 +1476,11 @@ window.openEditModal = function (type, key) {
       <div id="studentEditMode" style="display:none">
         <h3 style="color:var(--primary);margin-bottom:14px">Edit Student</h3>
         <div class="edit-form-grid">
-          <div class="form-group"><label>Name</label><input type="text" id="edit_sName" value="${s.name}"></div>
-          <div class="form-group"><label>Father</label><input type="text" id="edit_sFather" value="${s.father || ''}"></div>
+          <div class="form-group"><label>Name</label><input type="text" id="edit_sName" value="${escapeHTML(s.name)}"></div>
+          <div class="form-group"><label>Father</label><input type="text" id="edit_sFather" value="${escapeHTML(s.father)}"></div>
           <div class="form-group"><label>Class</label><select id="edit_sClass">${["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"].map(c => `<option value="${c}" ${s.class===c?'selected':''}>${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join('')}</select></div>
           <div class="form-group"><label>Section</label><select id="edit_sSection">${["A","B","C","D"].map(c => `<option value="${c}" ${(s.section||'A')===c?'selected':''}>Section ${c}</option>`).join('')}</select></div>
-          <div class="form-group"><label>Mobile</label><input type="text" id="edit_sMobile" value="${s.mobile || ''}"></div>
+          <div class="form-group"><label>Mobile</label><input type="text" id="edit_sMobile" value="${escapeHTML(s.mobile)}"></div>
           <div class="form-group"><label>Total Fees</label><input type="number" id="edit_sTotalFees" value="${s.totalFees}"></div>
           <div class="form-group"><label>Paid Fees</label><input type="number" id="edit_sPaidFees" value="${s.paidFees}"></div>
           <h4>📁 Update Files (Direct Upload)</h4>
@@ -1466,19 +1496,19 @@ window.openEditModal = function (type, key) {
     if (!t) return;
     const photo = avatarFor(t.name, t.photo, 100);
     body.innerHTML = `
-      <div class="biodata-header"><img src="${photo}" class="biodata-img" onerror="this.src='${generateAvatarSVG(t.name, 100)}'"><div class="biodata-info"><h2>${t.name}</h2><p>ID: <b>${t.id}</b> | ${t.qualification}</p></div></div>
+      <div class="biodata-header"><img src="${photo}" class="biodata-img" onerror="this.src='${generateAvatarSVG(t.name, 100)}'"><div class="biodata-info"><h2>${escapeHTML(t.name)}</h2><p>ID: <b>${t.id}</b> | ${escapeHTML(t.qualification)}</p></div></div>
       <div id="teacherViewMode">
         <div class="biodata-grid">
-          <div class="biodata-item"><strong>Mobile</strong><span>${t.mobile || 'N/A'}</span></div>
-          <div class="biodata-item"><strong>Email</strong><span>${t.email || 'N/A'}</span></div>
-          <div class="biodata-item"><strong>Experience</strong><span>${t.experience || 'N/A'}</span></div>
-          <div class="biodata-item"><strong>Joining</strong><span>${t.joiningDate || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Mobile</strong><span>${escapeHTML(t.mobile) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Email</strong><span>${escapeHTML(t.email) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Experience</strong><span>${escapeHTML(t.experience) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Joining</strong><span>${escapeHTML(t.joiningDate) || 'N/A'}</span></div>
           <div class="biodata-item"><strong>Salary</strong><span>₹${t.salary}</span></div>
-          <div class="biodata-item"><strong>Status</strong><span>${t.status}</span></div>
-          <div class="biodata-item"><strong>Aadhar</strong><span>${t.aadharNo || 'N/A'}</span></div>
-          <div class="biodata-item"><strong>PAN</strong><span>${t.panNo || 'N/A'}</span></div>
-          <div class="biodata-item"><strong>Bank/IFSC</strong><span>${t.bank || 'N/A'} / ${t.ifsc || 'N/A'}</span></div>
-          <div class="biodata-item"><strong>Address</strong><span>${t.address || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Status</strong><span>${escapeHTML(t.status)}</span></div>
+          <div class="biodata-item"><strong>Aadhar</strong><span>${escapeHTML(t.aadharNo) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>PAN</strong><span>${escapeHTML(t.panNo) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Bank/IFSC</strong><span>${escapeHTML(t.bank) || 'N/A'} / ${escapeHTML(t.ifsc) || 'N/A'}</span></div>
+          <div class="biodata-item"><strong>Address</strong><span>${escapeHTML(t.address) || 'N/A'}</span></div>
         </div>
         <div class="docs-row">${t.docs.aadhar ? `<button class="btn btn-warning" onclick="window.open('${t.docs.aadhar}','_blank')">Aadhar</button>` : ''}${t.docs.resume ? `<button class="btn btn-warning" onclick="window.open('${t.docs.resume}','_blank')">Resume</button>` : ''}${t.docs.degree ? `<button class="btn btn-warning" onclick="window.open('${t.docs.degree}','_blank')">Degree</button>` : ''}</div>
         <div style="display:flex;gap:10px;margin-top:14px">
@@ -1490,18 +1520,18 @@ window.openEditModal = function (type, key) {
       <div id="teacherEditMode" style="display:none">
         <h3 style="color:var(--primary);margin-bottom:14px">Edit Teacher</h3>
         <div class="edit-form-grid">
-          <div class="form-group"><label>Name</label><input type="text" id="edit_tName" value="${t.name}"></div>
-          <div class="form-group"><label>Mobile</label><input type="text" id="edit_tMobile" value="${t.mobile || ''}"></div>
-          <div class="form-group"><label>Email</label><input type="email" id="edit_tEmail" value="${t.email || ''}"></div>
-          <div class="form-group"><label>Qualification</label><input type="text" id="edit_tQual" value="${t.qualification}"></div>
-          <div class="form-group"><label>Experience</label><input type="text" id="edit_tExp" value="${t.experience || ''}"></div>
-          <div class="form-group"><label>Joining Date</label><input type="date" id="edit_tJoinDate" value="${t.joiningDate || ''}"></div>
+          <div class="form-group"><label>Name</label><input type="text" id="edit_tName" value="${escapeHTML(t.name)}"></div>
+          <div class="form-group"><label>Mobile</label><input type="text" id="edit_tMobile" value="${escapeHTML(t.mobile)}"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="edit_tEmail" value="${escapeHTML(t.email)}"></div>
+          <div class="form-group"><label>Qualification</label><input type="text" id="edit_tQual" value="${escapeHTML(t.qualification)}"></div>
+          <div class="form-group"><label>Experience</label><input type="text" id="edit_tExp" value="${escapeHTML(t.experience)}"></div>
+          <div class="form-group"><label>Joining Date</label><input type="date" id="edit_tJoinDate" value="${escapeHTML(t.joiningDate)}"></div>
           <div class="form-group"><label>Salary</label><input type="number" id="edit_tSalary" value="${t.salary}"></div>
-          <div class="form-group"><label>Aadhar</label><input type="text" id="edit_tAadhar" value="${t.aadharNo || ''}"></div>
-          <div class="form-group"><label>PAN</label><input type="text" id="edit_tPan" value="${t.panNo || ''}"></div>
-          <div class="form-group"><label>Bank</label><input type="text" id="edit_tBank" value="${t.bank || ''}"></div>
-          <div class="form-group"><label>IFSC</label><input type="text" id="edit_tIfsc" value="${t.ifsc || ''}"></div>
-          <div class="form-group"><label>Address</label><input type="text" id="edit_tAddress" value="${t.address || ''}"></div>
+          <div class="form-group"><label>Aadhar</label><input type="text" id="edit_tAadhar" value="${escapeHTML(t.aadharNo)}"></div>
+          <div class="form-group"><label>PAN</label><input type="text" id="edit_tPan" value="${escapeHTML(t.panNo)}"></div>
+          <div class="form-group"><label>Bank</label><input type="text" id="edit_tBank" value="${escapeHTML(t.bank)}"></div>
+          <div class="form-group"><label>IFSC</label><input type="text" id="edit_tIfsc" value="${escapeHTML(t.ifsc)}"></div>
+          <div class="form-group"><label>Address</label><input type="text" id="edit_tAddress" value="${escapeHTML(t.address)}"></div>
           <h4>📁 Update Files</h4>
           <div class="form-group"><label>New Photo</label><input type="file" id="edit_tPhoto" accept="image/*"></div>
           <div class="form-group"><label>New Aadhar</label><input type="file" id="edit_tAadharDoc"></div>
@@ -1567,15 +1597,15 @@ window.showAdmissionSlip = function (student) {
         <div class="slip-photo-row">
           <img src="${photo}" class="slip-photo" onerror="this.src='${generateAvatarSVG(student.name, 100)}'">
           <div class="slip-photo-name">
-            <h3>${student.name}</h3>
+            <h3>${escapeHTML(student.name)}</h3>
             <p>Admission No: <b style="color:#4f46e5">${admissionNo}</b></p>
           </div>
         </div>
         <div class="slip-info-grid">
           <div class="slip-info-item"><strong>Student ID</strong><span>${student.id}</span></div>
           <div class="slip-info-item"><strong>Class</strong><span>${['Nursery','LKG','UKG'].includes(student.class) ? student.class : 'Class ' + student.class} - ${student.section || 'A'}</span></div>
-          <div class="slip-info-item"><strong>Father's Name</strong><span>${student.father || 'N/A'}</span></div>
-          <div class="slip-info-item"><strong>Mobile</strong><span>${student.mobile || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Father's Name</strong><span>${escapeHTML(student.father) || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Mobile</strong><span>${escapeHTML(student.mobile) || 'N/A'}</span></div>
           <div class="slip-info-item"><strong>Admission Date</strong><span>${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div>
           <div class="slip-info-item"><strong>Session</strong><span>${new Date().getFullYear()} - ${new Date().getFullYear() + 1}</span></div>
         </div>
@@ -1627,24 +1657,24 @@ window.showTeacherJoiningSlip = function (teacher) {
         <div class="slip-photo-row">
           <img src="${photo}" class="slip-photo" style="border-color:#0ea5e9" onerror="this.src='${generateAvatarSVG(teacher.name, 100)}'">
           <div class="slip-photo-name">
-            <h3 style="color:#0ea5e9">${teacher.name}</h3>
+            <h3 style="color:#0ea5e9">${escapeHTML(teacher.name)}</h3>
             <p>Joining No: <b style="color:#0ea5e9">${joiningNo}</b></p>
           </div>
         </div>
         <div class="slip-info-grid">
           <div class="slip-info-item"><strong>Teacher ID</strong><span>${teacher.id}</span></div>
-          <div class="slip-info-item"><strong>Qualification</strong><span>${teacher.qualification || 'N/A'}</span></div>
-          <div class="slip-info-item"><strong>Experience</strong><span>${teacher.experience || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Qualification</strong><span>${escapeHTML(teacher.qualification) || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Experience</strong><span>${escapeHTML(teacher.experience) || 'N/A'}</span></div>
           <div class="slip-info-item"><strong>Joining Date</strong><span>${joinDate}</span></div>
-          <div class="slip-info-item"><strong>Mobile</strong><span>${teacher.mobile || 'N/A'}</span></div>
-          <div class="slip-info-item"><strong>Email</strong><span>${teacher.email || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Mobile</strong><span>${escapeHTML(teacher.mobile) || 'N/A'}</span></div>
+          <div class="slip-info-item"><strong>Email</strong><span>${escapeHTML(teacher.email) || 'N/A'}</span></div>
         </div>
         <div class="slip-fees-box" style="background:linear-gradient(135deg,rgba(14,165,233,.08),rgba(16,185,129,.08));border-color:rgba(14,165,233,.2)">
           <h4 style="color:#0ea5e9">💼 Employment Details</h4>
           <div class="slip-fees-grid">
             <div class="slip-fee-item"><div class="sf-label">Monthly Salary</div><div class="sf-val" style="color:#0ea5e9">₹${Number(teacher.salary).toLocaleString()}</div></div>
             <div class="slip-fee-item paid"><div class="sf-label">Annual CTC</div><div class="sf-val">₹${(Number(teacher.salary) * 12).toLocaleString()}</div></div>
-            <div class="slip-fee-item"><div class="sf-label">Status</div><div class="sf-val" style="color:#f59e0b;font-size:13px">${teacher.status || 'Active'}</div></div>
+            <div class="slip-fee-item"><div class="sf-label">Status</div><div class="sf-val" style="color:#f59e0b;font-size:13px">${escapeHTML(teacher.status) || 'Active'}</div></div>
           </div>
         </div>
       </div>
@@ -1769,19 +1799,19 @@ function updateUI() {
 
   const tBody = document.getElementById('teacherTableBody');
   if (teachers.length === 0) { tBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">📭</div><h3>No Teachers Yet</h3><p>Click "Add Teacher"</p></div></td></tr>'; }
-  else { tBody.innerHTML = teachers.map(t => `<tr><td><div class="table-profile"><img src="${avatarFor(t.name, t.photo, 45)}" class="table-img"><b>ID: ${t.id}</b></div></td><td>${t.name}<br><small style="color:var(--text-muted)">${t.mobile}</small></td><td>${t.qualification}</td><td>₹${t.salary}</td><td><span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;background:${t.status === 'Paid' ? 'rgba(16,185,129,.15)' : 'rgba(245,158,11,.15)'};color:${t.status === 'Paid' ? 'var(--success)' : 'var(--warning)'}">${t.status}</span></td><td><button class="btn btn-warning" style="padding:6px 12px;font-size:12px" onclick="openEditModal('teacher','${t.firebaseKey}')">🔍 View</button></td></tr>`).join(''); }
+  else { tBody.innerHTML = teachers.map(t => `<tr><td><div class="table-profile"><img src="${avatarFor(t.name, t.photo, 45)}" class="table-img"><b>ID: ${t.id}</b></div></td><td>${escapeHTML(t.name)}<br><small style="color:var(--text-muted)">${escapeHTML(t.mobile)}</small></td><td>${escapeHTML(t.qualification)}</td><td>₹${t.salary}</td><td><span style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;background:${t.status === 'Paid' ? 'rgba(16,185,129,.15)' : 'rgba(245,158,11,.15)'};color:${t.status === 'Paid' ? 'var(--success)' : 'var(--warning)'}">${t.status}</span></td><td><button class="btn btn-warning" style="padding:6px 12px;font-size:12px" onclick="openEditModal('teacher','${t.firebaseKey}')">🔍 View</button></td></tr>`).join(''); }
 
   const recent = students.slice(-4).reverse();
   const recentGrid = document.getElementById('recentAdmissionsGrid');
   if (recent.length === 0) { recentGrid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="emoji">🌟</div><h3>No Recent Admissions</h3></div>'; }
-  else { recentGrid.innerHTML = recent.map(s => `<div class="recent-card" onclick="openEditModal('student','${s.firebaseKey}')"><img src="${avatarFor(s.name, s.photo, 60)}" class="recent-img"><div><h4>${s.name}</h4><p>ID: ${s.id} | Class: ${s.class}-${s.section || 'A'}</p></div></div>`).join(''); }
+  else { recentGrid.innerHTML = recent.map(s => `<div class="recent-card" onclick="openEditModal('student','${s.firebaseKey}')"><img src="${avatarFor(s.name, s.photo, 60)}" class="recent-img"><div><h4>${escapeHTML(s.name)}</h4><p>ID: ${s.id} | Class: ${s.class}-${s.section || 'A'}</p></div></div>`).join(''); }
 
   const sorted = [...feeHistory].sort((a, b) => parseDateTime(b.dateTime) - parseDateTime(a.dateTime));
   const shown = showAllHistory ? sorted : sorted.slice(0, 5);
   document.getElementById('historyCount').textContent = `${shown.length} of ${feeHistory.length}`;
   const hBody = document.getElementById('feesHistoryBody');
   if (shown.length === 0) { hBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">💸</div><h3>No Payments Yet</h3></div></td></tr>'; }
-  else { hBody.innerHTML = shown.map(h => { const idx = feeHistory.findIndex(f => f.firebaseKey === h.firebaseKey); const modeEmoji = { Cash: '💵', Online: '🌐', UPI: '📱', Cheque: '🏦' }[h.payMode] || '💵'; return `<tr><td>${h.dateTime}</td><td>${h.studentName}</td><td>${h.studentClass}</td><td style="color:var(--success);font-weight:700">₹${h.amountPaid}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;background:rgba(79,70,229,.1);color:var(--primary);font-weight:600">${modeEmoji} ${h.payMode || 'Cash'}</span></td><td><button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="printFeeSlip(${idx})">🖨️ Print</button></td></tr>`; }).join(''); }
+  else { hBody.innerHTML = shown.map(h => { const idx = feeHistory.findIndex(f => f.firebaseKey === h.firebaseKey); const modeEmoji = { Cash: '💵', Online: '🌐', UPI: '📱', Cheque: '🏦' }[h.payMode] || '💵'; return `<tr><td>${h.dateTime}</td><td>${escapeHTML(h.studentName)}</td><td>${escapeHTML(h.studentClass)}</td><td style="color:var(--success);font-weight:700">₹${h.amountPaid}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;background:rgba(79,70,229,.1);color:var(--primary);font-weight:600">${modeEmoji} ${h.payMode || 'Cash'}</span></td><td><button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="printFeeSlip(${idx})">🖨️ Print</button></td></tr>`; }).join(''); }
 
   document.getElementById('notifBadge').textContent = students.length + teachers.length;
   buildCharts(); renderClassOverview(); renderReports(); renderFinance();
@@ -1929,21 +1959,21 @@ function renderCashbook() {
   sorted.forEach(e => { balance += (e.type === 'Credit' ? e.amount : -e.amount); e.balance = balance; });
   entries.sort((a, b) => b.ts - a.ts);
   if (entries.length === 0) { body.innerHTML = '<tr><td colspan="5"><div class="empty-state"><p>No cashbook entries yet</p></div></td></tr>'; return; }
-  body.innerHTML = entries.slice(0, 100).map(e => `<tr><td>${e.date}</td><td>${e.desc}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600;background:${e.type === 'Credit' ? 'rgba(16,185,129,.15)' : 'rgba(239,68,68,.15)'};color:${e.type === 'Credit' ? 'var(--success)' : 'var(--danger)'}">${e.type}</span></td><td style="font-weight:600;color:${e.type === 'Credit' ? 'var(--success)' : 'var(--danger)'}">${e.type === 'Credit' ? '+' : '-'}₹${e.amount.toLocaleString()}</td><td style="font-weight:600">₹${e.balance.toLocaleString()}</td></tr>`).join('');
+  body.innerHTML = entries.slice(0, 100).map(e => `<tr><td>${escapeHTML(e.date)}</td><td>${escapeHTML(e.desc)}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600;background:${e.type === 'Credit' ? 'rgba(16,185,129,.15)' : 'rgba(239,68,68,.15)'};color:${e.type === 'Credit' ? 'var(--success)' : 'var(--danger)'}">${e.type}</span></td><td style="font-weight:600;color:${e.type === 'Credit' ? 'var(--success)' : 'var(--danger)'}">${e.type === 'Credit' ? '+' : '-'}₹${e.amount.toLocaleString()}</td><td style="font-weight:600">₹${e.balance.toLocaleString()}</td></tr>`).join('');
 }
 
 function renderExpenses() {
   const body = document.getElementById('expensesBody'); if (!body) return;
   if (expenses.length === 0) { body.innerHTML = '<tr><td colspan="5"><div class="empty-state"><p>No expenses yet</p></div></td></tr>'; return; }
   const sorted = [...expenses].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  body.innerHTML = sorted.map(e => `<tr><td>${new Date(e.date).toLocaleDateString('en-GB')}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600;background:rgba(245,158,11,.15);color:var(--warning)">${e.category}</span></td><td>${e.description}</td><td style="font-weight:700;color:var(--danger)">₹${Number(e.amount).toLocaleString()}</td><td><button class="btn btn-danger" style="padding:4px 10px;font-size:11px" onclick="deleteExpense('${e.firebaseKey}')">🗑️ Delete</button></td></tr>`).join('');
+  body.innerHTML = sorted.map(e => `<tr><td>${new Date(e.date).toLocaleDateString('en-GB')}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600;background:rgba(245,158,11,.15);color:var(--warning)">${escapeHTML(e.category)}</span></td><td>${escapeHTML(e.description)}</td><td style="font-weight:700;color:var(--danger)">₹${Number(e.amount).toLocaleString()}</td><td><button class="btn btn-danger" style="padding:4px 10px;font-size:11px" onclick="deleteExpense('${e.firebaseKey}')">🗑️ Delete</button></td></tr>`).join('');
 }
 
 function renderBankTable() {
   const body = document.getElementById('bankBody'); if (!body) return;
   if (bankEntries.length === 0) { body.innerHTML = '<tr><td colspan="5"><div class="empty-state"><p>No bank entries yet</p></div></td></tr>'; return; }
   const sorted = [...bankEntries].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  body.innerHTML = sorted.map(b => { const diff = Number(b.bankAmount) - Number(b.bookAmount); const diffColor = diff === 0 ? 'var(--success)' : 'var(--danger)'; return `<tr><td>${new Date(b.date).toLocaleDateString('en-GB')}</td><td>${b.description}</td><td>₹${Number(b.bankAmount).toLocaleString()}</td><td>₹${Number(b.bookAmount).toLocaleString()}</td><td style="font-weight:700;color:${diffColor}">${diff >= 0 ? '+' : ''}₹${diff.toLocaleString()}</td></tr>`; }).join('');
+  body.innerHTML = sorted.map(b => { const diff = Number(b.bankAmount) - Number(b.bookAmount); const diffColor = diff === 0 ? 'var(--success)' : 'var(--danger)'; return `<tr><td>${new Date(b.date).toLocaleDateString('en-GB')}</td><td>${escapeHTML(b.description)}</td><td>₹${Number(b.bankAmount).toLocaleString()}</td><td>₹${Number(b.bookAmount).toLocaleString()}</td><td style="font-weight:700;color:${diffColor}">${diff >= 0 ? '+' : ''}₹${diff.toLocaleString()}</td></tr>`; }).join('');
 }
 
 /* ================= FINANCE EXPORT (PDF / EXCEL / CSV) ================= */
@@ -2034,7 +2064,7 @@ function renderAuditLogs() {
   if (currentAuditFilter !== 'all') filtered = auditLogs.filter(l => l.action === currentAuditFilter);
   if (filtered.length === 0) { el.innerHTML = '<div class="empty-state"><div class="emoji">📭</div><h3>No Logs</h3><p>Activity will appear here</p></div>'; return; }
   const icons = { login: '🔐', admission: '👨‍🎓', payment: '💰', teacher: '👨‍🏫', edit: '✏️', delete: '🗑️', expense: '💸', promotion: '⬆️', backup: '💾' };
-  el.innerHTML = filtered.slice(0, 100).map(l => `<div class="log-item log-${l.action}"><span class="log-icon">${icons[l.action] || '📌'}</span><span class="log-action ${l.action}">${l.action}</span><div class="log-desc">${l.description}</div><div class="log-meta"><span>👤 ${l.user || 'System'}</span><span>🕒 ${l.dateTime || new Date(l.timestamp).toLocaleString('en-GB')}</span></div></div>`).join('');
+  el.innerHTML = filtered.slice(0, 100).map(l => `<div class="log-item log-${l.action}"><span class="log-icon">${icons[l.action] || '📌'}</span><span class="log-action ${l.action}">${l.action}</span><div class="log-desc">${escapeHTML(l.description)}</div><div class="log-meta"><span>👤 ${escapeHTML(l.user) || 'System'}</span><span>🕒 ${l.dateTime || new Date(l.timestamp).toLocaleString('en-GB')}</span></div></div>`).join('');
 }
 
 /* ================= EXPORT ================= */
@@ -2116,6 +2146,14 @@ function showToast(msg, type = 'success') {
   t._timer = setTimeout(() => t.classList.remove('show'), 3500);
 }
 
+/* ================= XSS PROTECTION ================= */
+function escapeHTML(str) {
+  if (!str) return '';
+  return String(str).replace(/[&<>'"]/g, 
+    tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag])
+  );
+}
+
 /* ================= NAVIGATION ================= */
 window.showSection = function (id, btn) {
   playClick();
@@ -2145,7 +2183,7 @@ document.addEventListener('click', function(e) {
   if (target.classList.contains('pay-mode-option')) return;
   if (target.id === 'feeSubmitBtn') return;
   if (target.type === 'submit') return;
-  if (target.classList.contains('slip-btn')) return; // slip buttons have own handlers
+  if (target.classList.contains('slip-btn')) return;
   if (target.classList.contains('btn') || target.classList.contains('icon-btn') || target.classList.contains('logout-btn') || target.tagName === 'BUTTON') playClick();
 });
 
