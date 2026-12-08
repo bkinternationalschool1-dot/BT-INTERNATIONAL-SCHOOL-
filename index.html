@@ -230,10 +230,6 @@ tr:hover td{background:rgba(79,70,229,.03)}
 .welcome-banner::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;background:radial-gradient(circle,rgba(255,255,255,.15) 0%,transparent 70%);border-radius:50%;animation:floatBlob 6s ease-in-out infinite}
 .welcome-banner::after{content:'';position:absolute;bottom:-60%;left:20%;width:250px;height:250px;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);border-radius:50%;animation:floatBlob 8s ease-in-out infinite reverse}
 @keyframes floatBlob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,20px) scale(1.1)}}
-.welcome-banner h2{font-size:24px;font-weight:700;margin-bottom:6px;position:relative;z-index:2}
-.welcome-banner p{font-size:14px;opacity:.9;position:relative;z-index:2}
-.welcome-banner .wave{display:inline-block;animation:waveHand 2s ease-in-out infinite;transform-origin:70% 70%}
-@keyframes waveHand{0%,60%,100%{transform:rotate(0deg)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
 
 .stat-card{animation:statEntry .6s cubic-bezier(.34,1.56,.64,1) backwards;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;will-change:transform}
 .stat-card:nth-child(1){animation-delay:.05s}
@@ -276,6 +272,20 @@ tr:hover td{background:rgba(79,70,229,.03)}
 #dashboard::after{content:'';position:fixed;bottom:10%;left:25%;width:350px;height:350px;background:radial-gradient(circle,rgba(14,165,233,.08) 0%,transparent 70%);border-radius:50%;animation:bgFloat2 18s ease-in-out infinite;pointer-events:none;z-index:0}
 @keyframes bgFloat1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,40px)}}
 @keyframes bgFloat2{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-30px)}}
+
+/* ============ TOP DEFAULTERS (NEW) ============ */
+.defaulter-section{background:var(--bg-card);border:2px solid var(--danger);border-radius:20px;padding:24px;margin-bottom:28px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(239,68,68,.1)}
+.defaulter-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:var(--danger);font-weight:700;font-size:18px}
+.defaulter-marquee{display:flex;gap:20px;animation:slideLeft 20s linear infinite;width:max-content}
+.defaulter-marquee:hover{animation-play-state:paused}
+@keyframes slideLeft{0%{transform:translateX(0)}100%{transform:translateX(calc(-100% - 20px))}}
+
+.defaulter-card{width:320px;background:var(--bg-main);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;border-left:5px solid var(--danger);cursor:pointer;transition:.3s;flex-shrink:0}
+.defaulter-card:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,.1);background:var(--bg-card)}
+.defaulter-card img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--danger)}
+.defaulter-info h4{font-size:14px;margin-bottom:4px;color:var(--text-main)}
+.defaulter-info p{font-size:11px;color:var(--text-muted);margin-bottom:2px}
+.defaulter-info .pending-amt{font-size:14px;font-weight:800;color:var(--danger);margin-top:4px}
 
 /* ============ AUDIT LOGS ============ */
 .log-timeline{position:relative;padding-left:34px}
@@ -460,24 +470,19 @@ tr:hover td{background:rgba(79,70,229,.03)}
       </div>
       <div class="header-right">
         <input type="text" id="globalSearch" class="global-search" placeholder="🔍 Search students, teachers, staff…" oninput="globalSearchHandler(this.value)">
-        <button class="icon-btn" id="heartbeatBtn" onclick="toggleHeartbeat()" title="Toggle Heartbeat Sound">❤️ ON</button>
+        <button class="icon-btn" id="soundControlBtn" onclick="toggleSound()" title="Toggle Sound">🔊 ON</button>
         <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
-        <button class="icon-btn" onclick="toggleNotifications()" title="Notifications">🔔<span class="badge" id="notifBadge">0</span></button>
         <button class="logout-btn" onclick="logoutUser()">Logout</button>
       </div>
-    </div>
-
-    <div class="notif-dropdown" id="notifDropdown">
-      <div class="notif-item"><b>Welcome!</b><div class="notif-time">Logged in successfully</div></div>
     </div>
 
     <div class="content-area">
 
       <!-- DASHBOARD -->
       <div id="dashboard" class="section active">
-        <div class="welcome-banner">
-          <h2>👋 Welcome Back, Admin! <span class="wave">🎉</span></h2>
-          <p>Here's your school's live overview — students, fees, teachers & more at a glance.</p>
+        <!-- Animated Banner (Text Removed) -->
+        <div class="welcome-banner" style="height: 90px;">
+          <!-- Text removed as requested, background remains -->
         </div>
 
         <div class="stats-grid">
@@ -492,6 +497,16 @@ tr:hover td{background:rgba(79,70,229,.03)}
           </div>
           <div class="stat-card orange">
             <span class="stat-icon">👨‍🏫</span><h3>Total Teachers</h3><p id="totalTeachers">0</p>
+          </div>
+        </div>
+
+        <!-- Top 12 Defaulters Section -->
+        <div class="defaulter-section">
+          <div class="defaulter-header">
+            <span>⚠️ Top Fee Defaulters (School-wide)</span>
+          </div>
+          <div id="defaulterContainer" style="overflow:hidden; position:relative;">
+            <div class="defaulter-marquee" id="defaulterMarquee"></div>
           </div>
         </div>
 
@@ -765,6 +780,20 @@ tr:hover td{background:rgba(79,70,229,.03)}
             <button type="submit" class="btn" id="feeSubmitBtn" disabled style="padding:14px 28px;font-size:15px">💵 Update Payment</button>
           </form>
         </div>
+
+        <!-- Receipt Search Feature -->
+        <div class="form-container" style="margin-top:28px">
+          <h2>🔎 Search Payment by Receipt Number</h2>
+          <div style="display:flex;gap:14px;align-items:flex-end">
+            <div class="form-group" style="margin-bottom:0;flex:1">
+              <label>Enter Receipt Number (e.g., BK12345678)</label>
+              <input type="text" id="receiptSearchInput" placeholder="Enter Receipt No..." style="border:2px solid var(--primary);font-weight:700">
+            </div>
+            <button class="btn btn-info" onclick="searchByReceipt()" style="padding:14px 24px">🔍 Search</button>
+            <button class="btn btn-danger" onclick="clearReceiptSearch()" style="padding:14px 24px">Clear</button>
+          </div>
+          <div id="receiptSearchResult" style="display:none;margin-top:20px;background:var(--bg-main);padding:20px;border-radius:12px;border-left:4px solid var(--info)"></div>
+        </div>
         
         <div class="table-container" style="margin-top:28px">
           <div class="history-header-row">
@@ -774,14 +803,15 @@ tr:hover td{background:rgba(79,70,229,.03)}
               <button class="toggle-history-btn" id="toggleHistoryBtn" onclick="toggleHistoryView()">👁️ Show All</button>
             </div>
           </div>
-          <!-- New Fees Collection Export Buttons -->
+          
+          <!-- Direct Export Buttons -->
           <div style="background:var(--bg-main);padding:16px;border-radius:12px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
             <span style="font-size:13px;font-weight:600;color:var(--primary)">📥 Export Fees Collection Report:</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn" onclick="exportFeesCollection('daily')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#4f46e5,#0ea5e9)">📅 Daily</button>
-              <button class="btn" onclick="exportFeesCollection('monthly')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#16a34a,#15803d)">📆 Monthly</button>
-              <button class="btn" onclick="exportFeesCollection('quarterly')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#f59e0b,#d97706)">📊 Quarterly</button>
-              <button class="btn" onclick="exportFeesCollection('yearly')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#dc2626,#b91c1c)">🗓️ Yearly</button>
+              <button class="btn" onclick="openFeesExportModal('daily')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#4f46e5,#0ea5e9)">📅 Daily</button>
+              <button class="btn" onclick="openFeesExportModal('monthly')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#16a34a,#15803d)">📆 Monthly</button>
+              <button class="btn" onclick="openFeesExportModal('quarterly')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#f59e0b,#d97706)">📊 Quarterly</button>
+              <button class="btn" onclick="openFeesExportModal('yearly')" style="padding:8px 14px;font-size:12px;background:linear-gradient(135deg,#dc2626,#b91c1c)">🗓️ Yearly</button>
             </div>
           </div>
 
@@ -1069,6 +1099,28 @@ tr:hover td{background:rgba(79,70,229,.03)}
   </div>
 </div>
 
+<!-- EXPORT FORMAT MODAL -->
+<div id="exportFormatModal" class="modal">
+  <div class="modal-content" style="max-width:500px;text-align:center">
+    <button class="close-btn" onclick="closeExportFormatModal()">&times;</button>
+    <h2 style="color:var(--primary);margin-bottom:20px">Choose Export Format</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+      <button class="btn" onclick="executeFeesExport('pdf')" style="background:linear-gradient(135deg,#dc2626,#b91c1c);padding:15px">📄 PDF</button>
+      <button class="btn" onclick="executeFeesExport('excel')" style="background:linear-gradient(135deg,#16a34a,#15803d);padding:15px">📊 Excel</button>
+      <button class="btn" onclick="executeFeesExport('word')" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);padding:15px">📝 Word</button>
+      <button class="btn" onclick="executeFeesExport('print')" style="background:linear-gradient(135deg,#475569,#334155);padding:15px">🖨️ Print</button>
+    </div>
+  </div>
+</div>
+
+<!-- DEFaulter PROFILE MODAL -->
+<div id="defaulterModal" class="modal">
+  <div class="modal-content" style="max-width:700px;border-top:6px solid var(--danger)">
+    <button class="close-btn" onclick="closeDefaulterModal()">&times;</button>
+    <div id="defaulterModalBody"></div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div id="toast" class="toast"></div>
 
@@ -1101,7 +1153,8 @@ let barChart, pieChart, lineChart, reportRevenueChart, reportModeChart;
 let currentUserEmail = '';
 let inactivityTimer;
 let heartbeatInterval;
-let isHeartbeatOn = true;
+let isSoundOn = true;
+let currentFeesExportPeriod = 'daily';
 
 /* ================= SOUND ENGINE ================= */
 let audioCtx = null;
@@ -1111,6 +1164,7 @@ function getAudioCtx() {
   return audioCtx;
 }
 function playNote(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
+  if (!isSoundOn) return;
   const ctx = getAudioCtx(); if (!ctx) return;
   const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
   filter.type = 'lowpass'; filter.frequency.value = 5000;
@@ -1128,45 +1182,44 @@ function playClick() { playNote(1200, 0.06, 'sine', 0.06); playNote(1800, 0.05, 
 function playTap() { playNote(800, 0.08, 'sine', 0.05); playNote(1200, 0.06, 'sine', 0.025, 0.02); }
 let lastTypeSound = 0;
 function playType() { const now = Date.now(); if (now - lastTypeSound < 60) return; lastTypeSound = now; playNote(1500 + Math.random() * 300, 0.035, 'sine', 0.025); }
-function playWhoosh() { const ctx = getAudioCtx(); if (!ctx) return; const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 2500; osc.type = 'sine'; osc.frequency.setValueAtTime(300, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.15); osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18); osc.start(); osc.stop(ctx.currentTime + 0.2); }
+function playWhoosh() { if (!isSoundOn) return; const ctx = getAudioCtx(); if (!ctx) return; const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 2500; osc.type = 'sine'; osc.frequency.setValueAtTime(300, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.15); osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18); osc.start(); osc.stop(ctx.currentTime + 0.2); }
 function playError() { playNote(330, 0.18, 'sawtooth', 0.08); playNote(247, 0.25, 'sawtooth', 0.08, 0.14); }
-function playHeartbeat() { 
-  playNote(60, 0.15, 'sine', 0.15, 0); 
-  playNote(50, 0.2, 'sine', 0.12, 0.25); 
-  playNote(60, 0.15, 'sine', 0.1, 0.5); 
+function playRefreshChime() { 
+  if (!isSoundOn) return;
+  playNote(880, 0.3, 'sine', 0.08, 0); 
+  playNote(1108.73, 0.3, 'sine', 0.08, 0.15); 
+  playNote(1318.51, 0.4, 'sine', 0.1, 0.3); 
 }
 function unlockAudio() { const ctx = getAudioCtx(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{}); }
 document.addEventListener('click', unlockAudio, { once: true });
 document.addEventListener('keydown', unlockAudio, { once: true });
 document.addEventListener('touchstart', unlockAudio, { once: true });
 
-/* ================= HEARTBEAT & REFRESH ================= */
-window.toggleHeartbeat = function() {
-  playTap();
-  isHeartbeatOn = !isHeartbeatOn;
-  const btn = document.getElementById('heartbeatBtn');
-  if (isHeartbeatOn) {
-    btn.innerHTML = '❤️ ON';
-    btn.style.color = 'var(--danger)';
-    startHeartbeat();
+window.toggleSound = function() {
+  isSoundOn = !isSoundOn;
+  const btn = document.getElementById('soundControlBtn');
+  if (isSoundOn) {
+    btn.innerHTML = '🔊 ON';
+    btn.style.color = 'var(--success)';
+    playClick();
+    startAutoRefresh();
   } else {
-    btn.innerHTML = '🤍 OFF';
+    btn.innerHTML = '🔇 OFF';
     btn.style.color = 'var(--text-muted)';
     clearInterval(heartbeatInterval);
   }
 };
 
-function startHeartbeat() {
+function startAutoRefresh() {
   clearInterval(heartbeatInterval);
   heartbeatInterval = setInterval(() => {
-    if (auth.currentUser && isHeartbeatOn) {
-      playHeartbeat();
-      // Silent data refresh (updates UI if data changed)
+    if (auth.currentUser) {
+      if (isSoundOn) playRefreshChime();
       if (document.getElementById('dashboard').classList.contains('active')) {
         updateUI();
       }
     }
-  }, 7000); // 7 Seconds
+  }, 7000);
 }
 
 /* ================= AVATAR ================= */
@@ -1232,7 +1285,7 @@ window.loginUser = function () {
       logActivity('login', `${email} logged in successfully`);
       setTimeout(() => document.getElementById('loadingOverlay').classList.remove('show'), 900);
       resetInactivityTimer();
-      startHeartbeat();
+      startAutoRefresh();
     })
     .catch((error) => {
       document.getElementById('loadingOverlay').classList.remove('show');
@@ -1251,7 +1304,7 @@ onAuthStateChanged(auth, (user) => {
     document.getElementById('loginPassword').value = '';
     loadData();
     resetInactivityTimer();
-    startHeartbeat();
+    startAutoRefresh();
   } else {
     ls.style.display = 'flex'; ds.style.display = 'none'; ds.classList.remove('show');
     clearTimeout(inactivityTimer);
@@ -1324,13 +1377,18 @@ async function uploadToCloudinary(file) {
 function getNextId(arr) { let max = 0; arr.forEach(x => { const n = parseInt(x.id); if (!isNaN(n) && n > max) max = n; }); return String(max + 1); }
 function getFeeStatus(s) { if (s.paidFees >= s.totalFees) return 'paid'; if (s.paidFees > 0) return 'partial'; return 'unpaid'; }
 
-/* ================= IMPROVED EXCEL EXPORT ================= */
-function buildExcelHTML(title, headers, rows, colWidths) {
+/* ================= EXCEL EXPORT WITH TOTALS ================= */
+function buildExcelHTML(title, headers, rows, colWidths, totalRow = null) {
   const totalWidth = colWidths ? colWidths.reduce((a,b)=>a+b,0) : (headers.length * 120);
   const colgroup = colWidths ? `<colgroup>${colWidths.map(w => `<col style="width:${w}px">`).join('')}</colgroup>` : '';
   let headerRow = headers.map(h => `<th style="background:#4f46e5;color:#fff;padding:10px 12px;border:1px solid #fff;text-align:left;font-weight:700;font-size:12px;">${h}</th>`).join('');
   let bodyRows = rows.map(r => `<tr>${r.map(c => `<td style="padding:8px 12px;border:1px solid #d1d5db;color:#1f2937;font-size:11px;">${c === null || c === undefined ? '' : c}</td>`).join('')}</tr>`).join('');
   
+  let totalHTML = '';
+  if (totalRow) {
+    totalHTML = `<tr style="background:#f3f4f6;font-weight:bold;">${totalRow.map(c => `<td style="padding:10px 12px;border:1px solid #d1d5db;color:#000;font-size:12px;border-top:2px solid #4f46e5;">${c}</td>`).join('')}</tr>`;
+  }
+
   return `<!DOCTYPE html>
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
@@ -1381,7 +1439,7 @@ function buildExcelHTML(title, headers, rows, colWidths) {
   <tr><td colspan="${headers.length}" style="text-align:center; border:none; padding-bottom:10px;" class="report-subtitle">${title}</td></tr>
   <tr><td colspan="${headers.length}" style="text-align:right; border:none; padding-bottom:15px;" class="report-meta">Generated: ${new Date().toLocaleString('en-GB')}</td></tr>
 </table>
-<table>${colgroup}<thead><tr>${headerRow}</tr></thead><tbody>${bodyRows}</tbody></table>
+<table>${colgroup}<thead><tr>${headerRow}</tr></thead><tbody>${bodyRows}${totalHTML}</tbody></table>
 </body>
 </html>`;
 }
@@ -1489,7 +1547,7 @@ document.querySelectorAll('.pay-mode-option').forEach(opt => {
   });
 });
 
-/* ================= FEES SEARCH ================= */
+/* ================= FEES SEARCH & RECEIPT ================= */
 document.getElementById('feeStudentIdInput').addEventListener('input', function () {
   const id = this.value.trim();
   const info = document.getElementById('feeStudentInfo'), amt = document.getElementById('feeAmount'), btn = document.getElementById('feeSubmitBtn');
@@ -1506,6 +1564,40 @@ document.getElementById('feeStudentIdInput').addEventListener('input', function 
     amt.disabled = false; btn.disabled = false; btn.dataset.key = s.firebaseKey;
   } else { info.style.display = 'none'; amt.disabled = true; btn.disabled = true; }
 });
+
+window.searchByReceipt = function() {
+  playTap();
+  const receiptNo = document.getElementById('receiptSearchInput').value.trim();
+  const resultDiv = document.getElementById('receiptSearchResult');
+  if (!receiptNo) { showToast('Please enter a receipt number', 'error'); return; }
+  
+  const record = feeHistory.find(h => h.receiptNo && h.receiptNo.toLowerCase() === receiptNo.toLowerCase());
+  if (record) {
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+      <h4 style="color:var(--success);margin-bottom:12px;font-size:16px">✅ Receipt Found!</h4>
+      <div class="biodata-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="biodata-item"><strong>Receipt No</strong><span>${record.receiptNo}</span></div>
+        <div class="biodata-item"><strong>Date & Time</strong><span>${record.dateTime}</span></div>
+        <div class="biodata-item"><strong>Student Name</strong><span>${record.studentName}</span></div>
+        <div class="biodata-item"><strong>Class</strong><span>${record.studentClass}</span></div>
+        <div class="biodata-item"><strong>Amount Paid</strong><span style="color:var(--success);font-weight:800">₹${Number(record.amountPaid).toLocaleString()}</span></div>
+        <div class="biodata-item"><strong>Payment Mode</strong><span>${record.payMode}</span></div>
+      </div>
+    `;
+    playSuccess();
+  } else {
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `<div style="color:var(--danger);font-weight:600;font-size:15px">❌ No record found with this receipt number. Please check and try again.</div>`;
+    playError();
+  }
+};
+
+window.clearReceiptSearch = function() {
+  playTap();
+  document.getElementById('receiptSearchInput').value = '';
+  document.getElementById('receiptSearchResult').style.display = 'none';
+};
 
 /* ================= FEES SUBMIT ================= */
 document.getElementById('feesForm').addEventListener('submit', function (e) {
@@ -1535,21 +1627,34 @@ document.getElementById('feesForm').addEventListener('submit', function (e) {
   });
 });
 
-/* ================= FEES COLLECTION DIRECT EXPORT ================= */
-window.exportFeesCollection = function(period) {
+/* ================= FEES COLLECTION DIRECT EXPORT (With Modal & Totals) ================= */
+window.openFeesExportModal = function(period) {
+  playTap();
+  currentFeesExportPeriod = period;
+  document.getElementById('exportFormatModal').style.display = 'block';
+};
+
+window.closeExportFormatModal = function() {
+  playWhoosh();
+  document.getElementById('exportFormatModal').style.display = 'none';
+};
+
+window.executeFeesExport = function(format) {
   playClick();
+  closeExportFormatModal();
+  
   const now = new Date();
   let start = 0, end = Date.now(), label = '';
   
-  if (period === 'daily') {
+  if (currentFeesExportPeriod === 'daily') {
     start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0).getTime();
     end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59).getTime();
     label = 'Daily (' + now.toLocaleDateString('en-GB') + ')';
-  } else if (period === 'monthly') {
+  } else if (currentFeesExportPeriod === 'monthly') {
     start = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
     end = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59).getTime();
     label = 'Monthly (' + now.toLocaleString('default', { month: 'long' }) + ' ' + now.getFullYear() + ')';
-  } else if (period === 'quarterly') {
+  } else if (currentFeesExportPeriod === 'quarterly') {
     const q = Math.floor(now.getMonth() / 3);
     start = new Date(now.getFullYear(), q * 3, 1).getTime();
     end = new Date(now.getFullYear(), q * 3 + 3, 0, 23, 59, 59).getTime();
@@ -1569,12 +1674,165 @@ window.exportFeesCollection = function(period) {
 
   const headers = ['Date & Time', 'Student Name', 'Class', 'Amount (₹)', 'Payment Mode', 'Receipt No'];
   const rows = filteredPayments.map(h => [h.dateTime, h.studentName, h.studentClass, '₹' + Number(h.amountPaid).toLocaleString(), h.payMode || 'Cash', h.receiptNo || '-']);
-  const filename = 'Fees_Collection_' + period + '_' + new Date().toISOString().slice(0, 10);
+  
+  const totalAmount = filteredPayments.reduce((sum, h) => sum + Number(h.amountPaid), 0);
+  const totalRow = ['TOTAL', '', '', '₹' + totalAmount.toLocaleString(), '', ''];
+  
+  const filename = 'Fees_Collection_' + currentFeesExportPeriod + '_' + new Date().toISOString().slice(0, 10);
 
-  // Generate Excel
-  const html = buildExcelHTML('Fees Collection Report - ' + label, headers, rows, [140, 180, 100, 100, 120, 120]);
-  downloadExcelFile(filename, html);
-  showToast('Fees Report (' + period + ') downloaded successfully!');
+  if (format === 'excel') {
+    const html = buildExcelHTML('Fees Collection Report - ' + label, headers, rows, [140, 180, 100, 100, 120, 120], totalRow);
+    downloadExcelFile(filename, html);
+    showToast('Excel Downloaded with Totals!');
+  } else if (format === 'pdf') {
+    let rowsHtml = rows.map(r => `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;color:#000;font-size:11px;">${c}</td>`).join('')}</tr>`).join('');
+    rowsHtml += `<tr style="background:#f3f4f6;font-weight:bold;">${totalRow.map(c => `<td style="padding:8px;border:1px solid #ccc;color:#000;font-size:12px;border-top:2px solid #4f46e5;">${c}</td>`).join('')}</tr>`;
+    const html = `<h1 style="text-align:center;color:#000;margin-bottom:6px;">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333;margin-bottom:8px;">Fees Collection Report - ${label}</h2><p style="text-align:right;font-size:11px;color:#555;margin-bottom:12px;">Generated: ${new Date().toLocaleString('en-GB')}</p><table border="1" style="width:100%;border-collapse:collapse;color:#000;font-size:11px;"><thead><tr style="background:#f3f4f6">${headers.map(h => `<th style="padding:8px;border:1px solid #ccc;color:#000;text-align:left;">${h}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
+    const temp = document.createElement('div'); temp.innerHTML = html;
+    html2pdf().set({ margin: 0.5, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, backgroundColor: '#fff' }, jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' } }).from(temp).save();
+    showToast('PDF Downloaded with Totals!');
+  } else if (format === 'word') {
+    const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${filename}</title></head><body><h1 style="text-align:center;color:#000">BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center;color:#333">Fees Collection Report - ${label}</h2><table border="1" style="width:100%;border-collapse:collapse;color:#000"><thead><tr>${headers.map(h => `<th style="padding:8px;border:1px solid #ccc;background:#f3f4f6;">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td style="padding:8px;border:1px solid #ccc;">${c}</td>`).join('')}</tr>`).join('')}<tr style="background:#f3f4f6;font-weight:bold;">${totalRow.map(c => `<td style="padding:8px;border:1px solid #ccc;font-weight:bold;">${c}</td>`).join('')}</tr></tbody></table></body></html>`;
+    const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(wordHtml);
+    const a = document.createElement('a'); a.href = url; a.download = filename + '.doc'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showToast('Word Downloaded with Totals!');
+  } else if (format === 'print') {
+    const w = window.open('', '_blank');
+    w.document.write(`<html><head><title>${filename}</title><style>body{font-family:Arial;padding:20px;}table{border-collapse:collapse;width:100%;font-size:12px;}th,td{border:1px solid #ddd;padding:6px;text-align:left;color:#000;}h1{color:#4f46e5;text-align:center}</style></head><body><h1>BK INTERNATIONAL SCHOOL</h1><h2 style="text-align:center">Fees Collection Report - ${label}</h2><table><thead><tr>${headers.map(h => `<th style="background:#f3f4f6;">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}<tr style="background:#f3f4f6;font-weight:bold;">${totalRow.map(c => `<td style="font-weight:bold;">${c}</td>`).join('')}</tr></tbody></table><script>window.onload=function(){window.print()}<\/script></body></html>`);
+    w.document.close();
+  }
+};
+
+/* ================= TOP DEFAULTERS ================= */
+function renderDefaulters() {
+  const container = document.getElementById('defaulterMarquee');
+  if (!container) return;
+
+  const defaulters = students
+    .map(s => ({ ...s, pending: s.totalFees - s.paidFees }))
+    .filter(s => s.pending > 0)
+    .sort((a, b) => b.pending - a.pending)
+    .slice(0, 12);
+
+  if (defaulters.length === 0) {
+    container.innerHTML = '<div style="color:var(--text-muted);padding:10px;">No pending fees. All clear! 🎉</div>';
+    return;
+  }
+
+  const cardsHTML = defaulters.map(s => `
+    <div class="defaulter-card" onclick="openDefaulterModal('${s.firebaseKey}')">
+      <img src="${avatarFor(s.name, s.photo, 50)}">
+      <div class="defaulter-info">
+        <h4>${escapeHTML(s.name)}</h4>
+        <p>Class ${s.class} - ${s.section || 'A'} | ID: ${s.id}</p>
+        <div class="pending-amt">₹${s.pending.toLocaleString()} Pending</div>
+      </div>
+    </div>
+  `).join('');
+
+  container.innerHTML = cardsHTML + cardsHTML; // Duplicate for seamless scrolling
+}
+
+window.openDefaulterModal = function(key) {
+  playWhoosh();
+  const s = students.find(x => x.firebaseKey === key);
+  if (!s) return;
+  const pending = s.totalFees - s.paidFees;
+  
+  const body = document.getElementById('defaulterModalBody');
+  body.innerHTML = `
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="${avatarFor(s.name, s.photo, 100)}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid var(--danger);margin-bottom:10px;">
+      <h2 style="color:var(--text-main);font-size:24px;">${escapeHTML(s.name)}</h2>
+      <p style="color:var(--text-muted);font-size:14px;">ID: ${s.id} | Class: ${s.class} - ${s.section || 'A'}</p>
+    </div>
+    
+    <div class="biodata-grid" style="grid-template-columns:1fr 1fr; margin-bottom:20px;">
+      <div class="biodata-item" style="border-left-color:var(--danger); background:rgba(239,68,68,.05);">
+        <strong>Total Fees</strong>
+        <span>₹${s.totalFees.toLocaleString()}</span>
+      </div>
+      <div class="biodata-item" style="border-left-color:var(--success); background:rgba(16,185,129,.05);">
+        <strong>Paid Fees</strong>
+        <span style="color:var(--success)">₹${s.paidFees.toLocaleString()}</span>
+      </div>
+      <div class="biodata-item" style="border-left-color:var(--danger); background:rgba(239,68,68,.1); grid-column:1/-1;">
+        <strong>Pending Amount</strong>
+        <span style="color:var(--danger); font-size:20px; font-weight:800;">₹${pending.toLocaleString()}</span>
+      </div>
+      <div class="biodata-item"><strong>Father's Name</strong><span>${escapeHTML(s.father) || 'N/A'}</span></div>
+      <div class="biodata-item"><strong>Mobile</strong><span>${escapeHTML(s.mobile) || 'N/A'}</span></div>
+    </div>
+
+    <div style="background:rgba(239,68,68,.05); border:1px dashed var(--danger); padding:15px; border-radius:10px; margin-bottom:20px;">
+      <p style="color:var(--danger); font-size:14px; font-weight:600; text-align:center;">⚠️ Fee Reminder Notice</p>
+      <p style="color:var(--text-main); font-size:13px; margin-top:8px; line-height:1.5;">
+        Dear Parent, this is a gentle reminder that an amount of <b>₹${pending.toLocaleString()}</b> is pending towards school fees for ${escapeHTML(s.name)}. Please clear the dues at the earliest to avoid any inconvenience. Thank you.
+      </p>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-success" style="flex:1;" onclick="printReminderNotice('${s.firebaseKey}')">🖨️ Print Reminder Notice</button>
+      <button class="btn btn-danger" style="flex:1;" onclick="closeDefaulterModal(); goToPayment('${s.firebaseKey}')">💳 Collect Fees Now</button>
+    </div>
+  `;
+  document.getElementById('defaulterModal').style.display = 'block';
+};
+
+window.closeDefaulterModal = function() {
+  playWhoosh();
+  document.getElementById('defaulterModal').style.display = 'none';
+};
+
+window.printReminderNotice = function(key) {
+  playTap();
+  const s = students.find(x => x.firebaseKey === key);
+  if (!s) return;
+  const pending = s.totalFees - s.paidFees;
+  
+  const w = window.open('', '_blank', 'width=800,height=800');
+  w.document.write(`
+    <html><head><title>Fee Reminder - ${s.name}</title>
+    <style>
+      body{font-family:'Poppins',Arial,sans-serif;padding:40px;background:#f9f9f9;color:#333;}
+      .box{border:2px solid #ef4444;padding:40px;max-width:600px;margin:auto;background:#fff;border-radius:12px;position:relative;}
+      .hdr{text-align:center;border-bottom:3px double #ef4444;padding-bottom:15px;margin-bottom:30px;}
+      .hdr h1{margin:0;color:#ef4444;font-size:26px;letter-spacing:1px;}
+      .hdr p{margin:6px 0 0;color:#666;font-size:13px;text-transform:uppercase;}
+      .date{text-align:right;font-size:13px;color:#666;margin-bottom:20px;}
+      .content{font-size:15px;line-height:1.8;}
+      .highlight{color:#ef4444;font-weight:bold;font-size:18px;}
+      .details{background:#f3f4f6;padding:20px;border-radius:10px;margin:25px 0;border-left:5px solid #ef4444;}
+      .details p{margin-bottom:8px;font-size:14px;}
+      .sign{margin-top:60px;display:flex;justify-content:space-between;font-size:14px;}
+      .sign div{border-top:1px solid #333;padding-top:8px;width:40%;text-align:center;}
+      @media print{@page{size:A4;margin:15mm;}}
+    </style></head><body>
+    <div class="box">
+      <div class="hdr"><h1>BK INTERNATIONAL SCHOOL</h1><p>Fee Reminder Notice</p></div>
+      <div class="date">Date: ${new Date().toLocaleDateString('en-GB')}</div>
+      <div class="content">
+        Dear Parent/Guardian,<br><br>
+        This is a gentle reminder regarding the pending school fees for your child. We kindly request you to clear the outstanding dues at your earliest convenience to ensure uninterrupted academic progress.
+        <div class="details">
+          <p><strong>Student Name:</strong> ${s.name}</p>
+          <p><strong>Student ID:</strong> ${s.id}</p>
+          <p><strong>Class:</strong> ${s.class} - ${s.section || 'A'}</p>
+          <p><strong>Total Fees:</strong> ₹${s.totalFees.toLocaleString()}</p>
+          <p><strong>Fees Paid:</strong> ₹${s.paidFees.toLocaleString()}</p>
+          <p><strong>Pending Amount:</strong> <span class="highlight">₹${pending.toLocaleString()}</span></p>
+        </div>
+        Please ignore this notice if you have already made the payment. For any queries, feel free to contact the accounts office.
+        <br><br>
+        Thank you,<br>
+        <strong>Accounts Department</strong>
+      </div>
+      <div class="sign"><div>Parent Signature</div><div>Authorized Signatory</div></div>
+    </div>
+    <script>window.onload=function(){window.print();window.close()}<\/script>
+    </body></html>
+  `);
+  w.document.close();
 };
 
 /* ================= STUDENT FILTERS ================= */
@@ -2036,7 +2294,6 @@ window.printSlip = function (elementId) {
   const el = document.getElementById(elementId);
   if (!el) return;
   
-  // Create a hidden iframe to handle printing without affecting main page
   const iframe = document.createElement('iframe');
   iframe.style.position = 'fixed';
   iframe.style.right = '0';
@@ -2062,7 +2319,6 @@ window.printSlip = function (elementId) {
   </style></head><body>${el.outerHTML}</body></html>`);
   doc.close();
 
-  // Wait for images/fonts to load before printing
   setTimeout(() => {
     iframe.contentWindow.focus();
     iframe.contentWindow.print();
@@ -2079,7 +2335,7 @@ window.downloadSlipPDF = function (elementId, filename) {
   const wrapper = document.createElement('div');
   wrapper.style.background = '#fff';
   wrapper.style.padding = '20px';
-  wrapper.style.width = '100%'; // Force full width
+  wrapper.style.width = '100%';
   wrapper.appendChild(clone);
   html2pdf().set({ margin: 0.3, filename: filename + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 1000 }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } }).from(wrapper).save();
   showToast('PDF downloading…');
@@ -2115,7 +2371,6 @@ window.toggleTheme = function () { playTap(); const cur = document.documentEleme
 (function initTheme() { const saved = localStorage.getItem('bk_theme'); if (saved) document.documentElement.setAttribute('data-theme', saved); })();
 
 window.toggleSidebar = function () { playClick(); document.getElementById('sidebar').classList.toggle('open'); };
-window.toggleNotifications = function () { playClick(); document.getElementById('notifDropdown').classList.toggle('show'); };
 
 window.exportBackup = function () {
   playClick();
@@ -2160,6 +2415,7 @@ function updateUI() {
   animateNumber(document.getElementById('totalFeesPending'), totalPen, '₹');
   animateNumber(document.getElementById('totalTeachers'), teachers.length);
   renderStudentTable();
+  renderDefaulters(); // Render Top Defaulters
 
   const tBody = document.getElementById('teacherTableBody');
   if (teachers.length === 0) { tBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">📭</div><h3>No Teachers Yet</h3><p>Click "Add Teacher"</p></div></td></tr>'; }
@@ -2181,7 +2437,6 @@ function updateUI() {
   if (shown.length === 0) { hBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="emoji">💸</div><h3>No Payments Yet</h3></div></td></tr>'; }
   else { hBody.innerHTML = shown.map(h => { const idx = feeHistory.findIndex(f => f.firebaseKey === h.firebaseKey); const modeEmoji = { Cash: '💵', Online: '🌐', UPI: '📱', Cheque: '🏦' }[h.payMode] || '💵'; return `<tr><td>${h.dateTime}</td><td>${escapeHTML(h.studentName)}</td><td>${escapeHTML(h.studentClass)}</td><td style="color:var(--success);font-weight:700">₹${h.amountPaid}</td><td><span style="padding:3px 10px;border-radius:10px;font-size:11px;background:rgba(79,70,229,.1);color:var(--primary);font-weight:600">${modeEmoji} ${h.payMode || 'Cash'}</span></td><td><button class="btn btn-success" style="padding:5px 10px;font-size:12px" onclick="printFeeSlip(${idx})">🖨️ Print</button></td></tr>`; }).join(''); }
 
-  document.getElementById('notifBadge').textContent = students.length + teachers.length + staffs.length;
   buildCharts(); renderClassOverview(); renderReports(); renderFinance();
 }
 
@@ -2451,7 +2706,7 @@ window.openExportPanel = function (type) {
 
   classGroup.style.display = 'block';
   periodGroup.style.display = 'none';
-  periodSel.value = 'Monthly'; // default
+  periodSel.value = 'Monthly';
 
   if (type === 'studentList') { title.textContent = '👨‍🎓 Student List Export'; sel.innerHTML = '<option value="ALL">All Classes</option>' + ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"].map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join(''); }
   else if (type === 'fees') { title.textContent = '💰 Student Fees Report'; sel.innerHTML = '<option value="ALL">All Classes</option>' + ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"].map(c => `<option value="${c}">${['Nursery','LKG','UKG'].includes(c)?c:'Class '+c}</option>`).join(''); periodGroup.style.display = 'block'; }
@@ -2464,10 +2719,7 @@ function getFilteredData(type, filter, period) {
   if (type === 'studentList') return filter === 'ALL' ? students : students.filter(s => s.class === filter);
   if (type === 'fees') {
     const filtered = filter === 'ALL' ? students : students.filter(s => s.class === filter);
-    if (period === 'Monthly') return filtered.filter(s => s.paidFees > 0);
-    if (period === 'Quarterly') return filtered.filter(s => s.paidFees > 0);
-    if (period === 'Yearly') return filtered.filter(s => s.paidFees > 0);
-    return filtered;
+    return filtered; // Period logic for student list can be added later if needed
   }
   if (type === 'teacherList') return teachers;
   if (type === 'salary') { if (['Paid', 'Pending'].includes(filter)) return teachers.filter(t => t.status === filter); return teachers; }
@@ -2478,7 +2730,7 @@ function buildExportData(type, data, period) {
   let title, headers, rows, colWidths;
   if (type === 'studentList') { title = 'Student List'; headers = ['ID','Name','Class','Section','Father','Mobile','Total','Paid','Pending']; colWidths = [60,180,100,80,180,120,110,110,110]; rows = data.map(s => [s.id, s.name, s.class, s.section || 'A', s.father, s.mobile, s.totalFees, s.paidFees, s.totalFees - s.paidFees]); }
   else if (type === 'fees') {
-    title = `${period} Fees Report`;
+    title = `Fees Report`;
     headers = ['ID','Name','Class','Section','Total','Paid','Pending','Status'];
     colWidths = [60,180,100,80,110,110,110,100];
     rows = data.map(s => { const st = getFeeStatus(s); return [s.id, s.name, s.class, s.section || 'A', s.totalFees, s.paidFees, s.totalFees - s.paidFees, st === 'paid' ? 'Paid' : st === 'partial' ? 'Partial' : 'Unpaid']; });
@@ -2574,7 +2826,7 @@ document.addEventListener('click', function(e) {
   if (target.id === 'feeSubmitBtn') return;
   if (target.type === 'submit') return;
   if (target.classList.contains('slip-btn')) return;
-  if (target.id === 'heartbeatBtn') return;
+  if (target.id === 'soundControlBtn') return;
   if (target.classList.contains('btn') || target.classList.contains('icon-btn') || target.classList.contains('logout-btn') || target.tagName === 'BUTTON') playClick();
 });
 
@@ -2588,7 +2840,7 @@ document.addEventListener('change', function(e) { if (e.target.tagName === 'SELE
 
 /* ================= KEYBOARD ================= */
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closeModal(); closeExpenseModal(); closeBankModal(); closeSlipModal(); document.getElementById('sidebar').classList.remove('open'); }
+  if (e.key === 'Escape') { closeModal(); closeExpenseModal(); closeBankModal(); closeSlipModal(); closeExportFormatModal(); closeDefaulterModal(); document.getElementById('sidebar').classList.remove('open'); }
 });
 </script>
 </body>
