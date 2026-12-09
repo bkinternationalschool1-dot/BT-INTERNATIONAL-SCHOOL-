@@ -231,6 +231,13 @@ tr:hover td{background:rgba(79,70,229,.03)}
 .welcome-banner::after{content:'';position:absolute;bottom:-60%;left:20%;width:250px;height:250px;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);border-radius:50%;animation:floatBlob 8s ease-in-out infinite reverse}
 @keyframes floatBlob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,20px) scale(1.1)}}
 
+/* Welcome Text Re-added inside animated card */
+.welcome-text-content{position:relative;z-index:2}
+.welcome-text-content h2{font-size:24px;font-weight:700;margin-bottom:6px}
+.welcome-text-content p{font-size:14px;opacity:.9}
+.welcome-text-content .wave{display:inline-block;animation:waveHand 2s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes waveHand{0%,60%,100%{transform:rotate(0deg)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+
 .stat-card{animation:statEntry .6s cubic-bezier(.34,1.56,.64,1) backwards;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;will-change:transform}
 .stat-card:nth-child(1){animation-delay:.05s}
 .stat-card:nth-child(2){animation-delay:.15s}
@@ -275,7 +282,9 @@ tr:hover td{background:rgba(79,70,229,.03)}
 
 /* ============ TOP DEFAULTERS (NEW) ============ */
 .defaulter-section{background:var(--bg-card);border:2px solid var(--danger);border-radius:20px;padding:24px;margin-bottom:28px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(239,68,68,.1)}
-.defaulter-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:var(--danger);font-weight:700;font-size:18px}
+.defaulter-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.defaulter-header h3{display:flex;align-items:center;gap:10px;color:var(--danger);font-weight:700;font-size:18px}
+.defaulter-marquee-container{overflow:hidden;position:relative;}
 .defaulter-marquee{display:flex;gap:20px;animation:slideLeft 20s linear infinite;width:max-content}
 .defaulter-marquee:hover{animation-play-state:paused}
 @keyframes slideLeft{0%{transform:translateX(0)}100%{transform:translateX(calc(-100% - 20px))}}
@@ -480,9 +489,12 @@ tr:hover td{background:rgba(79,70,229,.03)}
 
       <!-- DASHBOARD -->
       <div id="dashboard" class="section active">
-        <!-- Animated Banner (Text Removed) -->
-        <div class="welcome-banner" style="height: 90px;">
-          <!-- Text removed as requested, background remains -->
+        <!-- Animated Banner with Welcome Message Re-added -->
+        <div class="welcome-banner">
+          <div class="welcome-text-content">
+            <h2>👋 Welcome Back, Admin! <span class="wave">🎉</span></h2>
+            <p>Here's your school's live overview — students, fees, teachers & more at a glance.</p>
+          </div>
         </div>
 
         <div class="stats-grid">
@@ -503,9 +515,10 @@ tr:hover td{background:rgba(79,70,229,.03)}
         <!-- Top 12 Defaulters Section -->
         <div class="defaulter-section">
           <div class="defaulter-header">
-            <span>⚠️ Top Fee Defaulters (School-wide)</span>
+            <h3>⚠️ Top Fee Defaulters (School-wide)</h3>
+            <button class="btn btn-danger" onclick="printDefaulterList()" style="padding:8px 16px;font-size:12px;">🖨️ Print All List</button>
           </div>
-          <div id="defaulterContainer" style="overflow:hidden; position:relative;">
+          <div class="defaulter-marquee-container">
             <div class="defaulter-marquee" id="defaulterMarquee"></div>
           </div>
         </div>
@@ -1733,6 +1746,46 @@ function renderDefaulters() {
   container.innerHTML = cardsHTML + cardsHTML; // Duplicate for seamless scrolling
 }
 
+window.printDefaulterList = function() {
+  playClick();
+  const defaulters = students
+    .map(s => ({ ...s, pending: s.totalFees - s.paidFees }))
+    .filter(s => s.pending > 0)
+    .sort((a, b) => b.pending - a.pending)
+    .slice(0, 12);
+
+  if (defaulters.length === 0) return showToast('No defaulters to print', 'warning');
+
+  const w = window.open('', '_blank', 'width=800,height=800');
+  w.document.write(`
+    <html><head><title>Top Fee Defaulters</title>
+    <style>
+      body{font-family:'Poppins',Arial,sans-serif;padding:30px;background:#fff;color:#333;}
+      .hdr{text-align:center;border-bottom:3px double #ef4444;padding-bottom:15px;margin-bottom:25px;}
+      .hdr h1{margin:0;color:#ef4444;font-size:24px;letter-spacing:1px;}
+      .hdr p{margin:6px 0 0;color:#666;font-size:13px;text-transform:uppercase;}
+      table{width:100%;border-collapse:collapse;font-size:13px;}
+      th,td{border:1px solid #ccc;padding:10px;text-align:left;}
+      th{background:#f3f4f6;color:#333;}
+      .pending{color:#ef4444;font-weight:bold;}
+      .ftr{margin-top:30px;text-align:center;font-size:11px;color:#888;}
+      @media print{@page{size:A4;margin:15mm;}}
+    </style></head><body>
+    <div class="hdr"><h1>BK INTERNATIONAL SCHOOL</h1><p>Top Fee Defaulters List</p></div>
+    <p style="text-align:right;font-size:12px;color:#666;margin-bottom:15px;">Generated: ${new Date().toLocaleString('en-GB')}</p>
+    <table>
+      <thead><tr><th>Rank</th><th>Student Name</th><th>Class</th><th>ID</th><th>Pending Amount</th></tr></thead>
+      <tbody>
+        ${defaulters.map((s, i) => `<tr><td>${i + 1}</td><td>${s.name}</td><td>${s.class}-${s.section}</td><td>${s.id}</td><td class="pending">₹${s.pending.toLocaleString()}</td></tr>`).join('')}
+      </tbody>
+    </table>
+    <div class="ftr">This is a computer-generated list • Please clear dues at the earliest.</div>
+    <script>window.onload=function(){window.print();window.close()}<\/script>
+    </body></html>
+  `);
+  w.document.close();
+};
+
 window.openDefaulterModal = function(key) {
   playWhoosh();
   const s = students.find(x => x.firebaseKey === key);
@@ -2719,7 +2772,7 @@ function getFilteredData(type, filter, period) {
   if (type === 'studentList') return filter === 'ALL' ? students : students.filter(s => s.class === filter);
   if (type === 'fees') {
     const filtered = filter === 'ALL' ? students : students.filter(s => s.class === filter);
-    return filtered; // Period logic for student list can be added later if needed
+    return filtered;
   }
   if (type === 'teacherList') return teachers;
   if (type === 'salary') { if (['Paid', 'Pending'].includes(filter)) return teachers.filter(t => t.status === filter); return teachers; }
